@@ -89,6 +89,17 @@ Para chequear si tenemos activada la virutalización del hardware vamos al _Task
 
 ![imagen](https://user-images.githubusercontent.com/1918392/156396417-eaf287f0-6e4a-4fbd-9b19-cc260f7a09be.png) 
 
+A continuación vamos a _Settings_, _Apps_, _Programs and Features_ y hacemos click en _Turn Windows features on or off_. En las opciones habilitamos las siguientes características:
+
+* Windows Subsystem For Windows
+* Virtual Machine Platform
+
+![imagen](https://user-images.githubusercontent.com/1918392/156398394-f358ecc1-b6a6-4112-aa2a-2c4c248b668c.png)
+
+A continuación descargamos _Docker Desktop for Windows_ y seguimos el paso a paso para instalarlo. 
+
+El siguiente paso es instalar _WSL 2 Backend_ (_Windows Subsystem Linux_), el cual descargamos de la misma página antes mencionada. 
+
 ## Instalación de Docker Compose
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
