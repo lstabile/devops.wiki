@@ -37,7 +37,7 @@ Server: Docker Desktop 4.5.0 (74594)
   GitCommit:        de40ad0
 ```
 
-Incluso podemos probarlo ya levantando el contenedor hello-world del repositorio central de Docker.
+Incluso podemos probarlo ya levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
 
 ```console
 lulu:~ lstabile$ docker run hello-world
@@ -67,4 +67,16 @@ Share images, automate workflows, and more with a free Docker ID:
 
 For more examples and ideas, visit:
  https://docs.docker.com/get-started/
+```
+
+O una prueba más ambiciosa con `docker run -it ubuntu bash`.
+
+```console
+lulu:~ lstabile$ docker run -it ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+08c01a0ec47e: Pull complete 
+Digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
+Status: Downloaded newer image for ubuntu:latest
+root@6602c37dbd0a:/# 
 ```
