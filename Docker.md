@@ -80,3 +80,10 @@ Digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
 Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
+
+# Comandos útiles
+
+| Comando | Descripción |
+-+-----------------------
+|`docker ps -a`| mostrar las imágenes que tenemos descargadas |
+
