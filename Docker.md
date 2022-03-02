@@ -81,6 +81,10 @@ Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
 
+## Instalación de Docker Compose
+
+ [https://github.com/docker/compose/releases](https://github.com/docker/compose/releases)
+
 # Comandos útiles
 
 | Comando | Descripción |
