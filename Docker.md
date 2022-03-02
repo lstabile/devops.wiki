@@ -84,7 +84,10 @@ root@6602c37dbd0a:/#
 ## Instalación de Docker Desktop en Windows
 
 Seguimos los pasos detallados en [https://docs.docker.com/desktop/windows/install/](https://docs.docker.com/desktop/windows/install/). Debemos instalarnos WSL 2 backend (sobre un subsistema de linux que es lo recomendado a partir de windows 10) y activar la virtualización del hardware. 
- 
+
+Para chequear si tenemos activada la virutalización del hardware vamos al _Task Manager_, _Performance_, _CPU_ y _Virtualización_. Deberá decir _Habilitado_, como mostramos en la imagen de abajo. 
+
+![imagen](https://user-images.githubusercontent.com/1918392/156396417-eaf287f0-6e4a-4fbd-9b19-cc260f7a09be.png) 
 
 ## Instalación de Docker Compose
 
