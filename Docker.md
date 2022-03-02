@@ -84,6 +84,6 @@ root@6602c37dbd0a:/#
 # Comandos útiles
 
 | Comando | Descripción |
--+-----------------------
+|:--------|:------------|
 |`docker ps -a`| mostrar las imágenes que tenemos descargadas |
 
