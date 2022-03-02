@@ -1,6 +1,6 @@
 # Instalación
 
-## Instalación de Docker Engine
+## Instalación de Docker Desktop en Mac
 
 Nos dirigimos a la página de Docker, en la sección Docker Engine [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/) y descargamos el ejecutable. Con el comando `docker version` chequeamos que haya quedado correctamente instalado.
 
@@ -80,6 +80,11 @@ Digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
 Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
+
+## Instalación de Docker Desktop en Windows
+
+Seguimos los pasos detallados en [https://docs.docker.com/desktop/windows/install/](https://docs.docker.com/desktop/windows/install/). Debemos instalarnos WSL 2 backend (sobre un subsistema de linux que es lo recomendado a partir de windows 10) y activar la virtualización del hardware. 
+ 
 
 ## Instalación de Docker Compose
 
