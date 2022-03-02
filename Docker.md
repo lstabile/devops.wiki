@@ -100,6 +100,33 @@ A continuación descargamos _Docker Desktop for Windows_ y seguimos el paso a pa
 
 El siguiente paso es instalar _WSL 2 Backend_ (_Windows Subsystem Linux_), el cual descargamos de la misma página antes mencionada. 
 
+```console
+C:\Users\e216108>wsl -l
+El subsistema de Windows para Linux no tiene distribuciones instaladas.
+Para instalar las distribuciones, se puede visitar Microsoft Store:
+https://aka.ms/wslstore
+
+C:\Users\e216108>wsl --list --online
+A continuación, se muestra una lista de las distribuciones válidas que se pueden instalar.
+Instalar con 'wsl --install -d <Distribución>'.
+
+NAME            FRIENDLY NAME
+Ubuntu          Ubuntu
+Debian          Debian GNU/Linux
+kali-linux      Kali Linux Rolling
+openSUSE-42     openSUSE Leap 42
+SLES-12         SUSE Linux Enterprise Server v12
+Ubuntu-16.04    Ubuntu 16.04 LTS
+Ubuntu-18.04    Ubuntu 18.04 LTS
+Ubuntu-20.04    Ubuntu 20.04 LTS
+
+C:\Users\e216108>wsl --install -d Ubuntu-20.04
+Descargando: Ubuntu 20.04 LTS
+Instalando: Ubuntu 20.04 LTS
+Se ha instalado Ubuntu 20.04 LTS.
+Iniciando Ubuntu 20.04 LTS...
+```
+
 ## Instalación de Docker Compose
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
