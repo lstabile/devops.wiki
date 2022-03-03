@@ -127,6 +127,8 @@ Se ha instalado Ubuntu 20.04 LTS.
 Iniciando Ubuntu 20.04 LTS...
 ```
 
+**Luego de varios intentos para resolver el error "Failed to set version to docker-desktop: exit code: -1" que da al levantarlo en windows 10 Home, y siguiendo los pasos descriptos en: https://www.dark-hamster.com/software/how-to-solve-error-message-docker-failed-to-initialize-docker-desktop-is-shutting-down-when-running-docker-in-microsoft-windows/ no tuve éxito.**
+
 ## Instalación de Docker Compose
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
