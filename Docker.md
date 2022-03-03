@@ -127,7 +127,7 @@ Se ha instalado Ubuntu 20.04 LTS.
 Iniciando Ubuntu 20.04 LTS...
 ```
 
-**Luego de varios intentos para resolver el error "Failed to set version to docker-desktop: exit code: -1" que da al levantarlo en windows 10 Home, y siguiendo los pasos descriptos en: https://www.dark-hamster.com/software/how-to-solve-error-message-docker-failed-to-initialize-docker-desktop-is-shutting-down-when-running-docker-in-microsoft-windows/ no tuve éxito.** Sin embargo los comandos de `docker `y `docker-compose` funcionan en _PowerShell_.
+Al levantar _Docker Desktop_ en Windows 10 Home, **luego de varios intentos para resolver el error "Failed to set version to docker-desktop: exit code: -1", y siguiendo los pasos descriptos en: https://www.dark-hamster.com/software/how-to-solve-error-message-docker-failed-to-initialize-docker-desktop-is-shutting-down-when-running-docker-in-microsoft-windows/ no tuvimos éxito.** Sin embargo los comandos de `docker `y `docker-compose` funcionan en correctamente en _PowerShell_.
 
 ```console
 PS C:\Users\e216108> docker --version
