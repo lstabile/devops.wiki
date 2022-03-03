@@ -148,7 +148,7 @@ Lo descargamos de [https://github.com/docker/compose/releases](https://github.co
 
 | Comando | Descripción |
 |:--------|:------------|
-|`docker run -d -p 81:80 docker/getting-started` | Levantar la imagen (contenerizar) getting-started como demonio en el puerto 81 del PC y lo traduce al 80 |
-|`docker ps -a` | mostrar las imágenes que tenemos descargadas |
-|`docker ps -a` | mostrar las imágenes que tenemos descargadas |
-|`docker ps -a` | mostrar las imágenes que tenemos descargadas |
+|`docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
+|`docker ps -a` | mostrar los contenedores y su estado |
+|`docker rm ID` | eliminar el contenedor con ese ID |
+
