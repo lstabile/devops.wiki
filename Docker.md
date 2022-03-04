@@ -170,10 +170,26 @@ Status: Downloaded newer image for sotobotero/udemy-devops:0.0.1
 docker.io/sotobotero/udemy-devops:0.0.1
 ```
 
-Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen. Los contenedores son los procesos en ejecución. 
+Si ejecutamos `docker image ls` veremos la misma descargada. El siguiente paso es instanciar un contenedor con esa imagen (los contenedores son los procesos en ejecución). 
 
 ```console
+lulu:Projects lstabile$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
+sotobotero/udemy-devops   0.0.1     37af101e3eb7   13 months ago   189MB
+```
 
+Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen. 
+
+```console
+lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotobotero/udemy-devops:0.0.1
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.3.4.RELEASE)
 ```
 
 # Comandos útiles
