@@ -184,7 +184,8 @@ Una vez descargada la imagen tenemos todo lo necesario para levantar un contened
 | `docker image ls` | listar imágenes |
 | `docker ps -a` | listar contenedores |
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
-| `docker start ID` | Iniciar el contenedor con el ID indicado |
-| `docker logs nombre_contenedor` | Ver logs de un contenedor |
-| `docker stop nombre_contenedor` | Detener la ejecución de un contenedor |
-| `docker rm ID` | eliminar el contenedor con el ID indicado |
+| `docker start CONTAINER_ID` | Iniciar el contenedor con el ID indicado (puede ser el nombre también) |
+| `docker logs CONTAINER_ID ` | Ver logs del contenedor con el ID indicado (puede ser el nombre también) |
+| `docker stop CONTAINER_ID ` | Detener la ejecución de un contenedor (puede ser el nombre también) |
+| `docker rm CONTAINER_ID` | eliminar el contenedor con el ID indicado (puede ser el nombre también) |
+| `docker image rm IMAGE_ID` | eliminar la imagen con el ID indicado |
