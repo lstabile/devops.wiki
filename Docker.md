@@ -170,6 +170,10 @@ Status: Downloaded newer image for sotobotero/udemy-devops:0.0.1
 docker.io/sotobotero/udemy-devops:0.0.1
 ```
 
+Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen.
+
+
+
 # Comandos útiles
 
 | Comando | Descripción |
