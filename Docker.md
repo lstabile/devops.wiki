@@ -144,6 +144,16 @@ Si en el paso anterior lo que descargamos fue _Docker Desktop_, _docker compose_
 
 Lo descargamos de [https://github.com/docker/compose/releases](https://github.com/docker/compose/releases). Debemos moverlo a un directorio donde permanecerá el ejecutable y agregar la ruta al _PATH_ para poder ejecutarlo desde cualquier directorio. Luego, con `docker-compose --version` chequeamos que haya quedado correctamente instalado. 
 
+# Trabajando con imágenes y contenedores
+
+Veremos a continuación como trabajar con imágenes y contenedores. Básicamente como descargar imágenes de un repositorio y como iniciar las aplicaciones.
+
+## Descargar una imagen
+
+```
+
+```
+
 # Comandos útiles
 
 | Comando | Descripción |
