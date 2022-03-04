@@ -172,15 +172,17 @@ docker.io/sotobotero/udemy-devops:0.0.1
 
 Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen.
 
+```console
 
+```
 
 # Comandos útiles
 
 | Comando | Descripción |
 |:--------|:------------|
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
-| `docker ps -a` | mostrar los contenedores y su estado |
 | `docker rm ID` | eliminar el contenedor con ese ID |
 | `docker pull sotobotero/udemy-devops:0.0.1` | descargar una imagen |
 | `docker image ls` | listar imágenes |
-|  | listar contenedores |
+| `docker ps -a` | listar contenedores |
+|  |  |
