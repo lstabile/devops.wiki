@@ -150,7 +150,7 @@ Veremos a continuación como trabajar con imágenes y contenedores. Básicamente
 
 ## Descargar una imagen
 
-```
+```console
 lulu:Projects lstabile$ docker pull sotobotero/udemy-devops:0.0.1
 0.0.1: Pulling from sotobotero/udemy-devops
 801bfaa63ef2: Pull complete 
