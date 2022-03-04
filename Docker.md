@@ -178,7 +178,7 @@ REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
 sotobotero/udemy-devops   0.0.1     37af101e3eb7   13 months ago   189MB
 ```
 
-Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen. 
+Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen. Con la opción `-p` mapeamos el puerto del sistema operativo con la del contenedor. Le pasamos dos porque uno es del frontend y el otro del backend. Con la opción `--name` le asignamos nombre. El último el el nombre de la imagen a instanciar.
 
 ```console
 lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotobotero/udemy-devops:0.0.1
@@ -193,6 +193,16 @@ lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotob
 ```
 
 Si abrimos un navegador y vamos a la url [http://localhost](http://localhost) veremos la aplicación web levantada. Incluso podemos ir a [http://localhost:8080](http://localhost:8080) y accederemos directamente a la interfaz de los microservicios de Swagger. 
+
+Con Control-C salimos de la consola. Con el comando `docker ps -a` podremos ver el contenedor finalizado. 
+
+```console
+lulu:Projects lstabile$ docker ps -a
+CONTAINER ID   IMAGE                           COMMAND             CREATED         STATUS                            PORTS     NAMES
+5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   6 minutes ago   Exited (130) About a minute ago             billingapp
+```
+
+Los logs lo podemos ver con `docker logs 5e52a4166ef2` o `docker logs billingapp`. 
 
 
 
