@@ -272,6 +272,10 @@ lulu:Projects lstabile$ docker image ls
 REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
 ```
 
+# _Docker Hub y Docker Compose_
+
+_Docker Hub_ es un repositorio de imágnes disponible en: [https://hub.docker.com/](https://hub.docker.com/). Allí mismo podremos ver imágenes oficiales como ser Postgres, Oracle, Java8 y de terceros. 
+
 # Comandos útiles
 
 | Comando | Descripción |
