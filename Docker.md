@@ -231,6 +231,47 @@ CONTAINER ID   IMAGE                           COMMAND             CREATED      
 5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   14 minutes ago   Up About a minute   0.0.0.0:80->80/tcp, 0.0.0.0:8080->8080/tcp   billingapp
 ```
 
+Para detener la ejecución de un contenedor ejecutamos `docker stop CONTAINER_ID`. 
+
+```console
+lulu:Projects lstabile$ docker stop billingapp
+billingapp
+lulu:Projects lstabile$ docker ps -a
+CONTAINER ID   IMAGE                           COMMAND             CREATED          STATUS                        PORTS     NAMES
+5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   17 minutes ago   Exited (137) 12 seconds ago             billingapp
+```
+
+Finalmente para eliminar un contenedor (bajar la instancia), la que debe estar detenida (_stopped_) ejecutamos `docker rm CONTAINER_ID`. Luego, para eliminar una imagen ejecutamos `docker image rm IMAGE_ID`.
+
+```console
+lulu:Projects lstabile$ docker ps -a
+CONTAINER ID   IMAGE                           COMMAND             CREATED          STATUS                        PORTS     NAMES
+5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   17 minutes ago   Exited (137) 12 seconds ago             billingapp
+lulu:Projects lstabile$ docker rm 5e52a4166ef2
+5e52a4166ef2
+lulu:Projects lstabile$ docker image ls
+REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
+sotobotero/udemy-devops   0.0.1     37af101e3eb7   13 months ago   189MB
+lulu:Projects lstabile$ docker image rm 37af101e3eb7
+Untagged: sotobotero/udemy-devops:0.0.1
+Untagged: sotobotero/udemy-devops@sha256:1ab27182ad67fc0392230c8c2b724e3ec220dbf7c02c9d90c5dee948bf66dd8e
+Deleted: sha256:37af101e3eb7f2eea38f18368599461bf076ea119e7f00125d8609321fb08c85
+Deleted: sha256:2d44d45b5f54fbd181da7ce80b386e9eb3feef86adaaa51fddef52b19434e7a4
+Deleted: sha256:906f797ff79e96affd5a2df85fbed3c8bad0df0f78e7b2f1d9e6951878eeda8a
+Deleted: sha256:d8b9925381b15be3884d0276df9753d9193f08419988542b1c9c2b55d67e877b
+Deleted: sha256:3547fd5283e8ce85acf68bf1325f06a9248f8347ec933ffb733e5cc5abd722fc
+Deleted: sha256:f98bbea4e09c4a6b06004e84e289a3e3dcf84f0c6d025759ebc6bd92cd902018
+Deleted: sha256:732778f7f6137346ed9141156ea015685de2a281c71b3e04d83d620e475739c5
+Deleted: sha256:5ec5038fe0ffd1e2b1ce07d5ca025d3e16aa5c5f815452d2d58cfda8da9fb025
+Deleted: sha256:41d2e92ec9d933298115cd01bae2d829a74fdab4817485c525825a1006a115bb
+Deleted: sha256:8c8641668583c076b6b0ab21acb272b9e693df25789c45efdd74e4f66c3249b3
+Deleted: sha256:ba6fbd74fed2b1637de4430d2030389a419c0243a9f0b64443f2df032e46fa20
+Deleted: sha256:9eb5ffb63a02018a7a90c5e26345e773faefe07eec78b155e6c994c2a35f97b9
+Deleted: sha256:777b2c648970480f50f5b4d0af8f9a8ea798eea43dbcf40ce4a8c7118736bdcf
+lulu:Projects lstabile$ docker image ls
+REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
+```
+
 # Comandos útiles
 
 | Comando | Descripción |
