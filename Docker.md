@@ -309,6 +309,17 @@ services:
 Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_. Para descargar las imágenes ejecutamos `docker-compose pull`
 
 
+```console
+lulu:docker-ejemplo lstabile$ docker-compose pull
+Pulling db      ... done
+Pulling adminer ... done
+lulu:docker-ejemplo lstabile$ ls
+docker-compose.yml
+lulu:docker-ejemplo lstabile$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+adminer      latest    a1eba4435d86   29 hours ago   92.2MB
+postgres     latest    f98d2cc7f971   2 days ago     374MB
+```
 
 
 # Comandos útiles
