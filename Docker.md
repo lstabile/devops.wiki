@@ -276,7 +276,28 @@ REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
 
 _Docker Hub_ es un repositorio de imágnes disponible en: [https://hub.docker.com/](https://hub.docker.com/). Allí mismo podremos ver imágenes oficiales como ser Postgres, Oracle, Java8 y de terceros. 
 
-A continuación veremos un ejemplo para utilizar una imagen de postres. Tenemos dos alternativas, por un lado podríamos descargarla como hasta ahora utilizando `docker pull postres` y luego `docker run --name some-postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres` tal como se indica en la url `https://hub.docker.com/_/postgres` o haciéndolo por medio de un archivo _yml_ y utilizando _docker-compose_. 
+A continuación veremos un ejemplo para utilizar una imagen de postres. Tenemos dos alternativas, por un lado podríamos descargarla como hasta ahora utilizando `docker pull postres` y luego `docker run --name some-postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres` tal como se indica en la url `https://hub.docker.com/_/postgres`, sección _"How to use this image"_. La otra alternativa es por medio de un archivo _yml_ y utilizando _docker-compose_. En esta seccion iremos por la segunda alternativa.
+
+Creamos un directorio con el nombre _ejemplo-postgres_ y un archivo _app.yml_ con el siguiente contenido:
+
+```yml
+# Use postgres/example user/password credentials
+version: '3.1'
+
+services:
+
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: example
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 9090:8080
+```
 
 
 # Comandos útiles
