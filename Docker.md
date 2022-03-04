@@ -151,7 +151,7 @@ Veremos a continuación como trabajar con imágenes y contenedores. Básicamente
 ## Descargar una imagen
 
 ```console
-lulu:Projects lstabile$ docker pull sotobotero/udemy-devops:0.0.1
+lulu:~ lstabile$ docker pull sotobotero/udemy-devops:0.0.1
 0.0.1: Pulling from sotobotero/udemy-devops
 801bfaa63ef2: Pull complete 
 b1242e25d284: Pull complete 
@@ -173,7 +173,7 @@ docker.io/sotobotero/udemy-devops:0.0.1
 Si ejecutamos `docker image ls` veremos la misma descargada. El siguiente paso es instanciar un contenedor con esa imagen (los contenedores son los procesos en ejecución). 
 
 ```console
-lulu:Projects lstabile$ docker image ls
+lulu:~ lstabile$ docker image ls
 REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
 sotobotero/udemy-devops   0.0.1     37af101e3eb7   13 months ago   189MB
 ```
@@ -181,7 +181,7 @@ sotobotero/udemy-devops   0.0.1     37af101e3eb7   13 months ago   189MB
 Una vez descargada la imagen tenemos todo lo necesario para levantar un contenedor con la aplicación. Con el siguiente comando le decimos a _docker engine_ que ejecute un contenedor partiendo de cierta imagen. Con la opción `-p` mapeamos el puerto del sistema operativo con la del contenedor. Le pasamos dos porque uno es del frontend y el otro del backend. Con la opción `--name` le asignamos nombre. El último el el nombre de la imagen a instanciar.
 
 ```console
-lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotobotero/udemy-devops:0.0.1
+lulu:~ lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotobotero/udemy-devops:0.0.1
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -198,7 +198,7 @@ Si abrimos un navegador y vamos a la url [http://localhost](http://localhost) ve
 Con Control-C salimos de la consola. Con el comando `docker ps -a` podremos ver el contenedor finalizado. 
 
 ```console
-lulu:Projects lstabile$ docker ps -a
+lulu:~ lstabile$ docker ps -a
 CONTAINER ID   IMAGE                           COMMAND             CREATED         STATUS                            PORTS     NAMES
 5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   6 minutes ago   Exited (130) About a minute ago             billingapp
 ```
@@ -216,6 +216,19 @@ lulu:Projects lstabile$ docker logs billingapp
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::        (v2.3.4.RELEASE)
 ...
+```
+
+Para iniciar la ejecución de un contenedor ya instanciado ejecutamos `docker start CONTAINER_ID`. Para obtener el listado de los contenedores instancias utilizamos el comando `docker ps -a`.
+
+```console
+lulu:~ lstabile$ docker ps -a
+CONTAINER ID   IMAGE                           COMMAND             CREATED          STATUS                       PORTS     NAMES
+5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   13 minutes ago   Exited (130) 8 minutes ago             billingapp
+lulu:Projects lstabile$ docker start billingapp
+billingapp
+lulu:Projects lstabile$ docker ps -a
+CONTAINER ID   IMAGE                           COMMAND             CREATED          STATUS              PORTS                                        NAMES
+5e52a4166ef2   sotobotero/udemy-devops:0.0.1   "sh /appshell.sh"   14 minutes ago   Up About a minute   0.0.0.0:80->80/tcp, 0.0.0.0:8080->8080/tcp   billingapp
 ```
 
 # Comandos útiles
