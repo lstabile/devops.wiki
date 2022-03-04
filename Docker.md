@@ -151,14 +151,31 @@ Veremos a continuación como trabajar con imágenes y contenedores. Básicamente
 ## Descargar una imagen
 
 ```
-
+lulu:Projects lstabile$ docker pull sotobotero/udemy-devops:0.0.1
+0.0.1: Pulling from sotobotero/udemy-devops
+801bfaa63ef2: Pull complete 
+b1242e25d284: Pull complete 
+7453d3e6b909: Pull complete 
+07ce7418c4f8: Pull complete 
+e295e0624aa3: Pull complete 
+7423857fcdfd: Pull complete 
+cb94b3a1256c: Pull complete 
+e0b72dbcb635: Pull complete 
+6112168fe668: Pull complete 
+0f10d06d16e3: Pull complete 
+3c54b7ca75b3: Pull complete 
+95d16baf9842: Pull complete 
+Digest: sha256:1ab27182ad67fc0392230c8c2b724e3ec220dbf7c02c9d90c5dee948bf66dd8e
+Status: Downloaded newer image for sotobotero/udemy-devops:0.0.1
+docker.io/sotobotero/udemy-devops:0.0.1
 ```
 
 # Comandos útiles
 
 | Comando | Descripción |
 |:--------|:------------|
-|`docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
-|`docker ps -a` | mostrar los contenedores y su estado |
-|`docker rm ID` | eliminar el contenedor con ese ID |
+| `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
+| `docker pull sotobotero/udemy-devops:0.0.1` | descargar una imagen |
+| `docker ps -a` | mostrar los contenedores y su estado |
+| `docker rm ID` | eliminar el contenedor con ese ID |
 
