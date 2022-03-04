@@ -190,6 +190,7 @@ lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotob
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::        (v2.3.4.RELEASE)
+...
 ```
 
 Si abrimos un navegador y vamos a la url [http://localhost](http://localhost) veremos la aplicación web levantada. Incluso podemos ir a [http://localhost:8080](http://localhost:8080) y accederemos directamente a la interfaz de los microservicios de Swagger. 
@@ -204,7 +205,18 @@ CONTAINER ID   IMAGE                           COMMAND             CREATED      
 
 Los logs lo podemos ver con `docker logs 5e52a4166ef2` o `docker logs billingapp`. 
 
+```console
+lulu:Projects lstabile$ docker logs billingapp
 
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.3.4.RELEASE)
+...
+```
 
 # Comandos útiles
 
