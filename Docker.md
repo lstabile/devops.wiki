@@ -347,6 +347,17 @@ Luego vamos a un navegador e ingresamos la url [http://localhost:9090](http://lo
 
 Luego para detener los contenedores ejecutamos `docker stop adminer` y `docker stop postgres`. 
 
+```console
+lulu:docker-ejemplo lstabile$ docker stop adminer
+adminer
+lulu:docker-ejemplo lstabile$ docker stop postgres
+postgres
+lulu:docker-ejemplo lstabile$ docker ps -a
+CONTAINER ID   IMAGE      COMMAND                  CREATED          STATUS                     PORTS     NAMES
+5fe0533f1984   adminer    "entrypoint.sh docke…"   14 minutes ago   Exited (0) 9 seconds ago             adminer
+2d9a464a3866   postgres   "docker-entrypoint.s…"   14 minutes ago   Exited (0) 3 seconds ago             postgres
+```
+
 # Orquestar un servicio con dos imágenes 
 
 # Comandos útiles
