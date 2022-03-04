@@ -329,6 +329,26 @@ Pulling db      ... done
 Pulling adminer ... done
 ```
 
+Una vez descargadas las imágenes procedemos a inicializar dos contenedores con esas imágenes partiendo del _yml_ dado que todo lo administramos en el mismo conjunto. 
+
+```console
+lulu:docker-ejemplo lstabile$ docker-compose -f stackdb.yml up -d
+Recreating postgres ... done
+Creating adminer    ... done
+lulu:docker-ejemplo lstabile$ docker ps -a
+CONTAINER ID   IMAGE      COMMAND                  CREATED         STATUS         PORTS                    NAMES
+5fe0533f1984   adminer    "entrypoint.sh docke…"   6 seconds ago   Up 4 seconds   0.0.0.0:9090->8080/tcp   adminer
+2d9a464a3866   postgres   "docker-entrypoint.s…"   7 seconds ago   Up 5 seconds   0.0.0.0:5433->5432/tcp   postgres
+```
+
+Vemos que el contenedor que instancia la imagen `adminer` esta escuchando en el puerto externo 9090 y en el puerto interno 8080. También vemos que el contenedor que instancia la imagen `postgres` esta escuchando en el puerto externo 5433 y en el puerto interno 5432. 
+
+Luego vamos a un navegador e ingresamos la url [http://localhost:9090](http://localhost:9090) y veremos la interfaz de _adminer_. Tener en cuenta que el nombre del servidor es el que especificamos como servicio `db` con `container_name: postgres`. 
+
+Luego para detener los contenedores ejecutamos `docker stop adminer` y `docker stop postgres`. 
+
+# Orquestar un servicio con dos imágenes 
+
 # Comandos útiles
 
 | Comando | Descripción |
