@@ -306,8 +306,8 @@ services:
     ports:
       - 9090:8080
 ```
-Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_. Notar en el archivo la dependencia, el servicio `adminer` depende de `db` la cual instancia a la imagen `postgres`.  Para descargar las imágenes ejecutamos `docker-compose pull`
 
+Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_. Notar en el archivo la dependencia, el servicio `adminer` depende de `db` la cual instancia a la imagen `postgres`. Para descargar las imágenes ejecutamos `docker-compose pull`
 
 ```console
 lulu:docker-ejemplo lstabile$ docker-compose pull
@@ -321,6 +321,13 @@ adminer      latest    a1eba4435d86   29 hours ago   92.2MB
 postgres     latest    f98d2cc7f971   2 days ago     374MB
 ```
 
+Si el archivo _yml_ se llamara por ejemplo _stackdb.yml_ debemos indicarlo con la opción `-f stackdb.yml`. Por ejemplo:
+
+```console
+lulu:docker-ejemplo lstabile$ docker-compose -f stackdb.yml pull
+Pulling db      ... done
+Pulling adminer ... done
+```
 
 # Comandos útiles
 
