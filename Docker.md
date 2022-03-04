@@ -192,6 +192,10 @@ lulu:Projects lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp sotob
  :: Spring Boot ::        (v2.3.4.RELEASE)
 ```
 
+Si abrimos un navegador y vamos a la url [http://localhost](http://localhost) veremos la aplicación web levantada. Incluso podemos ir a [http://localhost:8080](http://localhost:8080) y accederemos directamente a la interfaz de los microservicios de Swagger. 
+
+
+
 # Comandos útiles
 
 | Comando | Descripción |
