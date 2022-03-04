@@ -306,7 +306,9 @@ services:
     ports:
       - 9090:8080
 ```
-Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_.
+Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_. Para descargar las imágenes ejecutamos `docker-compose pull`
+
+
 
 
 # Comandos útiles
