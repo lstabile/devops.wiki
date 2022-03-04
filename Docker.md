@@ -179,7 +179,8 @@ Una vez descargada la imagen tenemos todo lo necesario para levantar un contened
 | Comando | Descripción |
 |:--------|:------------|
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
-| `docker pull sotobotero/udemy-devops:0.0.1` | descargar una imagen |
 | `docker ps -a` | mostrar los contenedores y su estado |
 | `docker rm ID` | eliminar el contenedor con ese ID |
-
+| `docker pull sotobotero/udemy-devops:0.0.1` | descargar una imagen |
+|  | listar imágenes |
+|  | listar contenedores |
