@@ -278,7 +278,7 @@ _Docker Hub_ es un repositorio de imágnes disponible en: [https://hub.docker.co
 
 A continuación veremos un ejemplo para utilizar una imagen de postres. Tenemos dos alternativas, por un lado podríamos descargarla como hasta ahora utilizando `docker pull postres` y luego `docker run --name some-postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres` tal como se indica en la url `https://hub.docker.com/_/postgres`, sección _"How to use this image"_. La otra alternativa es por medio de un archivo _yml_ y utilizando _docker-compose_. En esta seccion iremos por la segunda alternativa.
 
-Creamos un directorio con el nombre _ejemplo-postgres_ y un archivo _app.yml_ con el siguiente contenido:
+Creamos un directorio con el nombre _ejemplo-postgres_ y un archivo _docker-compose.yml_ con el siguiente contenido:
 
 ```yml
 # Use postgres/example user/password credentials
@@ -287,17 +287,26 @@ version: '3.1'
 services:
 
   db:
+    container_name: postgres
     image: postgres
     restart: always
+    ports:
+      - 5432:5432
     environment:
-      POSTGRES_PASSWORD: example
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qwerty
+      POSTGRES_DB: postgres
 
   adminer:
+    container_name: adminer
     image: adminer
     restart: always
+    depends_on:
+      - db
     ports:
       - 9090:8080
 ```
+Podríamos nombrarlo diferente al archivo _yml_ pero en ese caso al momento de ejecutarlo tendríamos que referenciarlo directamente. Con _docker-compose.yml_ ya lo carga directamente al ejecutar el comando _docker-compose_.
 
 
 # Comandos útiles
