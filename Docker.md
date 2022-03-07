@@ -525,6 +525,50 @@ lulu:docker-buillingApp lstabile$ docker run -p 80:80 -p 8080:8080 --name billin
 2022-03-07 15:37:11.649  INFO 7 --- [           main] c.p.billing.InvoiceApplication           : Started InvoiceApplication in 22.175 seconds (JVM running for 23.936)
 ```
 
+Para subir la imagen a docker hub vamos al sitio web [https://hub.docker.com](https://hub.docker.com), opción Repositories y _Create Repository_ y elegimos un nombre y una descripción para el mismo. Desde la consola ejecutamos el comando de abajo para referenciar por medio de tag al nombre indicado en _docker hub_. 
+
+```console
+lulu:docker-buillingApp lstabile$ docker tag billingapp:prod lstabile/billingapp:0.0.1
+lulu:docker-buillingApp lstabile$
+```
+
+Luego, con `docker login` nos logueamos a _docker hub_ desde la consola. 
+
+```console
+lulu:docker-buillingApp lstabile$ docker login
+Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
+Username: lstabile
+Password: 
+Login Succeeded
+```
+
+Luego chequeamos que tenemos la imagen `lstabile/billingapp` local con el tag `0.0.1` y lo subimos con `docker push` como mostramos abajo.
+
+```console
+lulu:docker-buillingApp lstabile$ docker image ls
+REPOSITORY            TAG       IMAGE ID       CREATED          SIZE
+billingapp            prod      0a1575351bea   39 minutes ago   193MB
+lstabile/billingapp   0.0.1     0a1575351bea   39 minutes ago   193MB
+adminer               latest    a1eba4435d86   4 days ago       92.2MB
+postgres              latest    f98d2cc7f971   5 days ago       374MB
+lulu:docker-buillingApp lstabile$ docker push lstabile/billingapp:0.0.1
+The push refers to repository [docker.io/lstabile/billingapp]
+8f30a0cb139b: Pushed 
+594149116e90: Pushed 
+45a706072fef: Pushed 
+17c047275123: Pushed 
+6491803e1b00: Pushed 
+9fc6799be8f7: Pushed 
+3b4d5e60e544: Pushed 
+6fda88393b8b: Mounted from library/nginx 
+a770f8eba3cb: Mounted from library/nginx 
+318191938fd7: Mounted from library/nginx 
+89f4d03665ce: Mounted from library/nginx 
+67bae81de3dc: Mounted from library/nginx 
+8d3ac3489996: Mounted from library/nginx 
+0.0.1: digest: sha256:d308bba35619fbdd33dd46626914268da6d50b5d304339b2b8239759abde8bb4 size: 3034
+```
+
 # Comandos útiles
 
 | Comando | Descripción |
@@ -538,3 +582,6 @@ lulu:docker-buillingApp lstabile$ docker run -p 80:80 -p 8080:8080 --name billin
 | `docker stop CONTAINER_ID ` | Detener la ejecución de un contenedor (puede ser el nombre también) |
 | `docker rm CONTAINER_ID` | eliminar el contenedor con el ID indicado (puede ser el nombre también) |
 | `docker image rm IMAGE_ID` | eliminar la imagen con el ID indicado |
+| `docker tag ` | renombrar una imagen local |
+| `docker login` |  |
+| `docker push` | |
