@@ -442,6 +442,10 @@ while sleep 60; do
 done
 ```
 
+## Proceso de _compilación_ y subida a _docker hub_.
+
+En primer lugar vamos a la terminal y analizamos las imágenes que tenemos descargadas con `docker image ls`. En caso de que aparezca la imagen buillingApp ejecutamos `docker image rm buillingApp:prod`. Notar que `prod` es el tag asociado a la imagen y el cual se muestra en la columna TAG del comando `docker image ls`.
+
 # Comandos útiles
 
 | Comando | Descripción |
