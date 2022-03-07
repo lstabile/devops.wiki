@@ -364,10 +364,12 @@ Las buenas prácticas indican que armemos una imagen para cada servicio y luego 
 
 Para crear una imagen se utilizan ciertas palabras reservadas que entiende el _Docker Engine_. 
 * **FROM **indica la imagen base que vamos a tomar. La misma la podemos buscar en [https://hub.docker.com/](https://hub.docker.com/). Por ejemplo nginx que es una imagen de linux. En _docker hub_ podemos buscarla y ver que esa imagen tiene un `tag` que es `alpine` lo cual indica una distribución de linux que es muy liviana.
+* **RUN** permite ejecutar comandos durante la construcción de la imagen. Por ejemplo, en una distribución `alpine` podemos ejecutar `apk -U` para actualizar los paquetes, y un `add `para instalar `openjdk8`. Seguido podríamos eliminar todo el contenido del un directorio cache como en el ejemplo de abajo. 
 
 ```Dockerfile
 FROM nginx:alpine
-
+RUN apk -U add openjdk8 \
+    && rm -rf /var/cache/apk/*;
 ```
 
 # Comandos útiles
