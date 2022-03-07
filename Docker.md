@@ -569,6 +569,15 @@ a770f8eba3cb: Mounted from library/nginx
 0.0.1: digest: sha256:d308bba35619fbdd33dd46626914268da6d50b5d304339b2b8239759abde8bb4 size: 3034
 ```
 
+# Componentes
+
+* **Docker** es la tecnología que nos permite crear contenedores. Básicamente nos referimos al _docker engine_ y por medio del cual creamos imágenes, contenedores y levantar aplicaciones.
+* **Dockerfile** es un archivo descriptivo que define las imágenes.
+* **Docker-compose** es un sistema auxiliar a _docker engine_ que nos permite definir orquestaciones. Esto es, servicios que requieren múltiples imágenes y múltiples contenedores, de modo que lo podamos gestionar de forma sencilla. Es un orquestador de contenedores, al igual que Kubernetes.
+* **Archivo docker compose yml** es el archivo sobre el cual trabaja _docker-compose_. 
+
+
+
 # Comandos útiles
 
 | Comando | Descripción |
