@@ -368,7 +368,8 @@ Para crear una imagen se utilizan ciertas palabras reservadas que entiende el _D
 * **ENV** permite definir variables de entorno.
 * **ARG** permite pasar argumentos al momento de instanciar la imagen en un contenedor.
 * **ADD** permite copiar un archivo local dentro de la imagen y eventualmente renombrarla.
-* **VOLUME** permite definir un volumen
+* **VOLUME** permite definir un volumen de modo de poder compartir almacenamiento desde el sistema operativo (donde corren todos los contenedores) y el contenedor instanciado a partir de la imagen. En lugar de usar el filesystem del contenedor estaría utilizando el filesystem del sistema operativo.
+* **COPY** permite copiar archivos del sistema operativo al contenedor
 
 ```Dockerfile
 FROM nginx:alpine
@@ -386,6 +387,16 @@ ADD ${JAR_FILE} app.jar
 
 # use a volume is more efficient than a filesystem
 VOLUME /tmp
+
+RUN rm -rf /usr/share/nginx/html/*
+# nginx.conf is hte nginx configuration file
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY dist/billingApp /usr/share/nginx/html
+COPY appshell.sh appshell.sh
+
+# expose ports 8080 for java swagger app and 80 for nginx app
+EXPOSE 80 8080
+ENTRYPOINT ["sh", /appshell.sh]
 ```
 
 # Comandos útiles
