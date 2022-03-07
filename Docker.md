@@ -575,6 +575,11 @@ a770f8eba3cb: Mounted from library/nginx
 * **Dockerfile** es un archivo descriptivo que define las imágenes.
 * **Docker-compose** es un sistema auxiliar a _docker engine_ que nos permite definir orquestaciones. Esto es, servicios que requieren múltiples imágenes y múltiples contenedores, de modo que lo podamos gestionar de forma sencilla. Es un orquestador de contenedores, al igual que Kubernetes.
 * **Archivo docker compose yml** es el archivo sobre el cual trabaja _docker-compose_. 
+* **Docker Desktop** es una aplicación disponible para Windows y Mac que trae todo lo descrito arriba de forma integrada. Se suele utilizar en ambiente de desarrollo. 
+
+En caso de instalarse de forma separada en sistemas operativos linux, es importante respetar la tabla de compatibilidad disponible en [https://docs.docker.com/compose/compose-file/](https://docs.docker.com/compose/compose-file/) dado que el archivo que utiliza _docker-compose_ debe ser compatible con la versión de _Docker_. Ese número de versión es el que se especifica mismo en el archivo yml. 
+
+# Docker Compose
 
 
 
