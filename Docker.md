@@ -444,7 +444,86 @@ done
 
 ## Proceso de _compilación_ y subida a _docker hub_.
 
-En primer lugar vamos a la terminal y analizamos las imágenes que tenemos descargadas con `docker image ls`. En caso de que aparezca la imagen buillingApp ejecutamos `docker image rm buillingApp:prod`. Notar que `prod` es el tag asociado a la imagen y el cual se muestra en la columna TAG del comando `docker image ls`.
+En primer lugar vamos a la terminal y analizamos las imágenes que tenemos descargadas con `docker image ls`. En caso de que aparezca la imagen buillingApp ejecutamos `docker image rm buillingApp:prod`. Notar que `prod` es el tag asociado a la imagen y el cual se muestra en la columna TAG del comando `docker image ls`. En caso de no poder eliminarse seguramente sea porque esta siendo utilizado por algún contenedor. Debemos eliminar el contenedor con `docker rm CONTAINER_ID`. En caso de que siga dando el error podemos forzar la eliminación con la opción `--force` del comando `docker image rm buillingApp`. 
+
+A continuación vamos al directorio donde se encuentra el Dockerfile del proyecto y ejecutamos el comando `docker build` para compilar la imagen a partir del Dockerfile. Los parámetros `-t billingapp:prod --no-cache --build-arg JAR_FILE=target/billing-0.0.1-SNAPSHOT.jar .` indican el nombre de la imagen (billingapp) y su tag (prod), el no uso de cache, el parámetro JAR_FILE indicado en el Dockerfile y el contexto de ejecución del del `docker build`.
+
+```console
+lulu:docker-buillingApp lstabile$ ls -la
+total 32
+drwxr-xr-x@  8 lstabile  staff   272 Feb  8  2021 .
+drwxrwxrwx  11 lstabile  staff   374 Mar  7 11:03 ..
+-rw-r--r--@  1 lstabile  staff   552 Feb  8  2021 Dockerfile
+-rw-r--r--@  1 lstabile  staff  1044 Feb  6  2021 appshell.sh
+drwxr-xr-x@  3 lstabile  staff   102 Feb  6  2021 dist
+-rw-r--r--@  1 lstabile  staff   225 Feb  6  2021 nginx.conf
+-rw-r--r--@  1 lstabile  staff   395 Feb  8  2021 stackdb.yml
+drwxr-xr-x@  3 lstabile  staff   102 Feb  6  2021 target
+lulu:docker-buillingApp lstabile$ docker build -t billingapp:prod --no-cache --build-arg JAR_FILE=target/billing-0.0.1-SNAPSHOT.jar .
+[+] Building 26.0s (13/13) FINISHED                                                                                                     
+ => [internal] load build definition from Dockerfile                                                                               0.2s
+ => => transferring dockerfile: 120B                                                                                               0.0s
+ => [internal] load .dockerignore                                                                                                  0.1s
+ => => transferring context: 2B                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine                                                                    3.4s
+ => CACHED [1/8] FROM docker.io/library/nginx:alpine@sha256:da9c94bec1da829ebd52431a84502ec471c8e548ffb2cedbf36260fd9bd1d4d3       0.0s
+ => [internal] load build context                                                                                                  0.1s
+ => => transferring context: 1.71kB                                                                                                0.0s
+ => [2/8] RUN apk -U add openjdk8     && rm -rf /var/cache/apk/*;                                                                 14.5s
+ => [3/8] RUN apk add ttf-dejavu                                                                                                   2.0s 
+ => [4/8] ADD target/billing-0.0.1-SNAPSHOT.jar app.jar                                                                            1.7s 
+ => [5/8] RUN rm -rf /usr/share/nginx/html/*                                                                                       0.5s 
+ => [6/8] COPY nginx.conf /etc/nginx/nginx.conf                                                                                    0.2s 
+ => [7/8] COPY dist/billingApp /usr/share/nginx/html                                                                               0.3s 
+ => [8/8] COPY appshell.sh appshell.sh                                                                                             0.1s 
+ => exporting to image                                                                                                             2.8s
+ => => exporting layers                                                                                                            2.6s
+ => => writing image sha256:0a1575351beaaa55f5b9272b99ee1423bfcaa522a055953c1310a352fda19bbf                                       0.0s
+ => => naming to docker.io/library/billingapp:prod    
+```
+
+Antes de subirla al repositorio vamos a probarla con el comando `docker run`.
+
+```console
+lulu:docker-buillingApp lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp buillingapp:prod
+Unable to find image 'buillingapp:prod' locally
+docker: Error response from daemon: pull access denied for buillingapp, repository does not exist or may require 'docker login': denied: requested access to the resource is denied.
+See 'docker run --help'.
+lulu:docker-buillingApp lstabile$ docker run -p 80:80 -p 8080:8080 --name billingapp billingapp:prod
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.3.4.RELEASE)
+
+2022-03-07 15:36:51.532  INFO 7 --- [           main] c.p.billing.InvoiceApplication           : Starting InvoiceApplication v0.0.1-SNAPSHOT on cdfe3da15b80 with PID 7 (/app.jar started by root in /)
+2022-03-07 15:36:51.551  INFO 7 --- [           main] c.p.billing.InvoiceApplication           : No active profile set, falling back to default profiles: default
+2022-03-07 15:36:56.560  INFO 7 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFERRED mode.
+2022-03-07 15:36:56.981  INFO 7 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 378ms. Found 1 JPA repository interfaces.
+2022-03-07 15:36:59.692  INFO 7 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2022-03-07 15:36:59.743  INFO 7 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2022-03-07 15:36:59.744  INFO 7 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.38]
+2022-03-07 15:37:00.044  INFO 7 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2022-03-07 15:37:00.044  INFO 7 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 7901 ms
+2022-03-07 15:37:01.062  INFO 7 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2022-03-07 15:37:01.207  INFO 7 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2022-03-07 15:37:02.533  INFO 7 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2022-03-07 15:37:02.926  INFO 7 --- [         task-1] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2022-03-07 15:37:03.188  WARN 7 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2022-03-07 15:37:03.785  INFO 7 --- [         task-1] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.4.21.Final
+2022-03-07 15:37:05.065  INFO 7 --- [         task-1] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.0.Final}
+2022-03-07 15:37:06.124  INFO 7 --- [         task-1] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2022-03-07 15:37:07.243  INFO 7 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@332729ad, org.springframework.security.web.context.SecurityContextPersistenceFilter@3e6f3f28, org.springframework.security.web.header.HeaderWriterFilter@c7045b9, org.springframework.web.filter.CorsFilter@75d2da2d, org.springframework.security.web.authentication.logout.LogoutFilter@3c01cfa1, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@13d4992d, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2474f125, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5717c37, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4278284b, org.springframework.security.web.session.SessionManagementFilter@6aa61224, org.springframework.security.web.access.ExceptionTranslationFilter@327af41b, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@418c5a9c]
+2022-03-07 15:37:09.025  INFO 7 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2022-03-07 15:37:10.555  INFO 7 --- [           main] DeferredRepositoryInitializationListener : Triggering deferred initialization of Spring Data repositories…
+2022-03-07 15:37:10.563  INFO 7 --- [         task-1] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2022-03-07 15:37:10.625  INFO 7 --- [         task-1] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2022-03-07 15:37:11.613  INFO 7 --- [           main] DeferredRepositoryInitializationListener : Spring Data repositories initialized!
+2022-03-07 15:37:11.649  INFO 7 --- [           main] c.p.billing.InvoiceApplication           : Started InvoiceApplication in 22.175 seconds (JVM running for 23.936)
+```
 
 # Comandos útiles
 
