@@ -582,6 +582,6 @@ a770f8eba3cb: Mounted from library/nginx
 | `docker stop CONTAINER_ID ` | Detener la ejecución de un contenedor (puede ser el nombre también) |
 | `docker rm CONTAINER_ID` | eliminar el contenedor con el ID indicado (puede ser el nombre también) |
 | `docker image rm IMAGE_ID` | eliminar la imagen con el ID indicado |
-| `docker tag IMAGE_NAME:TAG IMAGE_NEW_NAME:NEW_TAG` | renombrar una imagen local |
+| `docker tag IMAGE_ID:TAG NEW_IMAGE_ID:NEW_TAG` | renombrar una imagen local |
 | `docker login` | loguearnos desde consola a docker hub |
-| `docker push IMAGE_NAME:TAG` | subir una imagen a docker hub |
+| `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
