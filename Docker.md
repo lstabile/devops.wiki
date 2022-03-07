@@ -370,7 +370,7 @@ Para crear una imagen se utilizan ciertas palabras reservadas que entiende el _D
 * **ADD** permite copiar un archivo local dentro de la imagen y eventualmente renombrarla.
 * **VOLUME** permite definir un volumen de modo de poder compartir almacenamiento desde el sistema operativo (donde corren todos los contenedores) y el contenedor instanciado a partir de la imagen. En lugar de usar el filesystem del contenedor estaría utilizando el filesystem del sistema operativo.
 * **COPY** permite copiar archivos del sistema operativo al contenedor
-* ENTRYPOINT permite indicar el comando a ejecutar cuando se instancie la imagen en un contenedor a diferencia del resto que se ejecutan al construir la imagen.
+* ENTRYPOINT permite indicar el comando a ejecutar cuando se instancie la imagen en un contenedor a diferencia del resto que se ejecutan al construir ("compilación") la imagen.
 
 ```Dockerfile
 FROM nginx:alpine
