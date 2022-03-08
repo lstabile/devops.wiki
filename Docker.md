@@ -617,6 +617,19 @@ Ejemplo:
   - /var/lib/postgres_data: /var/lib/postgresql/data
 ```
 
+## Puerto
+
+Mapeo entre los puertos del sistema operativo donde corre _docker engine_ y los contenedores. La sintaxis para definir el mapeo es el puerto del sistema operativo, dos puntos y el puerto del contendor al que se mapea el primero. Por ejemplo:
+
+```yml
+ports:
+  - 8082:8080
+```
+
+Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
+
+ 
+
 # Comandos útiles
 
 | Comando | Descripción |
