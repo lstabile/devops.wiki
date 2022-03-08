@@ -584,10 +584,19 @@ En caso de instalarse de forma separada en sistemas operativos linux, es importa
 Entre la versión 1 y la 2 de docker compose cambió la semántica del comando como vemos abajo. Siempre que ejecutemos `docker compose` estaremos usando la versión nueva de docker compose y siempre que usemos el guión en el medio (`docker-compose`) estaremos usando la vieja.
 
 ```console
-lulu:docker-buillingApp lstabile$ docker-compose --version
+lulu:docker-billingapp lstabile$ docker-compose --version
 docker-compose version 1.29.2, build 5becea4c
-lulu:docker-buillingApp lstabile$ docker compose version
+lulu:docker-billingapp lstabile$ docker compose version
 Docker Compose version v2.2.3
+```
+
+Instanciamos la imagen billingapp en un contenedor:
+
+```console
+lulu:docker-billingapp lstabile$ docker compose -f stackdb.yml up -d
+[+] Running 2/2
+ ⠿ Container postgres  Started                                                                                                     1.0s
+ ⠿ Container adminer   Started
 ```
 
 # Comandos útiles
