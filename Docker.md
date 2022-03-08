@@ -613,7 +613,7 @@ local_file_system_path: container_mount_path
 Por ejemplo:
 
 ```yml
-Ejemplo:
+volumes:
   - /var/lib/postgres_data: /var/lib/postgresql/data
 ```
 
