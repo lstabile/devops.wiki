@@ -630,13 +630,13 @@ lulu:docker-billingapp lstabile$ docker compose -f stackdb.yml up -d
 
 ## Orquestación con imágenes independientes
 
-Una orquestación con imágenes independientes la podemos gestionar con _docker compose_, _kubernetes_ o alguna otra herramienta. En esta sección veremos como hacerlo con _docker compose_. En el ejemplo que veremos tenemos tres imágenes que son un **frontend **hecho en _angular_, un **backend **hecho en _java8 _y un **motor de base de datos** _postgres_ y una aplicación _adminer_ para administrar la base desarrollada por un tercero. Aparte de los tres directorios necesitamos el archivo que describe la orquestación que llamamos _stack-billing.yml_ el cual tendrá 4 servicios; uno por cada aplicación. 
+Una orquestación con imágenes independientes la podemos gestionar con _docker compose_, _kubernetes_ o alguna otra herramienta. En esta sección veremos como hacerlo con _docker compose_. En el ejemplo que veremos tenemos tres imágenes que son un **frontend **hecho en _angular_, un **backend **hecho en _java8_ y un **motor de base de datos** _postgres_ y una aplicación _adminer_ para administrar la base desarrollada por un tercero. Aparte de los tres directorios necesitamos el archivo que describe la orquestación que llamamos _stack-billing.yml_ el cual tendrá 4 servicios; uno por cada aplicación. 
 
 El archivo  _stack-billing.yml_ se compone de la versión y la lista de servicios, uno para aplicación. Para el manejador de base de datos y para la aplicación _adminer_ no tenemos un archivo _Dockerfile_ porque como mencionamos antes son descargadas de _docker hub_. Para las otras dos aplicaciones tenemos un directorio _angular_ y otro _java_ para el frontend y backend respectivamente. También tenemos un directorio _dbfiles_ con un archivo de configuración para la base de datos según la documentación [https://hub.docker.com/_/postgres](https://hub.docker.com/_/postgres). 
 
 Abajo mostramos el contenido del archivo _stack-billing.yml_. La versión tiene que ser compatible con la versión de _docker engine_ y _docker compose_ según la tabla vista arriba. Los servicios (`services`) básicamente representan las aplicaciones que vamos a tener. Abajo las vemos como: `postgres_db`, `adminer`, `billingapp-back` y `billingapp-front`. Para los primeros dos no estamos creando una imagen personalizada; las va a descargar directamente del repositorio de _docker hub_,  mientras que para los dos servicios funcionales que son `billingapp-back` y `billingapp-front` si lo hemos hecho. 
 
-Notar que para funcionales le estamos indicando en el `build` el `context` (contexto) que es básicamente donde se encuentra el _Dockerfile_. También notar que en el servicio `billingapp-back` le pasamos el argumento que espera el _Dockerfile_ para construir la imagen. También indicamos el `container_name`, definimos la variable de entorno _JAVA_OPT_ con `environment`, la dependencia (`depends_on`) al manejador de base de datos y el mapeo de puertos. 
+Notar que para funcionales le estamos indicando en el `build` el `context` (contexto) que es básicamente donde se encuentra el _Dockerfile_. También notar que en el servicio `billingapp-back` le pasamos el argumento que espera el _Dockerfile_ para construir la imagen. También indicamos el `container_name`, definimos la variable de entorno _JAVA_OPT_ con `environment`, la dependencia (`depends_on`) al manejador de base de datos y el mapeo de puertos. El `container_name` cuando escalemos lo vamos a evitar para evitarnos problemas. También debemos observar que el servicio `billingapp-front` depende de `billingapp-back`.
 
 ```yml
 version: '3.1'
@@ -710,6 +710,8 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 ### **Dockerfile** de la aplicación en Java8
+
+En la segunda línea creamos el grupo _devopsc_ y el usuario _javams_ el cual utilizaremos para ejecutar el resto de los comandos por medio de la instrucción **USER**. Notar que en este caso partimos de la imagen _openjdk:8-jdk-alpine_. Notar también que hemos cambiado en **ENTRYPOING**.
 
 ```yml
 FROM openjdk:8-jdk-alpine
