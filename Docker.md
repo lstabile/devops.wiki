@@ -636,7 +636,7 @@ El archivo  _stack-billing.yml_ se compone de la versión y la lista de servicio
 
 Abajo mostramos el contenido del archivo _stack-billing.yml_. La versión tiene que ser compatible con la versión de _docker engine_ y _docker compose_ según la tabla vista arriba. Los servicios (`services`) básicamente representan las aplicaciones que vamos a tener. Abajo las vemos como: `postgres_db`, `adminer`, `billingapp-back` y `billingapp-front`. Para los primeros dos no estamos creando una imagen personalizada; las va a descargar directamente del repositorio de _docker hub_,  mientras que para los dos servicios funcionales que son `billingapp-back` y `billingapp-front` si lo hemos hecho. 
 
-Notar que para funcionales le estamos indicando en el `build` el `context` (contexto) que es básicamente donde se encuentra el _Dockerfile_. También notar que en el servicio `billingapp-back` le pasamos el argumento que espera el _Dockerfile_
+Notar que para funcionales le estamos indicando en el `build` el `context` (contexto) que es básicamente donde se encuentra el _Dockerfile_. También notar que en el servicio `billingapp-back` le pasamos el argumento que espera el _Dockerfile_ para construir la imagen. 
 
 ```yml
 version: '3.1'
