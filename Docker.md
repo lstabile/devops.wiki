@@ -599,6 +599,24 @@ lulu:docker-billingapp lstabile$ docker compose -f stackdb.yml up -d
  ⠿ Container adminer   Started
 ```
 
+# Volúmenes y puertos
+
+## Volúmenes
+
+Cuando una aplicación necesita datos, ya sea a nivel de filesystem o base de datos, los mismos deben estar afuera del contenedor. Esto es porque los contenedores deben poder renacer como ave fenix. Esto es, cada contenedor no debe mantener estado interno que sea necesario para volver a levantar la aplicación, pues, cada contenedor debe ser capaz de darse de baja cuando se requiera sin que afecte a la aplicación. 
+
+De esta idea surge la necesidad de poder montar en el sistema operativo volumenes que serán utilizados en desde los contenedores. Un volumen es en definitiva almacenamiento estático para los contenedores. Se usan para logs, base de datos e incluso para levantar archivos de configuración. Estructura de un volumen esta compuesto por la ruta en el filesystem local del sistema operativo, seguido de dos puntos y luego el punto de montaje dentro de ese contenedor. Es decir:
+
+```yml
+local_file_system_path: container_mount_path
+```
+Por ejemplo:
+
+```yml
+Ejemplo:
+  - /var/lib/postgres_data: /var/lib/postgresql/data
+```
+
 # Comandos útiles
 
 | Comando | Descripción |
