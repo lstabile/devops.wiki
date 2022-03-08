@@ -599,6 +599,12 @@ lulu:docker-billingapp lstabile$ docker compose -f stackdb.yml up -d
  ⠿ Container adminer   Started
 ```
 
+## Orquestación con imágenes independientes
+
+Una orquestación con imágenes independientes la podemos gestionar con _docker compose_, _kubernetes_ o alguna otra herramienta. En esta sección veremos como hacerlo con _docker compose_. En el ejemplo que veremos tenemos tres imágenes que son un **frontend **hecho en _angular_, un **backend **hecho en _java8 _y un **motor de base de datos** _postgres_ y una aplicación _adminer_ para administrar la base desarrollada por un tercero. Aparte de los tres directorios necesitamos el archivo que describe la orquestación que llamamos _stack-billing.yml_ el cual tendrá 4 servicios; uno por cada aplicación. 
+
+El archivo  _stack-billing.yml_ se compone de la versión y la lista de servicios, uno para aplicación. Para el manejador de base de datos y para la aplicación _adminer_ no tenemos un archivo _Dockerfile _porque como mencionamos son descargadas de _docker hub_.
+
 # Volúmenes y puertos
 
 ## Volúmenes
@@ -627,8 +633,6 @@ ports:
 ```
 
 Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
-
- 
 
 # Comandos útiles
 
