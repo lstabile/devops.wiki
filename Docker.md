@@ -697,7 +697,7 @@ A continuación mostramos los archivo _Dockerfile_ de cada aplicación.
 
 ### **Dockerfile** de la aplicación en _Angular_
 
-```yml
+```Dockerfile
 FROM nginx:alpine
  # use a volume is mor efficient and speed that filesystem
 VOLUME /tmp
@@ -713,7 +713,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 En la segunda línea creamos el grupo _devopsc_ y el usuario _javams_ el cual utilizaremos para ejecutar el resto de los comandos por medio de la instrucción **USER**. Notar que en este caso partimos de la imagen _openjdk:8-jdk-alpine_. Notar también que hemos cambiado en **ENTRYPOING**.
 
-```yml
+```Dockerfile
 FROM openjdk:8-jdk-alpine
 RUN addgroup -S devopsc && adduser -S javams -G devopsc
 USER javams:devopsc
@@ -724,6 +724,18 @@ ADD ${JAR_FILE} app.jar
 VOLUME /tmp
 EXPOSE 8080
 ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app.jar" ]
+```
+
+### init-user-db.sh
+```sh
+#!/bin/bash
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    CREATE USER billingapp WITH PASSWORD 'qwerty';
+    CREATE DATABASE billingapp_db;
+    GRANT ALL PRIVILEGES ON DATABASE billingapp_db TO billingapp;
+EOSQL
 ```
 
 ### Ejecutar, administrar y probar la orquestación 
