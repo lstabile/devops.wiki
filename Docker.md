@@ -634,7 +634,9 @@ Una orquestación con imágenes independientes la podemos gestionar con _docker 
 
 El archivo  _stack-billing.yml_ se compone de la versión y la lista de servicios, uno para aplicación. Para el manejador de base de datos y para la aplicación _adminer_ no tenemos un archivo _Dockerfile_ porque como mencionamos antes son descargadas de _docker hub_. Para las otras dos aplicaciones tenemos un directorio _angular_ y otro _java_ para el frontend y backend respectivamente. También tenemos un directorio _dbfiles_ con un archivo de configuración para la base de datos según la documentación [https://hub.docker.com/_/postgres](https://hub.docker.com/_/postgres). 
 
-A continuación mostramos el contenido del archivo _stack-billing.yml_. Luego veremos el archivo _Dockerfile_ de cada aplicación. 
+Abajo mostramos el contenido del archivo _stack-billing.yml_. La versión tiene que ser compatible con la versión de _docker engine_ y _docker compose_ según la tabla vista arriba. Los servicios (`services`) básicamente representan las aplicaciones que vamos a tener. Abajo las vemos como: `postgres_db`, `adminer`, `billingapp-back` y `billingapp-front`. Para los primeros dos no estamos creando una imagen personalizada; las va a descargar directamente del repositorio de _docker hub_,  mientras que para los dos servicios funcionales que son `billingapp-back` y `billingapp-front` si lo hemos hecho. 
+
+Notar que para funcionales le estamos indicando en el `build` el `context` (contexto) que es básicamente donde se encuentra el _Dockerfile_. También notar que en el servicio `billingapp-back` le pasamos el argumento que espera el _Dockerfile_
 
 ```yml
 version: '3.1'
@@ -691,6 +693,8 @@ services:
       - 80:80 
 ```
 
+A continuación mostramos los archivo _Dockerfile_ de cada aplicación. 
+
 ### **Dockerfile** de la aplicación en _Angular_
 
 ```yml
@@ -718,7 +722,6 @@ ADD ${JAR_FILE} app.jar
 VOLUME /tmp
 EXPOSE 8080
 ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app.jar" ]
-
 ```
 
 # Comandos útiles
