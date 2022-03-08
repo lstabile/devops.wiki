@@ -579,6 +579,35 @@ a770f8eba3cb: Mounted from library/nginx
 
 En caso de instalarse de forma separada en sistemas operativos linux, es importante respetar la tabla de compatibilidad disponible en [https://docs.docker.com/compose/compose-file/](https://docs.docker.com/compose/compose-file/) dado que el archivo que utiliza _docker-compose_ debe ser compatible con la versión de _Docker_. Ese número de versión es el que se especifica mismo en el archivo yml. 
 
+# Volúmenes y puertos
+
+## Volúmenes
+
+Cuando una aplicación necesita datos, ya sea a nivel de filesystem o base de datos, los mismos deben estar afuera del contenedor. Esto es porque los contenedores deben poder renacer como ave fenix. Esto es, cada contenedor no debe mantener estado interno que sea necesario para volver a levantar la aplicación, pues, cada contenedor debe ser capaz de darse de baja cuando se requiera sin que afecte a la aplicación. 
+
+De esta idea surge la necesidad de poder montar en el sistema operativo volumenes que serán utilizados en desde los contenedores. Un volumen es en definitiva almacenamiento estático para los contenedores. Se usan para logs, base de datos e incluso para levantar archivos de configuración. Estructura de un volumen esta compuesto por la ruta en el filesystem local del sistema operativo, seguido de dos puntos y luego el punto de montaje dentro de ese contenedor. Es decir:
+
+```yml
+local_file_system_path: container_mount_path
+```
+Por ejemplo:
+
+```yml
+volumes:
+  - /var/lib/postgres_data: /var/lib/postgresql/data
+```
+
+## Puerto
+
+Mapeo entre los puertos del sistema operativo donde corre _docker engine_ y los contenedores. La sintaxis para definir el mapeo es el puerto del sistema operativo, dos puntos y el puerto del contendor al que se mapea el primero. Por ejemplo:
+
+```yml
+ports:
+  - 8082:8080
+```
+
+Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
+
 # Docker Compose
 
 Entre la versión 1 y la 2 de docker compose cambió la semántica del comando como vemos abajo. Siempre que ejecutemos `docker compose` estaremos usando la versión nueva de docker compose y siempre que usemos el guión en el medio (`docker-compose`) estaremos usando la vieja.
@@ -662,34 +691,35 @@ services:
       - 80:80 
 ```
 
-# Volúmenes y puertos
-
-## Volúmenes
-
-Cuando una aplicación necesita datos, ya sea a nivel de filesystem o base de datos, los mismos deben estar afuera del contenedor. Esto es porque los contenedores deben poder renacer como ave fenix. Esto es, cada contenedor no debe mantener estado interno que sea necesario para volver a levantar la aplicación, pues, cada contenedor debe ser capaz de darse de baja cuando se requiera sin que afecte a la aplicación. 
-
-De esta idea surge la necesidad de poder montar en el sistema operativo volumenes que serán utilizados en desde los contenedores. Un volumen es en definitiva almacenamiento estático para los contenedores. Se usan para logs, base de datos e incluso para levantar archivos de configuración. Estructura de un volumen esta compuesto por la ruta en el filesystem local del sistema operativo, seguido de dos puntos y luego el punto de montaje dentro de ese contenedor. Es decir:
+### **Dockerfile** de la aplicación en _Angular_
 
 ```yml
-local_file_system_path: container_mount_path
+FROM nginx:alpine
+ # use a volume is mor efficient and speed that filesystem
+VOLUME /tmp
+RUN rm -rf /usr/share/nginx/html/*
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY billingApp /usr/share/nginx/html
+#expose app and 80 for nginx app
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
 ```
-Por ejemplo:
+
+### **Dockerfile** de la aplicación en Java8
 
 ```yml
-volumes:
-  - /var/lib/postgres_data: /var/lib/postgresql/data
+FROM openjdk:8-jdk-alpine
+RUN addgroup -S devopsc && adduser -S javams -G devopsc
+USER javams:devopsc
+ENV JAVA_OPTS=""
+ARG JAR_FILE
+ADD ${JAR_FILE} app.jar
+ # use a volume is mor efficient and speed that filesystem
+VOLUME /tmp
+EXPOSE 8080
+ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app.jar" ]
+
 ```
-
-## Puerto
-
-Mapeo entre los puertos del sistema operativo donde corre _docker engine_ y los contenedores. La sintaxis para definir el mapeo es el puerto del sistema operativo, dos puntos y el puerto del contendor al que se mapea el primero. Por ejemplo:
-
-```yml
-ports:
-  - 8082:8080
-```
-
-Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
 
 # Comandos útiles
 
