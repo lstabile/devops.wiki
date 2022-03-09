@@ -895,6 +895,13 @@ Resulta interesante poder limitar el uso de recursos utilizados por cada contene
       - 80-85:80 
 ```
 
+Lo especificado en el tag `replicas` es equivalente a lo que hicimos con el parámetro `--scale  billingapp-front=3`. En cuanto a los recursos, hay dos tipos: `limits` y `reservations`. El primero indica el máximo que puede llegar a ser utilizado por el contenedor, por ejemplo no puede utilizar más del _15% de CPU_ y _250M de memoria_. El segundo indica los recursos reservados que tiene por defecto. Con eso ya tenemos controlado el uso de recursos.
+
+Lo que vamos a hacer a continuación es eliminar todos los contenedores `docker system prune` y levantar la orquestación. 
+
+```console
+
+```
 
 
 # Comandos útiles
