@@ -849,6 +849,7 @@ A continuación veremos como instanciar los mismos servicios de arriba pero para
 #    container_name: billingApp-front
     depends_on:     
       - billingapp-back
+#rango de puertos para escalar    
     ports:
       - 80-85:80 
 ```
@@ -862,10 +863,38 @@ Creating billingApp-back ... done
 Recreating adminer       ... 
 WARNING: The "billingapp-front" service specifies a port on the host. If multiple containers for this service are created on a single host, the port wi
 Recreating adminer                                 ... done
-Recreating docker-billingapp-v2_billingapp-front_1 ... done
-Recreating docker-billingapp-v2_billingapp-front_3 ... done
-Creating docker-billingapp-v2_billingapp-front_4   ... done
+Creating docker-billingapp-v2_billingapp-front_1   ... done
+Creating docker-billingapp-v2_billingapp-front_2   ... done
+Creating docker-billingapp-v2_billingapp-front_3   ... done
 ```
+
+Luego, con `docker ps -a` veremos los servicios levantados con las tres instancias del servicio de frontend.
+
+Resulta interesante poder limitar el uso de recursos utilizados por cada contenedor. Esto lo haremos directamente en el archivo de orquestación. Agregamos un tag deploy con la cantidad de replicas y recursos por ejemplo:
+
+```yml
+#Billin app frontend service
+  billingapp-front:
+    build:
+      context: ./angular 
+    deploy:
+        replicas: 3
+        resources:
+           limits: 
+              cpus: "0.15"
+              memory: 250M
+#recusos dedicados, mantiene los recursos disponibles del host para el contenedor
+           reservations:
+              cpus: 0.1
+              memory: 128M
+    #container_name: billingApp-front
+    depends_on:     
+      - billingapp-back
+#rango de puertos para escalar    
+    ports:
+      - 80-85:80 
+```
+
 
 
 # Comandos útiles
@@ -879,6 +908,7 @@ Creating docker-billingapp-v2_billingapp-front_4   ... done
 | `docker rmi $(docker images -a -q)` | eliminar todas las imágenes |
 | `docker ps -a` | listar contenedores |
 | `docker system prune` | eliminar todos los contenedores detenidos |
+| `docker stop $(docker ps -a -q)` | detener todos los contenedores |
 | `docker volume ls` | listar todos los volumenes |
 | `docker volume prune` | eliminar todos los volumenes |
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
