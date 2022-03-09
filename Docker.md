@@ -838,7 +838,7 @@ lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml stop
 
 ### Escalar servicios
 
-
+A continuación veremos como instanciar los mismos servicios de arriba pero para el _billingApp-front_ utilizaremos un escalamiento de 3 contenedores. Esto se indica o bien en el _yml_ o en el mismo comando de `docker compose`. Para hacerlo en el mismo comando utilizamos la opción `--scale  billingapp-front=3`. Pero en este caso, como en el archivo de orquestación definimos un nombre para ese contenedor, nos dará un conflicto de que no puede crear tres contenedores con el mismo nombre. Por esa razón debemos eliminar el _container_name_ en el _yml_ de _billingApp-front_. 
 
 # Comandos útiles
 
