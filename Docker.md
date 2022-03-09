@@ -838,7 +838,35 @@ lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml stop
 
 ### Escalar servicios
 
-A continuación veremos como instanciar los mismos servicios de arriba pero para el _billingApp-front_ utilizaremos un escalamiento de 3 contenedores. Esto se indica o bien en el _yml_ o en el mismo comando de `docker compose`. Para hacerlo en el mismo comando utilizamos la opción `--scale  billingapp-front=3`. Pero en este caso, como en el archivo de orquestación definimos un nombre para ese contenedor, nos dará un conflicto de que no puede crear tres contenedores con el mismo nombre. Por esa razón debemos eliminar el _container_name_ en el _yml_ de _billingApp-front_. 
+A continuación veremos como instanciar los mismos servicios de arriba pero para el _billingApp-front_ utilizaremos un escalamiento de 3 contenedores. Esto se indica o bien en el _yml_ o en el mismo comando de `docker compose`. Para hacerlo en el mismo comando utilizamos la opción `--scale  billingapp-front=3`. Pero en este caso, como en el archivo de orquestación definimos un nombre para ese contenedor, nos dará un conflicto de que no puede crear tres contenedores con el mismo nombre. Por esa razón debemos eliminar el _container_name_ en el _yml_ de _billingApp-front_. Pasa lo mismo con el puerto; al indicarle solo el puerto 80, no podrá levantar los contenedores en ese puerto. Debemos definirle un rango; por ejemplo 80-85. Hacemos los cambios en el _yml_ para este servicio.
+
+```yml
+...
+#Billin app frontend service
+  billingapp-front:
+    build:
+      context: ./angular 
+#    container_name: billingApp-front
+    depends_on:     
+      - billingapp-back
+    ports:
+      - 80-85:80 
+```
+
+Ejecutamos a continuación
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker-compose -f stack-billing.yml up --scale  billingapp-front=3 -d --force-recreate
+Recreating postgres ... done
+Creating billingApp-back ... done
+Recreating adminer       ... 
+WARNING: The "billingapp-front" service specifies a port on the host. If multiple containers for this service are created on a single host, the port wi
+Recreating adminer                                 ... done
+Recreating docker-billingapp-v2_billingapp-front_1 ... done
+Recreating docker-billingapp-v2_billingapp-front_3 ... done
+Creating docker-billingapp-v2_billingapp-front_4   ... done
+```
+
 
 # Comandos útiles
 
