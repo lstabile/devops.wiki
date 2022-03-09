@@ -608,6 +608,13 @@ ports:
 
 Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
 
+# Redes virtuales
+
+
+
+# Múltipes entornos
+
+
 # Docker Compose
 
 Entre la versión 1 y la 2 de docker compose cambió la semántica del comando como vemos abajo. Siempre que ejecutemos `docker compose` estaremos usando la versión nueva de docker compose y siempre que usemos el guión en el medio (`docker-compose`) estaremos usando la vieja.
@@ -912,6 +919,15 @@ Creating docker-billingapp-v2_billingapp-front_3   ... done
 
 Con `docker stats` podemos ver los recursos que tienen asignados a cada contenedor. 
 
+```console
+lulu:docker-billingapp-v2 lstabile$ docker stats
+CONTAINER ID   NAME                                      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+e2cb8c9624f5   docker-billingapp-v2_billingapp-front_3   0.00%     1.75MiB / 250MiB      0.70%     908B / 0B         4.1kB / 12.3kB    2
+5ee13f4d36d5   docker-billingapp-v2_billingapp-front_2   0.00%     1.742MiB / 250MiB     0.70%     908B / 0B         8.19kB / 12.3kB   2
+a897b3d765ae   docker-billingapp-v2_billingapp-front_1   0.00%     1.719MiB / 250MiB     0.69%     908B / 0B         0B / 16.4kB       2
+7efc71ab9fb6   adminer                                   0.01%     3.785MiB / 1.939GiB   0.19%     908B / 0B         0B / 0B           1
+c54d0b0c0515   postgres                                  0.00%     16.07MiB / 1.939GiB   0.81%     3.91kB / 2.44kB   0B / 45.1kB       7
+```
 
 # Comandos útiles
 
