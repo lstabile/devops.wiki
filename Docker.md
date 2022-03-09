@@ -897,11 +897,20 @@ Resulta interesante poder limitar el uso de recursos utilizados por cada contene
 
 Lo especificado en el tag `replicas` es equivalente a lo que hicimos con el parámetro `--scale  billingapp-front=3`. En cuanto a los recursos, hay dos tipos: `limits` y `reservations`. El primero indica el máximo que puede llegar a ser utilizado por el contenedor, por ejemplo no puede utilizar más del _15% de CPU_ y _250M de memoria_. El segundo indica los recursos reservados que tiene por defecto. Con eso ya tenemos controlado el uso de recursos.
 
-Lo que vamos a hacer a continuación es eliminar todos los contenedores `docker system prune` y levantar la orquestación. 
+Lo que vamos a hacer a continuación es eliminar todos los contenedores con `docker system prune` y levantar la orquestación. 
 
 ```console
-
+lulu:docker-billingapp-v2 lstabile$ docker-compose -f stack-billing.yml up -d --force-recreate
+Creating network "docker-billingapp-v2_default" with the default driver
+Creating postgres ... done
+Creating docker-billingapp-v2_billingapp-back_1    ... done
+Creating adminer                                   ... done
+Creating docker-billingapp-v2_billingapp-front_1   ... done
+Creating docker-billingapp-v2_billingapp-front_2   ... done
+Creating docker-billingapp-v2_billingapp-front_3   ... done
 ```
+
+Con `docker stats` podemos ver los recursos que tienen asignados a cada contenedor. 
 
 
 # Comandos útiles
@@ -918,6 +927,8 @@ Lo que vamos a hacer a continuación es eliminar todos los contenedores `docker 
 | `docker stop $(docker ps -a -q)` | detener todos los contenedores |
 | `docker volume ls` | listar todos los volumenes |
 | `docker volume prune` | eliminar todos los volumenes |
+| `docker network ls` | listar las redes virtuales |
+| `docker network prune` | eliminar las redes virtuales |
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
 | `docker start CONTAINER_ID` | Iniciar el contenedor con el ID indicado (puede ser el nombre también) |
 | `docker logs CONTAINER_ID ` | Ver logs del contenedor con el ID indicado (puede ser el nombre también) |
@@ -927,13 +938,16 @@ Lo que vamos a hacer a continuación es eliminar todos los contenedores `docker 
 | `docker tag IMAGE_ID:TAG NEW_IMAGE_ID:NEW_TAG` | renombrar una imagen local |
 | `docker login` | loguearnos desde consola a docker hub |
 | `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
+| `docker stats` | ver los recursos asignados a cada contenedor |
 
 ## Docker compose
 
 | Comando | Descripción |
 |:--------|:------------|
 | `docker compose -f FILENAME.yml build` | construir las imágenes definidas en la orquestación |
-| `docker compose -f stack-billing.yml up -d` | inicializar los contenedores de los servicios de la orquestación |
-| `docker compose -f stack-billing.yml stop` | detener todos los servicios definidos en la orquestación |
+| `docker compose -f FILENAME.yml up -d` | inicializar los contenedores de los servicios de la orquestación |
+| `docker compose -f FILENAME.yml stop` | detener todos los servicios definidos en la orquestación |
+| `docker-compose -f FILENAME.yml build --no-cache` | reconstruir las imágenes |
+| `docker-compose -f FILENAME.yml up -d --force-recreate` | reconstruir los contenedores de la orquestación |
 
 
