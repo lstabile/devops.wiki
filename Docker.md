@@ -812,7 +812,33 @@ lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml build
  => [docker-billingapp-v2_billingapp-back internal] load build definition from Dockerfile                                          0.2s
  => => transferring dockerfile: 461B                                                                                               0.1s
  => [docker-billingapp-v2_billingapp-front internal] load build definition from Dockerfile                                         0.2s
+...
 ```
+
+#### Paso 3 Inicializamos los servicios definidos en la orquestación
+
+Una vez construidas todas la imágenes necesarias, con `docker compose up -d` inicializamos todos los servicios definidos en el archivo _yml_. Con el parámetro `-d` le indicamos que lo ejecute en background (daemon). En caso de que el archivo se llame diferente a docker-compose.yml, indicamos en nombre con el parámetro `-f`. Luego, con `docker ps -a` chequeamos que se hayan levantado los contenedores. Al trabajar de esta manera todos los servicios definidos en la orquestación están en la misma red y por lo tanto se comunican entre si. 
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml up -d
+```
+
+Luego de levantarlo chequeamos que la aplicación de frontend esté disponible en [http://localhost:80](http://localhost:80) y la aplicación adminer en [http://localhost:8080](http://localhost:8080). 
+
+Luego para detener los servicios definidos en la orquestación, utilizamos `docker compose stop`. 
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml stop
+[+] Running 4/4
+ ⠿ Container adminer           Stopped                                                                                             0.1s
+ ⠿ Container billingApp-front  Stopped                                                                                             0.1s
+ ⠿ Container billingApp-back   Stopped                                                                                             0.1s
+ ⠿ Container postgres          Stopped                                                                                             0.0s
+```
+
+### Escalar servicios
+
+
 
 # Comandos útiles
 
@@ -842,6 +868,7 @@ lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml build
 | Comando | Descripción |
 |:--------|:------------|
 | `docker compose -f FILENAME.yml build` | construir las imágenes definidas en la orquestación |
-|  |  |
+| `docker compose -f stack-billing.yml up -d` | inicializar los contenedores de los servicios de la orquestación |
+| `docker compose -f stack-billing.yml stop` | detener todos los servicios definidos en la orquestación |
 
 
