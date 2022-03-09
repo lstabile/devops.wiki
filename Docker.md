@@ -608,90 +608,6 @@ ports:
 
 Es decir que toda solicitud que llegue al host, puerto 8082 va a ser dirigida al puerto 8080 del _docker engine_ que será atendido por el contenedor que lo mapea.
 
-# Redes virtuales y múltiples entornos
-
-Permiten separar las aplicaciones y los ambientes. Vamos a ver como tener dos ambientes separados en el mismo host. A su vez en cada ambiente vamos a tener dos contenedores.
-
-Arrancamos analizando los cambios más relevantes en la orquestación (archivo _yml_). El primer cambio es la incorporación del tag `networks`. Cuando no especificamos este tag, todos los servicios de la orquestación se pueden comunicar entre ellos pero cuando lo hacemos de manera explícita, en cada uno de los servicios debemos especificar cual es la red que vamos a utilizar. 
-
-Abajo vemos que hemos definido dos redes, una `env_prod` y la otra `env_prep`. En cada una de ellas tenemos diferentes segmentos que lo hacemos con subnet. También se define el gateway de cada una indicándolo tanto para IPv4 como IPv6.
-
-```yml
-networks:
-  env_prod:
-    driver: bridge  
-    #activate ipv6
-    driver_opts: 
-            com.docker.network.enable_ipv6: "true"
-    #IP Adress Manager
-    ipam: 
-        driver: default
-        config:
-        - 
-          subnet: 172.16.232.0/24
-          gateway: 172.16.232.1
-        - 
-          subnet: "2001:3974:3979::/64"
-          gateway: "2001:3974:3979::1"
-  env_prep:   
-    driver: bridge  
-    #activate ipv6
-    driver_opts: 
-            com.docker.network.enable_ipv6: "true"
-    #IP Adress Manager
-    ipam:
-        driver: default
-        config:
-        - 
-          subnet: 172.16.235.0/24
-          gateway: 172.16.235.1
-        - 
-          subnet: "2001:3984:3989::/64"
-          gateway: "2001:3984:3989::1"
-```
-
-Los cambios que hacemos a nivel de los servicios es que los hemos clonado básicamente. Uno para un ambiente (ej: `postgres_db_prod`) y otro para el otro (`postgres_db_prep`). Hemos cambiado entonces el nombre del servicio y también el nombre del contenedor, el puerto y el volumen donde se almacenan los datos. Además a cada uno le hemos agregado la etiqueta `networks` con el nombre correspondiente
-
-```yml
-services:
-#database engine service
-  postgres_db_prod:
-    container_name: postgres_prod
-    image: postgres:latest
-    restart: always
-    networks:
-      - env_prod      
-    environment:
-    ports:
-      - 5432:5432
-    volumes:
-        #allow *.sql, *.sql.gz, or *.sh and is execute only if data directory is empty
-      - ./dbfiles:/docker-entrypoint-initdb.d
-      - /var/lib/postgres_data_prod:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: qwerty
-      POSTGRES_DB: postgres  
-#database engine service
-  postgres_db_prep:
-    container_name: postgres_prep
-    image: postgres:latest
-    restart: always
-    networks:     
-      - env_prep
-    environment:
-    ports:
-      - 4432:5432
-    volumes:
-        #allow *.sql, *.sql.gz, or *.sh and is execute only if data directory is empty
-      - ./dbfiles:/docker-entrypoint-initdb.d
-      - /var/lib/postgres_data_prep:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: qwerty
-      POSTGRES_DB: postgres
-```
-
 # Docker Compose
 
 Entre la versión 1 y la 2 de docker compose cambió la semántica del comando como vemos abajo. Siempre que ejecutemos `docker compose` estaremos usando la versión nueva de docker compose y siempre que usemos el guión en el medio (`docker-compose`) estaremos usando la vieja.
@@ -1004,6 +920,90 @@ e2cb8c9624f5   docker-billingapp-v2_billingapp-front_3   0.00%     1.75MiB / 250
 a897b3d765ae   docker-billingapp-v2_billingapp-front_1   0.00%     1.719MiB / 250MiB     0.69%     908B / 0B         0B / 16.4kB       2
 7efc71ab9fb6   adminer                                   0.01%     3.785MiB / 1.939GiB   0.19%     908B / 0B         0B / 0B           1
 c54d0b0c0515   postgres                                  0.00%     16.07MiB / 1.939GiB   0.81%     3.91kB / 2.44kB   0B / 45.1kB       7
+```
+
+# Redes virtuales y múltiples entornos
+
+Permiten separar las aplicaciones y los ambientes. Vamos a ver como tener dos ambientes separados en el mismo host. A su vez en cada ambiente vamos a tener dos contenedores.
+
+Arrancamos analizando los cambios más relevantes en la orquestación (archivo _yml_). El primer cambio es la incorporación del tag `networks`. Cuando no especificamos este tag, todos los servicios de la orquestación se pueden comunicar entre ellos pero cuando lo hacemos de manera explícita, en cada uno de los servicios debemos especificar cual es la red que vamos a utilizar. 
+
+Abajo vemos que hemos definido dos redes, una `env_prod` y la otra `env_prep`. En cada una de ellas tenemos diferentes segmentos que lo hacemos con subnet. También se define el gateway de cada una indicándolo tanto para IPv4 como IPv6.
+
+```yml
+networks:
+  env_prod:
+    driver: bridge  
+    #activate ipv6
+    driver_opts: 
+            com.docker.network.enable_ipv6: "true"
+    #IP Adress Manager
+    ipam: 
+        driver: default
+        config:
+        - 
+          subnet: 172.16.232.0/24
+          gateway: 172.16.232.1
+        - 
+          subnet: "2001:3974:3979::/64"
+          gateway: "2001:3974:3979::1"
+  env_prep:   
+    driver: bridge  
+    #activate ipv6
+    driver_opts: 
+            com.docker.network.enable_ipv6: "true"
+    #IP Adress Manager
+    ipam:
+        driver: default
+        config:
+        - 
+          subnet: 172.16.235.0/24
+          gateway: 172.16.235.1
+        - 
+          subnet: "2001:3984:3989::/64"
+          gateway: "2001:3984:3989::1"
+```
+
+Los cambios que hacemos a nivel de los servicios es que los hemos clonado básicamente. Uno para un ambiente (ej: `postgres_db_prod`) y otro para el otro (`postgres_db_prep`). Hemos cambiado entonces el nombre del servicio y también el nombre del contenedor, el puerto y el volumen donde se almacenan los datos. Además a cada uno le hemos agregado la etiqueta `networks` con el nombre correspondiente
+
+```yml
+services:
+#database engine service
+  postgres_db_prod:
+    container_name: postgres_prod
+    image: postgres:latest
+    restart: always
+    networks:
+      - env_prod      
+    environment:
+    ports:
+      - 5432:5432
+    volumes:
+        #allow *.sql, *.sql.gz, or *.sh and is execute only if data directory is empty
+      - ./dbfiles:/docker-entrypoint-initdb.d
+      - /var/lib/postgres_data_prod:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qwerty
+      POSTGRES_DB: postgres  
+#database engine service
+  postgres_db_prep:
+    container_name: postgres_prep
+    image: postgres:latest
+    restart: always
+    networks:     
+      - env_prep
+    environment:
+    ports:
+      - 4432:5432
+    volumes:
+        #allow *.sql, *.sql.gz, or *.sh and is execute only if data directory is empty
+      - ./dbfiles:/docker-entrypoint-initdb.d
+      - /var/lib/postgres_data_prep:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qwerty
+      POSTGRES_DB: postgres
 ```
 
 # Comandos útiles
