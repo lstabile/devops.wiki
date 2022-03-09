@@ -742,7 +742,7 @@ EOSQL
 
 Terminada la escritura de la composición (o la orquestación) en el archivo _yml_ de nuestro _docker compose_, lo que nos queda es construir esas imágenes a partir de los _Dockerfile_, iniciar los diferentes contenedores y empezar a trabajar con estas aplicaciones. Trabajar con estas aplicaciones quiere decir, arrancarlas, detenerlas, escalarlas, etc. Esto es básicamente lo que haremos en esta sección.
 
-#### Paso 1 Previo a construir las imágenes
+#### Paso 1  Previo a construir las imágenes
 
 Previo a construir las imágenes vamos a limpiar todo. Arrancamos listando los contenedores levantados con `docker ps -a` y eliminaremos los que estén detenidos (y consideremos pertinentes) con `docker rm CONTAINER_ID`. También podemos bajar todos los que estén detenidos con el comando `docker system prune`. 
 
@@ -802,7 +802,21 @@ b0691e731076c7bfc58d3a173af297dde3410de7038cecf6a72036aa60aaf7ae
 Total reclaimed space: 86.91MB
 ```
 
+#### Paso 2 Construimos las imágenes
+
+Dado que tenemos dos imágenes personalizadas definidas, con `docker compose build` las construimos. 
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker compose -f stack-billing.yml build
+[+] Building 37.0s (18/18) FINISHED                                                                                                     
+ => [docker-billingapp-v2_billingapp-back internal] load build definition from Dockerfile                                          0.2s
+ => => transferring dockerfile: 461B                                                                                               0.1s
+ => [docker-billingapp-v2_billingapp-front internal] load build definition from Dockerfile                                         0.2s
+```
+
 # Comandos útiles
+
+## Docker
 
 | Comando | Descripción |
 |:--------|:------------|
@@ -822,4 +836,12 @@ Total reclaimed space: 86.91MB
 | `docker tag IMAGE_ID:TAG NEW_IMAGE_ID:NEW_TAG` | renombrar una imagen local |
 | `docker login` | loguearnos desde consola a docker hub |
 | `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
+
+## Docker compose
+
+| Comando | Descripción |
+|:--------|:------------|
+| `docker compose -f FILENAME.yml build` | construir las imágenes definidas en la orquestación |
+|  |  |
+
 
