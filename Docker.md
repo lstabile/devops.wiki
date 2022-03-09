@@ -740,13 +740,79 @@ EOSQL
 
 ### Ejecutar, administrar y probar la orquestación 
 
+Terminada la escritura de la composición (o la orquestación) en el archivo _yml_ de nuestro _docker compose_, lo que nos queda es construir esas imágenes a partir de los _Dockerfile_, iniciar los diferentes contenedores y empezar a trabajar con estas aplicaciones. Trabajar con estas aplicaciones quiere decir, arrancarlas, detenerlas, escalarlas, etc. Esto es básicamente lo que haremos en esta sección.
+
+#### Paso 1 Previo a construir las imágenes
+
+Previo a construir las imágenes vamos a limpiar todo. Arrancamos listando los contenedores levantados con `docker ps -a` y eliminaremos los que estén detenidos (y consideremos pertinentes) con `docker rm CONTAINER_ID`. También podemos bajar todos los que estén detenidos con el comando `docker system prune`. 
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker ps -a
+CONTAINER ID   IMAGE      COMMAND                  CREATED        STATUS        PORTS                    NAMES
+7ab8b2cfcbb2   adminer    "entrypoint.sh docke…"   41 hours ago   Up 24 hours   0.0.0.0:9090->8080/tcp   adminer
+64dc08204579   postgres   "docker-entrypoint.s…"   41 hours ago   Up 24 hours   0.0.0.0:5432->5432/tcp   postgres
+lulu:docker-billingapp-v2 lstabile$ docker system prune
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all dangling images
+  - all dangling build cache
+
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+7ab8b2cfcbb2992158cbe46fb68756e174eabc3e4421d4960190e6ba43305eee
+64dc08204579241d27e26fb514f8e39bfda9797f042f184f70c5f6626f0a5e96
+
+Total reclaimed space: 169.8MB
+````
+
+Chequeamos el estado ejecutando nuevamente `docker ps -a`. Haremos lo mismo con las imágenes (`docker image ls` y `docker rmi $(docker images -a -q)`) y los volúmenes (`docker volume ls` y `docker volume prune`). 
+
+```console
+lulu:docker-billingapp-v2 lstabile$ docker image ls
+REPOSITORY            TAG       IMAGE ID       CREATED        SIZE
+lstabile/billingapp   0.0.1     0a1575351bea   45 hours ago   193MB
+billingapp            prod      0a1575351bea   45 hours ago   193MB
+adminer               latest    a1eba4435d86   5 days ago     92.2MB
+postgres              latest    f98d2cc7f971   7 days ago     374MB
+lulu:docker-billingapp-v2 lstabile$ docker rmi $(docker images -a -q)
+Untagged: adminer:latest
+Untagged: adminer@sha256:9643bc451c1325f983c305690d3cd6149986029693c6f80218d65a07034962e9
+Deleted: sha256:a1eba4435d869d32cc69dd4e290868c07a6fbca6d38798b9f768b226dad1a389
+...
+lulu:docker-billingapp-v2 lstabile$ docker volume ls
+DRIVER    VOLUME NAME
+local     3f1cf4f1adcf680b6259432d914ed056eb4a2d82a50226760ef504c09df5c413
+local     6f1a0710dcccaa7a4dd19086a29d6fed8e705ae4f25cbdba46fb65d83cfde389
+local     9bce3df0732ead282564e3fbf7e46652bd8191e5e1260439995745ffeca97715
+local     81a26b26046014bba743ae866bab3a659aaae348a2abf259c5f3023532f4596b
+local     b0691e731076c7bfc58d3a173af297dde3410de7038cecf6a72036aa60aaf7ae
+local     ca1c0c5f2e1136abfd77bb22b7f465e2008e5eceafbe15f95857f8b608422be4
+lulu:docker-billingapp-v2 lstabile$ docker volume prune
+WARNING! This will remove all local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+6f1a0710dcccaa7a4dd19086a29d6fed8e705ae4f25cbdba46fb65d83cfde389
+ca1c0c5f2e1136abfd77bb22b7f465e2008e5eceafbe15f95857f8b608422be4
+9bce3df0732ead282564e3fbf7e46652bd8191e5e1260439995745ffeca97715
+b0691e731076c7bfc58d3a173af297dde3410de7038cecf6a72036aa60aaf7ae
+3f1cf4f1adcf680b6259432d914ed056eb4a2d82a50226760ef504c09df5c413
+81a26b26046014bba743ae866bab3a659aaae348a2abf259c5f3023532f4596b
+
+Total reclaimed space: 86.91MB
+```
+
 # Comandos útiles
 
 | Comando | Descripción |
 |:--------|:------------|
 | `docker pull sotobotero/udemy-devops:0.0.1` | descargar una imagen |
 | `docker image ls` | listar imágenes |
+| `docker rmi $(docker images -a -q)` | eliminar todas las imágenes |
 | `docker ps -a` | listar contenedores |
+| `docker system prune` | eliminar todos los contenedores detenidos |
+| `docker volume ls` | listar todos los volumenes |
+| `docker volume prune` | eliminar todos los volumenes |
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
 | `docker start CONTAINER_ID` | Iniciar el contenedor con el ID indicado (puede ser el nombre también) |
 | `docker logs CONTAINER_ID ` | Ver logs del contenedor con el ID indicado (puede ser el nombre también) |
@@ -756,3 +822,4 @@ EOSQL
 | `docker tag IMAGE_ID:TAG NEW_IMAGE_ID:NEW_TAG` | renombrar una imagen local |
 | `docker login` | loguearnos desde consola a docker hub |
 | `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
+
