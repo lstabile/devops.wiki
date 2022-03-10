@@ -22,3 +22,6 @@ En kubernetes todo se conoce como objetos. Básicamente lo que vamos a hacer es 
 * **Labels**: pares clave valor que sirven para organizar los objetos. Por ejemplo ("environment": "prod"). Se usan para organizar, seleccionar, consultar y monitorear objetos de forma más eficiente. 
 * **Selectores**: mecanismo para hacer consultas de las etiquetas (labels).
 
+# Arquitectura
+
+
