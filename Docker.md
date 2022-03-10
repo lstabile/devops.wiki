@@ -885,7 +885,7 @@ Resulta interesante poder limitar el uso de recursos utilizados por cada contene
               memory: 250M
 #recusos dedicados, mantiene los recursos disponibles del host para el contenedor
            reservations:
-              cpus: 0.1
+              cpus: "0.1"
               memory: 128M
     #container_name: billingApp-front
     depends_on:     
@@ -1060,7 +1060,7 @@ Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que
               memory: 250M
 #recusos dedicados, mantiene los recursos disponibles del host para el contenedor
            reservations:
-              cpus: 0.1
+              cpus: "0.1"
               memory: 128M
     #container_name: billingApp-front
     depends_on:     
@@ -1103,7 +1103,7 @@ Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que
               memory: 250M
 #recusos dedicados, mantiene los recursos disponibles del host para el contenedor
            reservations:
-              cpus: 0.1
+              cpus: "0.1"
               memory: 128M
     #container_name: billingApp-front
     depends_on:     
@@ -1116,7 +1116,23 @@ Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que
 Una vez finalizado el archivo de orquestación, pasamos a levantar los contenedores. Arrancamos deteniendo todos los contenedores y eliminando todas las redes con los comandos `docker stop $(docker ps -a -q)` y `docker network prune` respectivamente. Luego pasamos a recrear las imágenes con esa misma orquestación. 
 
 ```console
+lulu:docker-billingapp-v3 lstabile$ docker compose -f stack-billing.yml build --no-cache
+[+] Building 27.5s (24/27)                                                                                                                             
+ => [docker-billingapp-v3_billingapp-back-prod internal] load build definition from Dockerfile   0.2s
+ => => transferring dockerfile: 461B                                                             0.1s
+ => [docker-billingapp-v3_billingapp-front_prod internal] load build definition from Dockerfile  0.1s
+ => => transferring dockerfile: 484B                                                             0.0s
+```
 
+Una vez finalizado, inicializamos los contenedores y verificamos que se hayan iniciado correctamente los servicios con `docker ps -a`.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ docker compose -f stackdb.yml up -d --force-recreate
+stat /Users/lstabile/Courses/Docker/docker-billingapp-v3/stackdb.yml: no such file or directory
+lulu:docker-billingapp-v3 lstabile$ docker compose -f stack-billing.yml up -d --force-recreate
+[+] Running 8/111
+ ⠿ Network docker-billingapp-v3_env_prep                   Created                              1.8s
+...
 ```
 
 # Comandos útiles
