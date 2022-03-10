@@ -1154,6 +1154,14 @@ cupsd     11463     root    5u  IPv6 0x8483142a5ba4fdc1      0t0  TCP localhost:
 cupsd     11463     root    6u  IPv4 0x8483142a6b423159      0t0  TCP localhost:631 (LISTEN)
 ```
 
+Con el comando `npx kill-port 3306` podemos liberar los puertos indicados separados por espacio.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ npx kill-port 3306
+```
+
+
+
 # Comandos útiles
 
 ## Docker
