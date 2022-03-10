@@ -1025,7 +1025,7 @@ Para el adminer que es el administrador de base de datos no es necesario tener n
        - 9090:8080
 ```
 
-Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que uno levanta una versión diferente del jar (`billing-0.0.3-SNAPSHOT.jar` y `billing-0.0.2-SNAPSHOT.jar` respectivamente). Esto es porque cada jar tiene la configuración necesaria para el ambiente. Veremos más adelante como hacer ésto de forma más prolija. 
+Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que uno levanta una versión diferente del jar (`billing-0.0.3-SNAPSHOT.jar` y `billing-0.0.2-SNAPSHOT.jar` respectivamente). Esto es porque cada jar tiene la configuración necesaria para el ambiente. Veremos más adelante como hacer ésto de forma más óptima. 
 
 ```yml
 #ENV_PROD
@@ -1111,6 +1111,12 @@ Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que
 #rango de puertos para escalar    
     ports:
       - 7081-7082:81
+```
+
+Una vez finalizado el archivo de orquestación, pasamos a levantar los contenedores. Arrancamos deteniendo todos los contenedores y eliminando todas las redes con los comandos `docker stop $(docker ps -a -q)` y `docker network prune` respectivamente. Luego pasamos a recrear las imágenes con esa misma orquestación. 
+
+```console
+
 ```
 
 # Comandos útiles
