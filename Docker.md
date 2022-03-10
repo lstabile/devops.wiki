@@ -964,7 +964,11 @@ networks:
           gateway: "2001:3984:3989::1"
 ```
 
-Los cambios que hacemos a nivel de los servicios es que los hemos clonado básicamente. Uno para un ambiente (ej: `postgres_db_prod`) y otro para el otro (`postgres_db_prep`). Hemos cambiado entonces el nombre del servicio y también el nombre del contenedor, el puerto y el volumen donde se almacenan los datos. Además a cada uno le hemos agregado la etiqueta `networks` con el nombre correspondiente
+Los cambios que hacemos a nivel de los servicios es que los hemos clonado básicamente (copy, paste). Uno para un ambiente (ej: `postgres_db_prod`) y otro para el otro (`postgres_db_prep`). Hemos cambiado entonces el nombre del servicio y también el nombre del contenedor, el puerto y el volumen donde se almacenan los datos. Además a cada uno le hemos agregado la etiqueta `networks` con el nombre de la red en la que debe estar cada uno de los contenedores. Lo mismo hacemos para la etiqueta `ports`, lo cual el puerto externo es el puerto salvo por el primer dígito. 
+
+Para el adminer que es el administrador de base de datos no es necesario tener ninguna réplica porque con el mismo nos podemos conectar a cualquier base de datos. Lo que si es importante agregarle la etiqueta `networks` indicándole a las redes que se puede conectar (`env_prep`, `env_prod`). Agregamos también las dependencias a ambos contenedores de postgres (`postgres_db_prep` y `postgres_db_prod`).
+
+Si miramos el servicio `billingapp-back-prod` y `billingapp-back-prep` vemos que uno levanta una versión diferente del jar (`billing-0.0.3-SNAPSHOT.jar` y `billing-0.0.2-SNAPSHOT.jar` respectivamente). Esto es porque cada jar tiene la configuración necesaria para el ambiente. Veremos más adelante como hacer ésto de forma más prolija. 
 
 ```yml
 services:
