@@ -1135,6 +1135,25 @@ lulu:docker-billingapp-v3 lstabile$ docker compose -f stack-billing.yml up -d --
 ...
 ```
 
+En caso de recibir el error de que el puerto esta en uso, podemos ver los puertos utilizados con el siguiente comando (en Mac):
+
+```console
+lulu:docker-billingapp-v3 lstabile$ sudo lsof -PiTCP -sTCP:LISTEN
+Password:
+COMMAND     PID     USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+TracSrvWr   106     root   10u  IPv4 0x8483142a56709429      0t0  TCP localhost:7778 (LISTEN)
+mysqld      108   _mysql   18u  IPv6 0x8483142a56703101      0t0  TCP *:3306 (LISTEN)
+rapportd    502 lstabile    4u  IPv4 0x8483142a60e24ac1      0t0  TCP *:56486 (LISTEN)
+rapportd    502 lstabile    5u  IPv6 0x8483142a5ba4e6c1      0t0  TCP *:56486 (LISTEN)
+Kite        628 lstabile    7u  IPv4 0x8483142a64da3ac1      0t0  TCP localhost:46624 (LISTEN)
+Dropbox   10667 lstabile   74u  IPv6 0x8483142a5ba4c441      0t0  TCP *:17500 (LISTEN)
+Dropbox   10667 lstabile   75u  IPv4 0x8483142a64da4429      0t0  TCP *:17500 (LISTEN)
+Dropbox   10667 lstabile  108u  IPv4 0x8483142a64da27f1      0t0  TCP localhost:17600 (LISTEN)
+Dropbox   10667 lstabile  116u  IPv4 0x8483142a5958dd91      0t0  TCP localhost:17603 (LISTEN)
+cupsd     11463     root    5u  IPv6 0x8483142a5ba4fdc1      0t0  TCP localhost:631 (LISTEN)
+cupsd     11463     root    6u  IPv4 0x8483142a6b423159      0t0  TCP localhost:631 (LISTEN)
+```
+
 # Comandos útiles
 
 ## Docker
