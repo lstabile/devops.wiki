@@ -24,4 +24,18 @@ En kubernetes todo se conoce como objetos. Básicamente lo que vamos a hacer es 
 
 # Arquitectura
 
+El cluster de kubernetes es donde vamos a ejecutar nuestras aplicaciones. Por tratarse de un cluster, no solo vamos a necesitar los nodos (hardware) que presten capacidad de cómputo sino también un software que gestione todo ese hardware en conjunto para poder desplegar esas aplicaciones. Entonces un cluster de kubernetes consta de un conjunto de máquinas (worker machines) llamadas nodos que ejecutan aplicaciones en contenedores y un software para su administración (control pane). Los nodos alojan los pods que son los componenetes de la carga de trabajo de la aplicación.
+
+A grades rasgos en un cluster de kubernetes nos vamos a encontrar con un nodo maestro que contiene el panel de control que se encarga de gestionar todos los demás nodos (worker machine). Es decir que los nodos son quienes ejecutan nuestra aplicación y son controlados por el nodo maestro. Otro enfoque podría ser que cada nodo tenga su propio panel de control pero no es una buena práctica. Lo ideal es qu haya un nodo maestro que gestione al resto.
+
+![imagen](https://user-images.githubusercontent.com/1918392/157881448-b931e394-b2b8-4b39-819a-705c2ecaa867.png)
+
+Vamos a comentar brevemente los distintos comoponentes que tiene kubernetes:
+
+* **kube-apiserver**: provee la interacción para las herramientas de administración `kubectl` o _kubernetes dashboard_. 
+* **etcd**: almacenamiento que mantiene la configuración y, el estado del cluster y cada uno de los nodos workers.
+* **kube-scheduler**: al crear o escalar la aplicación, es el responsable por seleccionar el _nodo_ para los _pods_ a ejecutar y los ejecuta.
+* **kube-controller-manager**: supervisa controladores más pequeños que ejecutan tareas de replicar _pods_ y manejar operaciones de los _nodos_. Es el controlador general que se encarga de gestionar todos los procesos que se ejecutan en los nodos.
+
+
 
