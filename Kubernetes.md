@@ -63,6 +63,8 @@ Arrancamos instalando `kubectl` en Mac según lo indicado en la url [https://kub
 lulu:~ lstabile$ brew install kubectl
 ``` 
 
+Luego chequeamos que haya quedado correctamente instalado ejecutando el comando `kubectl version --client`. 
+
 En la página web de arriba, siguiendo los pasos de la instalación lo primero que hacemos es chequear que el sistema operativo soporta virtualización. 
 
 
