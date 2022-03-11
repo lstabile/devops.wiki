@@ -65,7 +65,33 @@ lulu:~ lstabile$ brew install kubectl
 
 Luego chequeamos que haya quedado correctamente instalado ejecutando el comando `kubectl version --client`. 
 
-En la página web de arriba, siguiendo los pasos de la instalación lo primero que hacemos es chequear que el sistema operativo soporta virtualización. 
+```console
+lulu:~ lstabile$ kubectl version --client
+Client Version: version.Info{Major:"1", Minor:"22", GitVersion:"v1.22.5", GitCommit:"5c99e2ac2ff9a3c549d9ca665e7bc05a3e18f07e", GitTreeState:"clean", BuildDate:"2021-12-16T08:38:33Z", GoVersion:"go1.16.12", Compiler:"gc", Platform:"darwin/amd64"}
+```
 
+El siguiente paso es instalar `minikube` y lo hacemos ejecutando los siguientes comandos:
 
+```console
+lulu:~ lstabile$ curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-darwin-amd64
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 68.6M  100 68.6M    0     0   719k      0  0:01:37  0:01:37 --:--:-- 1389k
+lulu:~ lstabile$ sudo install minikube-darwin-amd64 /usr/local/bin/minikube
+Password:
+lulu:~ lstabile$ 
+```
+
+Si no recibimos ningún error fue porque todo salió bien. Levantamos el servicio con `minikube start`. Podríamos indicarle cual va a ser el driver de _Hypervisor_ que vamos a usar aunque si no se lo especificamos por defecto va a usar _Docker_. 
+
+```console
+lulu:~ lstabile$ minikube start
+😄  minikube v1.25.2 on Darwin 10.13.6
+✨  Automatically selected the virtualbox driver
+💿  Downloading VM boot image ...
+    > minikube-v1.25.2.iso.sha256: 65 B / 65 B [-------------] 100.00% ? p/s 0s
+    > minikube-v1.25.2.iso: 237.06 MiB / 237.06 MiB [ 100.00% 20.55 MiB p/s 12s
+👍  Starting control plane node minikube in cluster minikube
+...
+```
 
