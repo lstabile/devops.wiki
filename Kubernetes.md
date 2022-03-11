@@ -60,7 +60,7 @@ Vamos a instalar también `kubectl` que es la herramienta que vamos a usar por l
 Arrancamos instalando `kubectl` en Mac según lo indicado en la url [https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/)`` por medio de `brew`. Para eso ejecutamos el siguiente comando:
 
 ```console
-
+lulu:~ lstabile$ brew install kubectl
 ``` 
 
 En la página web de arriba, siguiendo los pasos de la instalación lo primero que hacemos es chequear que el sistema operativo soporta virtualización. 
