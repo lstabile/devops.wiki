@@ -76,7 +76,7 @@ El siguiente paso es instalar `minikube` y lo hacemos ejecutando los siguientes 
 lulu:~ lstabile$ brew install minikube
 ```
 
-A continuación levantamos el servicio con `minikube start`. Podríamos indicarle cual va a ser el driver de _Hypervisor_ que vamos a usar aunque si no se lo especificamos por defecto va a usar _Docker_. 
+A continuación levantamos el servicio con `minikube start`. Podríamos indicarle cual va a ser el driver de _Hipervisor_ que vamos a usar aunque si no se lo especificamos por defecto va a usar _Docker_. 
 
 ```console
 lulu:~ lstabile$ minikube start
@@ -98,4 +98,39 @@ lulu:~ lstabile$ minikube start
 🌟  Enabled addons: storage-provisioner, default-storageclass
 🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
 ```
+
+Luego, con `minikube status` podemos ver el estado y con `minikube stop` lo detenemos.
+
+```console
+lulu:~ lstabile$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+lulu:~ lstabile$ minikube stop
+✋  Stopping node "minikube"  ...
+❗  Executing "docker container inspect minikube --format={{.State.Status}}" took an unusually long time: 2.262074542s
+💡  Restarting the docker service may improve performance.
+🛑  Powering off "minikube" via SSH ...
+🛑  1 node stopped.
+```
+
+Una vez levantado nuevamente con `minikube start`, si ejecutamos `docker ps -a` deberíamos ver el contenedor de docker para minikube ejecutándose.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ docker ps -a
+CONTAINER ID   IMAGE                                 COMMAND                  CREATED             STATUS         PORTS                                                                                                                                  NAMES
+89699a565dfd   gcr.io/k8s-minikube/kicbase:v0.0.30   "/usr/local/bin/entr…"   About an hour ago   Up 3 minutes   127.0.0.1:53705->22/tcp, 127.0.0.1:53706->2376/tcp, 127.0.0.1:53708->5000/tcp, 127.0.0.1:53709->8443/tcp, 127.0.0.1:53707->32443/tcp   minikube
+```
+
+Si queremos tener una vista un poco más tangible de minikube podemos habilitar el dashboard web con `minikube dashboard` y dirigirnos a la url que aparezca en consola.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ minikube dashboard
+```
+
+
 
