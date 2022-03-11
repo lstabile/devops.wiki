@@ -51,4 +51,8 @@ Otras, que por el tamaño no pueden invertir en eso lo que hacen es instalar su 
 * **Single master, single etc and multiworker**: Un nodo para el panel de control, un nodo para almacenar la configuración y el estado, y uno o más nodos controlados por el master. 
 **Multi master and multi worker**: Múltipes nodos para el panel de control y uno o más nodos controlados por el master en HA (High Availability).
 
+# Instalación de minikube
+
+En esta sección vamos a instalar minikube, que trae todo lo necesario para que podamos trabajar como si tuvieramos un cluster a pesar de que tenemos un único nodo pues solo contamos con una máquina. Seguimos los pasos descriptos en [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/). 
+
 
