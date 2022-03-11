@@ -37,5 +37,18 @@ Vamos a comentar brevemente los distintos comoponentes que tiene kubernetes:
 * **kube-scheduler**: al crear o escalar la aplicación, es el responsable por seleccionar el _nodo_ para los _pods_ a ejecutar y los ejecuta.
 * **kube-controller-manager**: supervisa controladores más pequeños que ejecutan tareas de replicar _pods_ y manejar operaciones de los _nodos_. Es el controlador general que se encarga de gestionar todos los procesos que se ejecutan en los nodos.
 
+Hay distintos tipos de instalaciones. Lo más habitual en las empresas es que haya un cluster gestionado adquirido de un proveedor. Las empresas pagan por un servicio de cluster en donde pueden gestionar sus aplicaciones y se olvidan de la parte de gestión y mantenimiento. Algunos ejemplos de **Managed Kubernetes**:
+
+* AKS: Azure Kubernetes Service
+* EKS: Amazon Elastic Kubernetes Service
+* GKE: Google Kubernetes Engine 
+* IBM Cloud
+
+Otras, que por el tamaño no pueden invertir en eso lo que hacen es instalar su propio cluster *OnPremise*. Algunos tipos de instalación son:
+
+* **All in one**: Se instala todo en un único nodo usando mini kube para propósitos educativos y pruebas
+* **Single master and multiworker**: Un nodo para el panel de control y uno o más nodos controlados por el master
+* **Single master, single etc and multiworker**: Un nodo para el panel de control, un nodo para almacenar la configuración y el estado, y uno o más nodos controlados por el master. 
+**Multi master and multi worker**: Múltipes nodos para el panel de control y uno o más nodos controlados por el master en HA (High Availability).
 
 
