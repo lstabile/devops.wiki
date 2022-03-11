@@ -73,16 +73,10 @@ Client Version: version.Info{Major:"1", Minor:"22", GitVersion:"v1.22.5", GitCom
 El siguiente paso es instalar `minikube` y lo hacemos ejecutando los siguientes comandos:
 
 ```console
-lulu:~ lstabile$ curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-darwin-amd64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 68.6M  100 68.6M    0     0   719k      0  0:01:37  0:01:37 --:--:-- 1389k
-lulu:~ lstabile$ sudo install minikube-darwin-amd64 /usr/local/bin/minikube
-Password:
-lulu:~ lstabile$ 
+lulu:~ lstabile$ brew install minikube
 ```
 
-Si no recibimos ningún error fue porque todo salió bien. Levantamos el servicio con `minikube start`. Podríamos indicarle cual va a ser el driver de _Hypervisor_ que vamos a usar aunque si no se lo especificamos por defecto va a usar _Docker_. 
+A continuación levantamos el servicio con `minikube start`. Podríamos indicarle cual va a ser el driver de _Hypervisor_ que vamos a usar aunque si no se lo especificamos por defecto va a usar _Docker_. 
 
 ```console
 lulu:~ lstabile$ minikube start
