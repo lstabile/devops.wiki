@@ -28,7 +28,7 @@ El cluster de kubernetes es donde vamos a ejecutar nuestras aplicaciones. Por tr
 
 A grades rasgos en un cluster de kubernetes nos vamos a encontrar con un nodo maestro que contiene el panel de control que se encarga de gestionar todos los demás nodos (worker machine). Es decir que los nodos son quienes ejecutan nuestra aplicación y son controlados por el nodo maestro. Otro enfoque podría ser que cada nodo tenga su propio panel de control pero no es una buena práctica. Lo ideal es qu haya un nodo maestro que gestione al resto.
 
-![imagen](https://user-images.githubusercontent.com/1918392/157881448-b931e394-b2b8-4b39-819a-705c2ecaa867.png){ width=50% }
+![imagen](https://user-images.githubusercontent.com/1918392/157884857-56955a4d-4698-4418-b305-8edc323ee18c.png)
 
 Vamos a comentar brevemente los distintos comoponentes que tiene kubernetes:
 
