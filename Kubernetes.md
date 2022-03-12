@@ -132,5 +132,13 @@ Si queremos tener una vista un poco más tangible de minikube podemos habilitar 
 lulu:docker-billingapp-v3 lstabile$ minikube dashboard
 ```
 
+# Comandos útiles
+
+## Minikube
+
+| Comando | Descripción |
+|:--------|:------------|
+| `minikube start` | inicia el contenedor de minikube en docker |
+
 
 
