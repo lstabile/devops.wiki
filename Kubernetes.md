@@ -139,6 +139,9 @@ lulu:docker-billingapp-v3 lstabile$ minikube dashboard
 | Comando | Descripción |
 |:--------|:------------|
 | `minikube start` | inicia el contenedor de minikube en docker |
+| `minikube stop` | detiene el contenedor de minikube |
+| `minikube status` | muestra el estado del contenedor de minikube |
+| `minikube dashboard` | levanta el sitio web de minikube dashboard |
 
 
 
