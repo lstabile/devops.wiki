@@ -132,16 +132,101 @@ Si queremos tener una vista un poco más tangible de minikube podemos habilitar 
 lulu:docker-billingapp-v3 lstabile$ minikube dashboard
 ```
 
+## Inicializar minikube utilizando hipervisor VirtualBox
+
+Como mencionamos anteriormente, por defecto minikube levanta utilizando Docker. En esta sección veremos como hacerlo usando VirtualBox. En primer lugar lo que tenemos que hacer es detener minikube, instalar VirtualBox y levantarlo utilizando hipervisor Virtualbox. Esta parte es opcional dado que podríamos seguir usando solamente _Docker_ como hasta ahora.
+
+Para instalar VirtualBox vamos a la página web [https://www.virtualbox.org](https://www.virtualbox.org) y descargamos el instalable para el sistema operativo que utilicemos. Una vez instalado, comprobamos que el estado de minikube con `minikube status` sea `stopped` y lo inicializamos usando el driver de VirtualBox. Dado que ya habíamos iniciado el cluster con _Docker_, al intentarlo levantar con _VirtualBox_ nos va a mostrar el error `The existing "minikube" cluster was created using the "docker" driver`. 
+
+```console
+lulu:~ lstabile$ minikube status
+❗  Executing "docker container inspect minikube --format={{.State.Status}}" took an unusually long time: 2.569770967s
+💡  Restarting the docker service may improve performance.
+minikube
+type: Control Plane
+host: Stopped
+kubelet: Stopped
+apiserver: Stopped
+kubeconfig: Stopped
+lulu:~ lstabile$ minikube start --driver=virtualbox
+😄  minikube v1.25.2 on Darwin 10.13.6
+❗  Deleting existing cluster minikube with different driver docker due to --delete-on-failure flag set by the user. 
+
+💢  Exiting due to GUEST_DRIVER_MISMATCH: The existing "minikube" cluster was created using the "docker" driver, which is incompatible with requested "virtualbox" driver.
+💡  Suggestion: Delete the existing 'minikube' cluster using: 'minikube delete', or start the existing 'minikube' cluster using: 'minikube start --driver=docker'
+```
+
+Utilizamos `minikube delete` para borrar el cluster de docker y lo levantamos nuevamente con `minikube start --driver=virtualbox`. El estado lo podemos verificar o bien desde VirtualBox o desde la consola con `minikube status`.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ minikube delete
+🔥  Deleting "minikube" in virtualbox ...
+💀  Removed all traces of the "minikube" cluster.
+lulu:docker-billingapp-v3 lstabile$ 
+lulu:docker-billingapp-v3 lstabile$ 
+lulu:docker-billingapp-v3 lstabile$ 
+lulu:docker-billingapp-v3 lstabile$ 
+lulu:docker-billingapp-v3 lstabile$ minikube start --driver=virtualbox
+😄  minikube v1.25.2 on Darwin 10.13.6
+✨  Using the virtualbox driver based on user configuration
+👍  Starting control plane node minikube in cluster minikube
+⌛  Another minikube instance is downloading dependencies... 
+🔥  Creating virtualbox VM (CPUs=2, Memory=2200MB, Disk=20000MB) ...
+🐳  Preparing Kubernetes v1.23.3 on Docker 20.10.12 ...
+    ▪ kubelet.housekeeping-interval=5m
+    ▪ Generating certificates and keys ...
+    ▪ Booting up control plane ...
+    ▪ Configuring RBAC rules ...
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Enabled addons: storage-provisioner, default-storageclass
+🔎  Verifying Kubernetes components...
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+lulu:docker-billingapp-v3 lstabile$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+```
+
+Lo que vamos a hacer a continuación es detenerlo, eliminarlo y quedarnos con el de _Docker_. 
+
+```console
+lulu:docker-billingapp-v3 lstabile$ minikube stop
+✋  Stopping node "minikube"  ...
+🛑  1 node stopped.
+lulu:docker-billingapp-v3 lstabile$ minikube delete
+🔥  Deleting "minikube" in virtualbox ...
+💀  Removed all traces of the "minikube" cluster.
+lulu:docker-billingapp-v3 lstabile$ minikube start 
+😄  minikube v1.25.2 on Darwin 10.13.6
+✨  Automatically selected the docker driver. Other choices: virtualbox, ssh
+👍  Starting control plane node minikube in cluster minikube
+🚜  Pulling base image ...
+🔥  Creating docker container (CPUs=2, Memory=1985MB) ...
+🐳  Preparing Kubernetes v1.23.3 on Docker 20.10.12 ...
+    ▪ kubelet.housekeeping-interval=5m
+    ▪ Generating certificates and keys ...
+    ▪ Booting up control plane ...
+    ▪ Configuring RBAC rules ...
+🔎  Verifying Kubernetes components...
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Enabled addons: storage-provisioner, default-storageclass
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+```
+
 # Comandos útiles
 
 ## Minikube
 
 | Comando | Descripción |
 |:--------|:------------|
-| `minikube start` | inicia el contenedor de minikube en docker |
-| `minikube stop` | detiene el contenedor de minikube |
-| `minikube status` | muestra el estado del contenedor de minikube |
-| `minikube dashboard` | levanta el sitio web de minikube dashboard |
+| `minikube start` | iniciar el cluster. Levanta el contenedor de minikube en docker |
+| `minikube stop` | detener el contenedor de minikube |
+| `minikube status` | mostrar el estado del contenedor de minikube |
+| `minikube delete` | eliminar el cluster de minikube |
+| `minikube dashboard` | levantar el sitio web de minikube dashboard |
 
 
 
