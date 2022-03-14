@@ -121,7 +121,7 @@ lulu:~ lstabile$ minikube stop
 Una vez levantado nuevamente con `minikube start`, si ejecutamos `docker ps -a` deberíamos ver el contenedor de docker para minikube ejecutándose.
 
 ```console
-lulu:docker-billingapp-v3 lstabile$ docker ps -a
+lulu:~ lstabile$ docker ps -a
 CONTAINER ID   IMAGE                                 COMMAND                  CREATED             STATUS         PORTS                                                                                                                                  NAMES
 89699a565dfd   gcr.io/k8s-minikube/kicbase:v0.0.30   "/usr/local/bin/entr…"   About an hour ago   Up 3 minutes   127.0.0.1:53705->22/tcp, 127.0.0.1:53706->2376/tcp, 127.0.0.1:53708->5000/tcp, 127.0.0.1:53709->8443/tcp, 127.0.0.1:53707->32443/tcp   minikube
 ```
@@ -129,7 +129,7 @@ CONTAINER ID   IMAGE                                 COMMAND                  CR
 Si queremos tener una vista un poco más tangible de minikube podemos habilitar el dashboard web con `minikube dashboard` y dirigirnos a la url que aparezca en consola.
 
 ```console
-lulu:docker-billingapp-v3 lstabile$ minikube dashboard
+lulu:~ lstabile$ minikube dashboard
 ```
 
 ## Inicializar minikube utilizando hipervisor VirtualBox
@@ -159,14 +159,10 @@ lulu:~ lstabile$ minikube start --driver=virtualbox
 Utilizamos `minikube delete` para borrar el cluster de docker y lo levantamos nuevamente con `minikube start --driver=virtualbox`. El estado lo podemos verificar o bien desde VirtualBox o desde la consola con `minikube status`.
 
 ```console
-lulu:docker-billingapp-v3 lstabile$ minikube delete
+lulu:~ lstabile$ minikube delete
 🔥  Deleting "minikube" in virtualbox ...
 💀  Removed all traces of the "minikube" cluster.
-lulu:docker-billingapp-v3 lstabile$ 
-lulu:docker-billingapp-v3 lstabile$ 
-lulu:docker-billingapp-v3 lstabile$ 
-lulu:docker-billingapp-v3 lstabile$ 
-lulu:docker-billingapp-v3 lstabile$ minikube start --driver=virtualbox
+lulu:~ lstabile$ minikube start --driver=virtualbox
 😄  minikube v1.25.2 on Darwin 10.13.6
 ✨  Using the virtualbox driver based on user configuration
 👍  Starting control plane node minikube in cluster minikube
@@ -193,7 +189,7 @@ kubeconfig: Configured
 Lo que vamos a hacer a continuación es detenerlo, eliminarlo y quedarnos con el de _Docker_. 
 
 ```console
-lulu:docker-billingapp-v3 lstabile$ minikube stop
+lulu:~ lstabile$ minikube stop
 ✋  Stopping node "minikube"  ...
 🛑  1 node stopped.
 lulu:docker-billingapp-v3 lstabile$ minikube delete
@@ -227,7 +223,7 @@ Para familiarizarnos con Kubernetes vamos a crear un POD y exponer un servicio. 
 Antes de arrancar vamos a eliminar todos los contenedores creados con `docker compose`. Recordar que `docker compose` sirve también para gestionar orquestaciones, aunque de menor escala. En una terminal ejecutamos `docker ps -a`. El único que deberíamos tener es el contenedor de docker para `minikube`. El siguiente paso es revisar el estado de nuestro cluster de kubernetes con `minikube status`.
 
 ```console
-lulu:docker-billingapp-v3 lstabile$ docker ps -a
+lulu:~ lstabile$ docker ps -a
 CONTAINER ID   IMAGE                                 COMMAND                  CREATED        STATUS        PORTS                                                                                                                                  NAMES
 746cc1cb76e8   gcr.io/k8s-minikube/kicbase:v0.0.30   "/usr/local/bin/entr…"   47 hours ago   Up 47 hours   127.0.0.1:57999->22/tcp, 127.0.0.1:58000->2376/tcp, 127.0.0.1:58002->5000/tcp, 127.0.0.1:58003->8443/tcp, 127.0.0.1:58001->32443/tcp   minikube
 lulu:docker-billingapp-v3 lstabile$ minikube status
@@ -241,7 +237,19 @@ apiserver: Running
 kubeconfig: Configured
 ```
 
-En caso de tenerlo detenido ejecutamos `minikube start` para que iniciar el cluster. En otra terminal iniciamos el dashboard para ir monitoreando el cluster con `minikube dashboard`. 
+En caso de tenerlo detenido ejecutamos `minikube start` para que iniciar el cluster. En otra terminal iniciamos el dashboard para ir monitoreando el cluster con `minikube dashboard`. En la parte de PODs debería estar vacía y en la parte de servicios solo debería aparecer uno que es un servicio del cluster. 
+
+Con el nombre de la imagen en docker hub, debemos armar el siguiente comando: `kubectl run kbillingapp --image=sotobotero/udemy-devops:0.0.1 --port=80 80` lo cual indica el nombre del pod que queremos crear `kbillingapp`, el nombre de la imagen y el puerto. Deberá indicar que el pod ha sido creado. con el comando `kubectl get pods` podemos verificar todos los pods.
+
+```console
+lulu:~ lstabile$ kubectl run kbillingapp --image=sotobotero/udemy-devops:0.0.1 --port=80 80
+pod/kbillingapp created
+lulu:~ lstabile$ kubectl get pods
+NAME          READY   STATUS    RESTARTS   AGE
+kbillingapp   1/1     Running   0          4m40s
+```
+
+
 
 # Comandos útiles
 
@@ -256,4 +264,9 @@ En caso de tenerlo detenido ejecutamos `minikube start` para que iniciar el clus
 | `minikube dashboard` | levantar el sitio web de minikube dashboard |
 
 
+## Kubernetes
+| Comando | Descripción |
+|:--------|:------------|
+| `kubectl run` |  |
+| `kubectl get pods` | devuelve la lista de pods |
 
