@@ -329,6 +329,14 @@ Este servicio es accesible desde el navegador a través de la IP externa pero en
 lulu:~ lstabile$ minikube service kbillingapp
 ```
 
+Luego, para eliminar un servicio ejecutamos `kubectl delete service kbillingapp` y un pod con `kubectl delete pod kbillingapp`
+
+```console
+lulu:~ lstabile$ kubectl delete service kbillingapp
+service "kbillingapp" deleted
+```
+
+
 # Comandos útiles
 
 ## Minikube
@@ -348,8 +356,10 @@ lulu:~ lstabile$ minikube service kbillingapp
 | `kubectl run NOMBRE_POD --image=NOMBRE_IMG --port=PORT PORT` | crea un pod y lo ejecuta |
 | `kubectl get pods` | listar los pods |
 | `kubectl describe pod NOMBRE_POD` | mostrar la información del pod |
+| `kubectl delete pod NOMBRE_POD` | eliminar un pod |
 | `kubectl expose pod NOMBRE_POD --type=LoadBalancer --port=EXTERNAL_PORT --target-port=INTERNAL_PORT` | exponer un servicio asociado al pod indicado |
 | `kubectl get services` | listar los servicios |
-| `kubectl describe services NOMBRE_POD` | mostrar la información de los servicios asociados al pod NOMBRE_POD |
+| `kubectl describe services NOMBRE_SERVICE` | mostrar la información del servicio NOMBRE_SERVICE |
+| `kubectl delete service NOMBRE_SERVICE` | eliminar el servicio |
 
 
