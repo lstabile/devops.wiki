@@ -406,7 +406,7 @@ Creamos un archivo con el nombre _persistence-volume.yml_ con el siguiente conte
 
 ```yml
 #persistence volumen (PV) is a piece of storage that have idependent lifecycle from pods 
-#thees preserve data throug restartin, rescheduling and even deleting pods
+#thees preserve data throug restarting, rescheduling and even deleting pods
 #PersistenceVolumeCalin is a request for storage by the user that can be fulfilled by teh PV
 kind: PersistentVolume
 #version of ApiServer on control panel node (/api/v1) check using kubectl api-versions
@@ -414,7 +414,7 @@ apiVersion: v1
 metadata:
   name: postgres-volume
   labels:
-    #it is aplugin suport many luke amazon EBS azure disk etc.  local = local storage devices mounted on nodes.
+    #it is a plugin support many like amazon EBS azure disk etc.  local = local storage devices mounted on nodes.
     type: local
     app: postgres
 spec:
@@ -436,7 +436,37 @@ Con `storageClassName: manual` le indicamos que lo vamos a crear de forma manual
 Luego creamos un _Persistence Volume Claim_ que es la petición que tiene que realzar una aplicación para poder hacer uso de un _Persistence Volume_. Para tal creamos otro archivo que llamamos `persistence-volume-claim.yml` con el siguiente contenido:
 
 ```yml
+#it is a reques of resource (persistence volume) from a pod by example, the pod claim by a storage throug PVC
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: postgres-claim
+  labels:
+    app: postgres
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 2Gi
+```
 
+
+```yml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init-script-configmap
+data:
+  initdb.sh: |-
+   #!/bin/bash
+   set -e
+   psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    CREATE USER billingapp WITH PASSWORD 'qwerty';
+    CREATE DATABASE billingapp_db;
+    GRANT ALL PRIVILEGES ON DATABASE billingapp_db TO billingapp;
+   EOSQL
 ```
 
 # Comandos útiles
