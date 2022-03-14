@@ -379,7 +379,19 @@ Este es básicamente el primer archivo que necesitamos para crear nuestro primer
 Ahora nos vamos a crear otro archivo para el otro pod (PgAdmin) que llamamos `secret-pgadmin.yml` con el siguiente contenido. 
 
 ```yml
-
+#object that store enviroments variables that could be have sensitive data like a password
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pgadmin-secret
+  labels:
+    app: postgres
+    #meant that we can use arbitrary key pair values
+type: Opaque
+data:
+  PGADMIN_DEFAULT_EMAIL: YWRtaW5AYWRtaW4uY29t
+  PGADMIN_DEFAULT_PASSWORD: cXdlcnR5
+  PGADMIN_PORT: ODA=
 ```
 
 Como podemos observar el contenido de este otro archivo tiene la misma estructura que el definido anteriormente para el otro pod. Lo único que cambian son las variables y esto es porque son los nombres que entienen tanto una (postgres) como la otra imagen (pgadmin). Estas variables las tomamos de la documantación de la misma publicada en _docker hub_. 
