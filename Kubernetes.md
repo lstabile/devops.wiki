@@ -400,6 +400,10 @@ Entonces ahora ya tenemos definidos los parámetros que vamos a usar para ambas 
 
 ## Almacenamiento: _Persistence Volumes_, _Claims_ y _ConfigMaps_
 
+El _Persistence Volume_ no es otra cosa más que almacenamiento. Es como si tuvieramos un disco duro. Es capacidad de almacenamiento independiente del ciclo de vida de los _pods_ que lo utilicen. Como vimos antes, los _pods_ son efímeros por lo que en cualquier momento se pueden eliminar y volver a recrear. Con el fin de que no perder información estamos usando volúmenes. En el archivo de _Persistence Volume_ justamente lo que hacemos es definir entonces un volumen.
+
+Creamos un archivo con el nombre _persistence-volume.yml_ con el siguiente contenido, el cual detallamos a continuación.
+
 ```yml
 #persistence volumen (PV) is a piece of storage that have idependent lifecycle from pods 
 #thees preserve data throug restartin, rescheduling and even deleting pods
@@ -423,6 +427,16 @@ spec:
     #path on cluster's node
   hostPath:
     path: "/mnt/data/"
+```
+
+La primera parte es muy parecida al _Secret_ y casi que está presente en todos los archivos. En el archivo de configuración estamos inidcando que vamos a usar almacenamiento local (`type: local`). Vamos a estar utilizando una partición del disco duro de la máquina en la que nosotros estamos trabajando. Abajo en `spec:` le vamos a especificar algunos atributos. 
+
+Con `storageClassName: manual` le indicamos que lo vamos a crear de forma manual (hay varias formas de crearlo). Le damos una capaciad de `5Gi` con tipo de acceso de lectura y escritura. También indicamos que varios pods van a poder acceder al mismo con `ReadWriteMany`. El punto de montaje lo indicamos con `path: /mnt/data/` debajo del atributo `hostPath`.
+
+Luego creamos un _Persistence Volume Claim_ que es la petición que tiene que realzar una aplicación para poder hacer uso de un _Persistence Volume_. Para tal creamos otro archivo que llamamos `persistence-volume-claim.yml` con el siguiente contenido:
+
+```yml
+
 ```
 
 # Comandos útiles
