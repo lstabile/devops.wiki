@@ -227,8 +227,21 @@ Para familiarizarnos con Kubernetes vamos a crear un POD y exponer un servicio. 
 Antes de arrancar vamos a eliminar todos los contenedores creados con `docker compose`. Recordar que `docker compose` sirve también para gestionar orquestaciones, aunque de menor escala. En una terminal ejecutamos `docker ps -a`. El único que deberíamos tener es el contenedor de docker para `minikube`. El siguiente paso es revisar el estado de nuestro cluster de kubernetes con `minikube status`.
 
 ```console
-
+lulu:docker-billingapp-v3 lstabile$ docker ps -a
+CONTAINER ID   IMAGE                                 COMMAND                  CREATED        STATUS        PORTS                                                                                                                                  NAMES
+746cc1cb76e8   gcr.io/k8s-minikube/kicbase:v0.0.30   "/usr/local/bin/entr…"   47 hours ago   Up 47 hours   127.0.0.1:57999->22/tcp, 127.0.0.1:58000->2376/tcp, 127.0.0.1:58002->5000/tcp, 127.0.0.1:58003->8443/tcp, 127.0.0.1:58001->32443/tcp   minikube
+lulu:docker-billingapp-v3 lstabile$ minikube status
+❗  Executing "docker container inspect minikube --format={{.State.Status}}" took an unusually long time: 2.741080062s
+💡  Restarting the docker service may improve performance.
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
 ```
+
+En caso de tenerlo detenido ejecutamos `minikube start` para que iniciar el cluster. En otra terminal iniciamos el dashboard para ir monitoreando el cluster con `minikube dashboard`. 
 
 # Comandos útiles
 
