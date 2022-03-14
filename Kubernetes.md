@@ -307,7 +307,7 @@ Events:
   Normal  Started    14m   kubelet            Started container kbillingapp
 ```
 
-Podemos obtener la misma información por medio del dashboard, yendo a Pods e ingresando en este particular. Vemos que el pod esta ejecutándose y laIp es 172.17.0.5; sin embargo la misma no es accesible de afuera del cluster. Para eso tenemos que asociarla a un servicio y es lo que haremos a continuación:
+Podemos obtener la misma información por medio del dashboard, yendo a Pods e ingresando en este particular. Vemos que el pod esta ejecutándose y la IP es 172.17.0.5; sin embargo la misma no es accesible de afuera del cluster. Solo puede ser accedido por otros pod u otros servicios dentro del cluster. Para que el pod sea accedido desde afuera del cluster, tenemos que asociarle un servicio al pod y es lo que haremos a continuación:
 
 ```console
 
