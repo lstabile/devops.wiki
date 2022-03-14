@@ -249,6 +249,70 @@ NAME          READY   STATUS    RESTARTS   AGE
 kbillingapp   1/1     Running   0          4m40s
 ```
 
+Para ver los detalles particulares de algún pod, podemos ejecutar `kubectl describe pod NAME` como vemos a continuación:
+
+```console
+lulu:docker-billingapp-v3 lstabile$ kubectl describe pod kbillingapp
+Name:         kbillingapp
+Namespace:    default
+Priority:     0
+Node:         minikube/192.168.49.2
+Start Time:   Mon, 14 Mar 2022 10:57:43 -0300
+Labels:       run=kbillingapp
+Annotations:  <none>
+Status:       Running
+IP:           172.17.0.5
+IPs:
+  IP:  172.17.0.5
+Containers:
+  kbillingapp:
+    Container ID:  docker://d014caad076e6c254d6809bfb991fb03c394312764d7e9e907727a4e2d4dcaa2
+    Image:         sotobotero/udemy-devops:0.0.1
+    Image ID:      docker-pullable://sotobotero/udemy-devops@sha256:1ab27182ad67fc0392230c8c2b724e3ec220dbf7c02c9d90c5dee948bf66dd8e
+    Port:          80/TCP
+    Host Port:     0/TCP
+    Args:
+      80
+    State:          Running
+      Started:      Mon, 14 Mar 2022 10:58:20 -0300
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9dcn4 (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  kube-api-access-9dcn4:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  15m   default-scheduler  Successfully assigned default/kbillingapp to minikube
+  Normal  Pulling    15m   kubelet            Pulling image "sotobotero/udemy-devops:0.0.1"
+  Normal  Pulled     14m   kubelet            Successfully pulled image "sotobotero/udemy-devops:0.0.1" in 30.5816156s
+  Normal  Created    14m   kubelet            Created container kbillingapp
+  Normal  Started    14m   kubelet            Started container kbillingapp
+```
+
+Podemos obtener la misma información por medio del dashboard, yendo a Pods e ingresando en este particular. Vemos que el pod esta ejecutándose y laIp es 172.17.0.5; sin embargo la misma no es accesible de afuera del cluster. Para eso tenemos que asociarla a un servicio y es lo que haremos a continuación:
+
+```console
+
+```
+
 
 
 # Comandos útiles
@@ -267,6 +331,6 @@ kbillingapp   1/1     Running   0          4m40s
 ## Kubernetes
 | Comando | Descripción |
 |:--------|:------------|
-| `kubectl run` |  |
+| `kubectl run NOMBRE_POD --image=NOMBRE_IMG --port=PORT PORT` | crea un pod y lo ejecuta |
 | `kubectl get pods` | devuelve la lista de pods |
 
