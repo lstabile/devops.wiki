@@ -370,6 +370,21 @@ data:
   POSTGRES_PASSWORD: cXdlcnR5
 ```
 
+El primer atributo que debemos indicar es la versión de la api que vamos a utilizar. Esto es la versión de la api-server  del cluster de Kubernetes que vamos a utilizar. Para saber cual es esa versión podemos ejecutar `kubectl api-versions`. El siguiente atributo es el tipo de archivo, para que el clúster que lo esta procesando sepa como tratarlo. Por ejemplo si se trata de un _Secret_ sabrá que la información que se encuentra en la sección `data` esta codificada en base 64. En la sección `data` los datos indican básicamente la base de datos por defecto, el usuario y la contraseña. Esa información está encriptada lo cual lo podemos hacer de forma bien sencilla ejecutando `echo -n "postgres" | base64`, lo cual devuelve la el resultado de codificar la palabra "postgres" en base 64. Para saber cual es el valor podemos ejecutar el reverso con `echo cG9zdGdyZXM= | base64 -d` lo cual devuelve `postgres`.
+
+El atributo `type: Opaque` indica que lo que vamos a definir en la sección `data` son datos arbitrarios. Lo que se encuenta en la sección metadata es justamente eso, información del propio archivo como ser el nombre (`name`) y las etiquetas (`labels`). Las etiquetas nos van a servir para luego agrupar y poder hacer consultas. 
+
+Este es básicamente el primer archivo que necesitamos para crear nuestro primer pod (el del manejador de base de datos Postgres). 
+
+Ahora nos vamos a crear otro archivo para el otro pod (PgAdmin) que llamamos `secret-pgadmin.yml` con el siguiente contenido. 
+
+```yml
+
+```
+
+Como podemos observar el contenido de este otro archivo tiene la misma estructura que el definido anteriormente para el otro pod. Lo único que cambian son las variables y esto es porque son los nombres que entienen tanto una (postgres) como la otra imagen (pgadmin). Estas variables las tomamos de la documantación de la misma publicada en _docker hub_. 
+
+Entonces ahora ya tenemos definidos los parámetros que vamos a usar para ambas imágenes. Nos queda definir los volúmenes y las imágenes de cada uno de los pods.
 
 # Comandos útiles
 
