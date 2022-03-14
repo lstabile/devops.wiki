@@ -452,6 +452,9 @@ spec:
       storage: 2Gi
 ```
 
+En este archivo inidcamos que con este Claim (petición de almacenamiento), vamos a tomar `2Gi` y que vamos a necesitar acceso de lectura y escritura desde múltiples pods. Es importante también el nombre para que lo podamos utilizar (`name: postgres-claim`). 
+
+Finalmente vamos a agregar un último archivo de configuración que es el que tiene las instrucciones para inicializar la base de datos. Creamos entonces el archivo `configmap-postgres-initbd.yml`. Los _ConfigMaps_ hay de muchos tipos y se pueden utilizar de diferentes maneras. A continuación el contenido.
 
 ```yml
 apiVersion: v1
@@ -468,6 +471,14 @@ data:
     GRANT ALL PRIVILEGES ON DATABASE billingapp_db TO billingapp;
    EOSQL
 ```
+
+En este caso lo vamos a utilizar para pasar unos comandos a la shell. Básicamente que se conecte a la base de datos, que nos cree un usuario y que le asigne una contraseña. Luego le indicamos que cree una base de datos y que le asigne privilegios a ese usuario a esa base de datos. La parte de arriba es al igual que hasta ahora la metadata del archivo. Como vemos el tipo es _ConfigMap_ (`kind: ConfigMap`) y no le pasamos ningun label. En la parte de los datos simplemente una shell que se va a ejecutar. 
+
+Lo que nos queda por hacer es construir el pods como tal para unir todo ésto con las imágenes. Esto lo haremos por medio de un archivo de configuración de tipo `deployment`. En lugar de crearnos un pod, vamos a crearnos un deployment, el cual contiene el estado deseado de la aplicación. 
+
+## Definir el estado deseado de la aplicación (deployment o manifiesto)
+
+
 
 # Comandos útiles
 
