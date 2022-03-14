@@ -216,6 +216,20 @@ lulu:docker-billingapp-v3 lstabile$ minikube start
 🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
 ```
 
+# Orquestación de servicios con Kubernetes
+
+Para familiarizarnos con Kubernetes vamos a crear un POD y exponer un servicio. La idea para comenzar es empezar a vre también los comandos más utilizados. Como vimos hasta ahora, con el comando `kubectl` vamos a interactuar con el cluster por medio de la API. Lo que vamos a terminar haciendo es pubilcar un servicio para que un usuario final pueda acceder a él por medio de un navegador web.  Para ello necesitamos tres cosas básicas:
+
+1- Una imagen, que en nuestro caso ya la tenemos en _Docker Hub_
+2- Crear el POD con un volumen y una IP. Esta IP igualmente de por sí no es accesible desde afuera del cluster.
+3- Crear un servicio asociado al POD para que la funcionalidad sea accesible desde afuera del cluster.
+
+Antes de arrancar vamos a eliminar todos los contenedores creados con `docker compose`. Recordar que `docker compose` sirve también para gestionar orquestaciones, aunque de menor escala. En una terminal ejecutamos `docker ps -a`. El único que deberíamos tener es el contenedor de docker para `minikube`. El siguiente paso es revisar el estado de nuestro cluster de kubernetes con `minikube status`.
+
+```console
+
+```
+
 # Comandos útiles
 
 ## Minikube
