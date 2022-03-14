@@ -478,7 +478,84 @@ Lo que nos queda por hacer es construir el pods como tal para unir todo ésto co
 
 ## Definir el estado deseado de la aplicación (deployment o manifiesto)
 
+En esta sección definimos el estado deseado de las las aplicaciones a través del archivo de configuración deployment. Arrancamos por la aplicación _Postgres_ y seguimos por _PgAdmin_. 
 
+Creamos un archivo llamado `deployment-postgres.yml`
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+  labels:
+    app: postgres
+spec:
+#Pods number replicates
+  replicas: 1
+  #Define how the Deployment identify the pods that it could manage
+  selector: 
+    matchLabels:
+     app: postgres
+     #pod template specification
+  template:
+    metadata:
+    #define teh labels for all pods
+      labels:
+        app: postgres       
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:latest
+          imagePullPolicy: IfNotPresent
+          #open the port to allow send and receive traffic in teh container
+          ports:
+            - containerPort: 5432
+            #read envars from secret file
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          volumeMounts:
+          #This is the path in the container on which the mounting will take place.
+            - mountPath: /var/lib/postgresql/data
+              name: postgredb
+            - mountPath: /docker-entrypoint-initdb.d
+              name : init-script
+      volumes:
+        - name: postgredb
+          persistentVolumeClaim:
+            claimName: postgres-claim
+        - name: init-script
+          configMap:
+             name: postgres-init-script-configmap
+```
+
+A continuación creamos un archivo llamado `deployment-pgadmin.yml`
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgadmin-deployment
+spec:
+  selector:
+   matchLabels:
+    app: pgadmin
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: pgadmin
+    spec:
+      containers:
+        - name: pgadmin4
+          image: dpage/pgadmin4        
+          envFrom:
+            - secretRef:
+                name: pgadmin-secret
+          ports:
+            - containerPort: 80
+              name: pgadminport
+```
 
 # Comandos útiles
 
