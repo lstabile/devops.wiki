@@ -310,9 +310,36 @@ Events:
 Podemos obtener la misma información por medio del dashboard, yendo a Pods e ingresando en este particular. Vemos que el pod esta ejecutándose y la IP es 172.17.0.5; sin embargo la misma no es accesible de afuera del cluster. Solo puede ser accedido por otros pod u otros servicios dentro del cluster. Para que el pod sea accedido desde afuera del cluster, tenemos que asociarle un servicio al pod y es lo que haremos a continuación:
 
 ```console
-
+lulu:docker-billingapp-v3 lstabile$ kubectl expose pod kbillingapp --type=LoadBalancer --port=8080 --target-port=80
+service/kbillingapp exposed
 ```
 
+Básicamente lo que hacemos es exponer el pod kbillingapp hacia afuera por medio del puerto 8080 y las peticiones a ese puerto se hacen por medio de un balanceador de carga hacia el puerto 80 del pod que es el que definimos en el mismo. Con `kubectl get services` vemos el servicio que hemos creado. De forma similar, con `kubectl describe service kbillingapp` mostramos la información de los servicios asociados al pod.
+
+```console
+lulu:docker-billingapp-v3 lstabile$ kubectl get services
+NAME          TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+kbillingapp   LoadBalancer   10.98.82.102   <pending>     8080:31560/TCP   6m5s
+kubernetes    ClusterIP      10.96.0.1      <none>        443/TCP          2d
+lulu:docker-billingapp-v3 lstabile$ kubectl describe services kbillingapp
+Name:                     kbillingapp
+Namespace:                default
+Labels:                   run=kbillingapp
+Annotations:              <none>
+Selector:                 run=kbillingapp
+Type:                     LoadBalancer
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       10.98.82.102
+IPs:                      10.98.82.102
+Port:                     <unset>  8080/TCP
+TargetPort:               80/TCP
+NodePort:                 <unset>  31560/TCP
+Endpoints:                172.17.0.5:80
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Events:                   <none>
+```
 
 
 # Comandos útiles
@@ -332,5 +359,10 @@ Podemos obtener la misma información por medio del dashboard, yendo a Pods e in
 | Comando | Descripción |
 |:--------|:------------|
 | `kubectl run NOMBRE_POD --image=NOMBRE_IMG --port=PORT PORT` | crea un pod y lo ejecuta |
-| `kubectl get pods` | devuelve la lista de pods |
+| `kubectl get pods` | listar los pods |
+| `kubectl describe pod NOMBRE_POD` | mostrar la información del pod |
+| `kubectl expose pod NOMBRE_POD --type=LoadBalancer --port=EXTERNAL_PORT --target-port=INTERNAL_PORT` | exponer un servicio asociado al pod indicado |
+| `kubectl get services` | listar los servicios |
+| `kubectl describe services NOMBRE_POD` | mostrar la información de los servicios asociados al pod NOMBRE_POD |
+
 
