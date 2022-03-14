@@ -321,26 +321,13 @@ lulu:docker-billingapp-v3 lstabile$ kubectl get services
 NAME          TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
 kbillingapp   LoadBalancer   10.98.82.102   <pending>     8080:31560/TCP   6m5s
 kubernetes    ClusterIP      10.96.0.1      <none>        443/TCP          2d
-lulu:docker-billingapp-v3 lstabile$ kubectl describe services kbillingapp
-Name:                     kbillingapp
-Namespace:                default
-Labels:                   run=kbillingapp
-Annotations:              <none>
-Selector:                 run=kbillingapp
-Type:                     LoadBalancer
-IP Family Policy:         SingleStack
-IP Families:              IPv4
-IP:                       10.98.82.102
-IPs:                      10.98.82.102
-Port:                     <unset>  8080/TCP
-TargetPort:               80/TCP
-NodePort:                 <unset>  31560/TCP
-Endpoints:                172.17.0.5:80
-Session Affinity:         None
-External Traffic Policy:  Cluster
-Events:                   <none>
 ```
 
+Este servicio es accesible desde el navegador a través de la IP externa pero en la salida de arriba observamos que en `EXTERNAL-IP` figura `<pending>`. Esto es porque en minikube, para exponerlo tenemos que ejecutar el comando de abajo. Si estuviéramos trabajando con un cúlster gestionado o con un clúster que tenga varios nodos (en un entorno real), con que hubiésemos hecho lo de arriba ya estaría expuesto hacia afuera.
+
+```console
+lulu:~ lstabile$ minikube service kbillingapp
+```
 
 # Comandos útiles
 
