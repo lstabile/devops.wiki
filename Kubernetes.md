@@ -355,7 +355,19 @@ Arrancamos por crear los archivos de configuración que van a tener los usuarios
 Los archivos _secrets_ los vamos a utilizar para almacenar información que es confidencial por lo que lo tenemos que tener encriptado. Creamos entonces un archivo que llamamos _secret-dev.yml_. _Secret_ refiere al tipo del archivo y _dev_ a que lo utilizaremos para el ambiente de desarrollo. El contenido del mismo es el de abajo y lo explicaremos a continuación:
 
 ```yml
-
+#object that store enviroments variables that could be have sensitive data like a password
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secret
+  labels:
+    app: postgres
+    #meant that we can use arbitrary key pair values
+type: Opaque
+data:
+  POSTGRES_DB: cG9zdGdyZXM=
+  POSTGRES_USER: cG9zdGdyZXM=
+  POSTGRES_PASSWORD: cXdlcnR5
 ```
 
 
