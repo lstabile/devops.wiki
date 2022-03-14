@@ -348,11 +348,15 @@ Vamos a terminar con toda la infraestructura necesaria para trabajar con una bas
 
 Lo primero que vamos a hacer es crear los archivos o manifiestos de las aplicaciones (de los pods). Vamos a crear un deployment para _Postgres_ y otro para el _PgAdmin_. El deployment del _Postgres_ va a utilizar archivos de configuración para almacenar usuarios y contraseñas, y también lo que es la definición de los volúmenes para almacenar los datos de la base. 
 
-Arrancamos por crear los archivos de configuración que van a tener los usuarios para la base de datos y los usuarios para acceder al _PgAdmin_. 
+Arrancamos por crear los archivos de configuración que van a tener los usuarios para la base de datos y los usuarios para acceder al _PgAdmin_. Cuando trabajamos con _Kubernetes_ tenemos diferentes tipos de archivos de configuración como ser _deployments_, _volumes_, _secrets_, _configMaps_, etc. Comenzamos viendo los archivos de tipo _secret_.
 
 ### Encriptar variables de entorno sensibles (Secrets)
 
- 
+Los archivos _secrets_ los vamos a utilizar para almacenar información que es confidencial por lo que lo tenemos que tener encriptado. Creamos entonces un archivo que llamamos _secret-dev.yml_. _Secret_ refiere al tipo del archivo y _dev_ a que lo utilizaremos para el ambiente de desarrollo. El contenido del mismo es el de abajo y lo explicaremos a continuación:
+
+```yml
+
+```
 
 
 # Comandos útiles
