@@ -346,9 +346,13 @@ El pod de base de datos lo que contiene es un una imagen de Postgres, un volumen
 
 Vamos a terminar con toda la infraestructura necesaria para trabajar con una base de datos, antes que pasemos a instalar la aplicación. 
 
+Lo primero que vamos a hacer es crear los archivos o manifiestos de las aplicaciones (de los pods). Vamos a crear un deployment para _Postgres_ y otro para el _PgAdmin_. El deployment del _Postgres_ va a utilizar archivos de configuración para almacenar usuarios y contraseñas, y también lo que es la definición de los volúmenes para almacenar los datos de la base. 
+
+Arrancamos por crear los archivos de configuración que van a tener los usuarios para la base de datos y los usuarios para acceder al _PgAdmin_. 
+
 ### Encriptar variables de entorno sensibles (Secrets)
 
-
+ 
 
 
 # Comandos útiles
