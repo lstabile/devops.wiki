@@ -398,6 +398,33 @@ Como podemos observar el contenido de este otro archivo tiene la misma estructur
 
 Entonces ahora ya tenemos definidos los parámetros que vamos a usar para ambas imágenes. Nos queda definir los volúmenes y las imágenes de cada uno de los pods.
 
+## Almacenamiento: _Persistence Volumes_, _Claims_ y _ConfigMaps_
+
+```yml
+#persistence volumen (PV) is a piece of storage that have idependent lifecycle from pods 
+#thees preserve data throug restartin, rescheduling and even deleting pods
+#PersistenceVolumeCalin is a request for storage by the user that can be fulfilled by teh PV
+kind: PersistentVolume
+#version of ApiServer on control panel node (/api/v1) check using kubectl api-versions
+apiVersion: v1
+metadata:
+  name: postgres-volume
+  labels:
+    #it is aplugin suport many luke amazon EBS azure disk etc.  local = local storage devices mounted on nodes.
+    type: local
+    app: postgres
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 5Gi
+    #many pods on shcheduled on differents nodes can read and write
+  accessModes:
+    - ReadWriteMany
+    #path on cluster's node
+  hostPath:
+    path: "/mnt/data/"
+```
+
 # Comandos útiles
 
 ## Minikube
