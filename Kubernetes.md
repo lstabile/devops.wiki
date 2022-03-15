@@ -587,7 +587,7 @@ En cuanto al `mountPath: /docker-entrypoint-initdb.d` se obtiene también de la 
              name: postgres-init-script-configmap
 ```
 
-A continuación creamos un archivo llamado `deployment-pgadmin.yml`
+Esto es todo lo que necesitamos para la primera aplicación de _Postgres_. Para la aplicación del _PgAdmin_ definimos otro archivo que llamamos `deployment-pgadmin.yml` con el siguiente contenido.
 
 ```yml
 apiVersion: apps/v1
@@ -614,6 +614,21 @@ spec:
             - containerPort: 80
               name: pgadminport
 ```
+
+Nuevamente en la primera sección le especificamos el tipo `Deployment`. En la metadata el nombre (`name: pgadmin-deployment`) es como lo vamos a referenciar desde el servicio. Luego en `spec` inidcamos como va a ser el _pod_, el cual va a tener una única réplica, y la especificación de la imagen. Específicamente va a descargar la imagen `dpage/pgadmin4` y le va a dar el nombre `pgadmin4`. Al igual que la imagen de _Postgres_ esta haciendo referencia a un configMap con variables de entorno (puerto por defecto, usuario y contraseña) que habíamos definido en el archivo `secret-pgadmin.yml`. Lo último tenemos el puerto que nosotros abrimos dentro del contenedor (`containerPort: 80`). 
+
+Lo que nos queda por hacer es definir los servicos. Si bien ya tenemos las aplicaciones corriendo en el clúster, las mismas no son visibles desde afuera. 
+
+## Acceso a las aplicaciones desde afuera del clúster; definición de servicios
+
+En esta sección habiliaremos el acceso a las aplicaciones desde afuera del clúster. Haremos un servicio para el _PgAdmin_ y otro para _Postgres_ por lo que tendremos que definir dos archivos más. El primero, que es para el servicio de _Postgres_ se llama `service-postgres.yml` cuyo contenido aparece a continuación.
+
+````yml
+
+````
+
+
+
 
 # Comandos útiles
 
