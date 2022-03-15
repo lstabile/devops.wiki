@@ -720,5 +720,6 @@ Podemos abrir en dashboard ejecutando desde otra consola `minikube dashboard` e 
 | `kubectl get services` | listar los servicios |
 | `kubectl describe services NOMBRE_SERVICE` | mostrar la información del servicio NOMBRE_SERVICE |
 | `kubectl delete service NOMBRE_SERVICE` | eliminar el servicio |
+| `kubectl apply -f FILENAME.yml` | aplicar la configuración indicada en el archivo FILENAME |
 
 
