@@ -753,6 +753,20 @@ replicaset.apps/pgadmin-deployment-54db4cf9d4   1         1         1       12m
 replicaset.apps/postgres-deployment-b489494bf   1         1         1       12m
 ```
 
+Nos queda por probar que todo esté funcionando. Lo primero que tenemos que saber es la IP del clúster, la cual la podemos saber a través de `minikube ip`. Luego, el puerto de cada uno de los servicios lo podemos obtener por medio del comando `kubectl get services`. 
+
+```console
+lulu:devops_v4 lstabile$ minikube ip
+192.168.49.2
+lulu:devops_v4 lstabile$ kubectl get services
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+kubernetes         ClusterIP   10.96.0.1       <none>        443/TCP          3d3h
+pgadmin-service    NodePort    10.104.163.17   <none>        80:30200/TCP     18m
+postgres-service   NodePort    10.96.213.51    <none>        5432:30432/TCP   18m
+```
+
+Por lo que accediendo desde un navegador a 192.168.49.2:30200 accedemos al _PgAdmin_ y a  192.168.49.2:30432 al _Postgres_. 
+
 # Comandos útiles
 
 ## Minikube
