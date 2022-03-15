@@ -661,10 +661,23 @@ spec:
      nodePort: 30200
 ```
 
-Definido los archivos lo que resta es hacer la ejecución con el cluster de Kubernetes. Por medio de la herramienta `kubectl` nos vamos a conectar con el cluster haciéndo uso de la api-server. 
+Definido los archivos lo que resta es hacer la ejecución con el cluster de Kubernetes. Por medio de la herramienta `kubectl` nos vamos a conectar con el clúster haciéndo uso de la api-server. 
 
-## Crear los  objetos en el cluster y probar los servicios
+## Crear los  objetos en el clúster y probar los servicios
 
+Para crear los objetos en el clúster, abrimos una consola y vamos al directorio donde se encuentran los archivos de configuración definidos hasta ahora. 
+
+```console
+
+```
+
+Revisamos el estado del cluster con `minikube status`. Con la herramienta `kubectl` que utilizaremos para interactuar con el clúster podemos crear uno a uno los objetos o todos a la vez. Arrancaremos con la primera alternativa y luego lo haremos todo en conjunto.
+
+Para crear el objeto `Secret` ejecutamos:
+
+```console
+
+```
 
 
 # Comandos útiles
