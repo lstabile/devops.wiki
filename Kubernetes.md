@@ -773,6 +773,74 @@ De esta forma concluimos lo que es levantar un servicio de base de datos utiliza
 
 En esta sección veremos como eliminar todo y volverlo a recrear. Lo que hacemos es parados en el directorio donde están los archivos de configuración de los objetos ejecutamos `kubectl delete -f ./` lo que se interpreta como dar de baja todos los objetos cuyos archivos de configuración están en el directorio actual. 
 
+```console
+lulu:devops_v4 lstabile$ kubectl delete -f ./
+configmap "postgres-init-script-configmap" deleted
+deployment.apps "pgadmin-deployment" deleted
+deployment.apps "postgres-deployment" deleted
+persistentvolumeclaim "postgres-claim" deleted
+persistentvolume "postgres-volume" deleted
+secret "postgres-secret" deleted
+secret "pgadmin-secret" deleted
+service "pgadmin-service" deleted
+service "postgres-service" deleted
+```
+
+Como el clúster lo tenemos como un contenedor de _Docker_, podemos ver el estado ejecutando `docker ps -a`. De esta forma podemos ver la información del contenedor de minikube ejecutándose sobre _Docker_. Lo que queremos ver ahora es si en esa máquina virtual tenemos la información de la base de datos. Ejecutamos `docker exec -it minikube /bin/bash` para acceder al nodo del clúster de minikube y levantar una consola bash. Desde esa consola podemos ver el contendido del directorio donde montamos los datos del manejador de base de datos (`ls -la /mnt/data/`).
+
+```console
+lulu:devops_v4 lstabile$ docker exec -it minikube /bin/bash
+root@minikube:/# ls -la /mnt/data/
+total 132
+drwx------ 19  999 root    4096 Mar 15 17:54 .
+drwxr-xr-x  1 root root    4096 Mar 15 16:54 ..
+-rw-------  1  999 docker     3 Mar 15 16:54 PG_VERSION
+drwx------  6  999 docker  4096 Mar 15 16:55 base
+drwx------  2  999 docker  4096 Mar 15 16:56 global
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_commit_ts
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_dynshmem
+-rw-------  1  999 docker  4821 Mar 15 16:54 pg_hba.conf
+-rw-------  1  999 docker  1636 Mar 15 16:54 pg_ident.conf
+drwx------  4  999 docker  4096 Mar 15 17:54 pg_logical
+drwx------  4  999 docker  4096 Mar 15 16:54 pg_multixact
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_notify
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_replslot
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_serial
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_snapshots
+drwx------  2  999 docker  4096 Mar 15 17:54 pg_stat
+drwx------  2  999 docker  4096 Mar 15 17:54 pg_stat_tmp
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_subtrans
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_tblspc
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_twophase
+drwx------  3  999 docker  4096 Mar 15 16:54 pg_wal
+drwx------  2  999 docker  4096 Mar 15 16:54 pg_xact
+-rw-------  1  999 docker    88 Mar 15 16:54 postgresql.auto.conf
+-rw-------  1  999 docker 28835 Mar 15 16:54 postgresql.conf
+-rw-------  1  999 docker    36 Mar 15 16:55 postmaster.opts
+root@minikube:/# 
+```
+
+Podemos ver que los archivos se han creado hace unos pocos minutos, empezamos a trabajar. De hecho podemos ver que por más que hayamos eliminado todos los objetos del clúster, los datos permanecen ahí. Una vez que lo iniciemos nuevamente, la aplicación va a volver a leer desde aquí. Nos desconectamos simplemente con `exit`. 
+
+Para levantar todo junto ejecutamos `kubectl apply -f ./` para indicarle que aplique toda la configuración en el directorio actual.
+
+```console
+lulu:devops_v4 lstabile$ kubectl apply -f ./
+configmap/postgres-init-script-configmap created
+deployment.apps/pgadmin-deployment created
+deployment.apps/postgres-deployment created
+persistentvolumeclaim/postgres-claim created
+persistentvolume/postgres-volume created
+secret/postgres-secret created
+secret/pgadmin-secret created
+service/pgadmin-service created
+service/postgres-service created
+```
+
+## Orquestar la aplicación Billing App
+
+
+
 # Comandos útiles
 
 ## Minikube
@@ -799,5 +867,7 @@ En esta sección veremos como eliminar todo y volverlo a recrear. Lo que hacemos
 | `kubectl delete service NOMBRE_SERVICE` | eliminar el servicio |
 | `kubectl apply -f FILENAME.yml` | aplicar la configuración indicada en el archivo FILENAME |
 | `kubectl get all` | mostrar un resumen de los objetos ejecutándose en el cluster |
+| `kubectl apply -f ./` | levantar todos los objetos según la configuraciones del directorio actual |
+| `kubectl delete -f ./` | bajar todos los objetos cuyo archivo de configuración está en el directorio actual |
 
 
