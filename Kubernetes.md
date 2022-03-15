@@ -619,7 +619,7 @@ Nuevamente en la primera sección le especificamos el tipo `Deployment`. En la m
 
 Lo que nos queda por hacer es definir los servicos. Si bien ya tenemos las aplicaciones corriendo en el clúster, las mismas no son visibles desde afuera. 
 
-## Acceso a las aplicaciones desde afuera del clúster; definición de servicios
+## Acceso a las aplicaciones desde afuera del clúster (definición de servicios)
 
 En esta sección habilitaremos el acceso a las aplicaciones desde afuera del clúster. Haremos un servicio para el contenedor que corre _PgAdmin_ y otro para _Postgres_. Definiremos dos dos archivos, uno para cada servicio. El primero, que es para el servicio de _Postgres_ se llama `service-postgres.yml` cuyo contenido aparece a continuación.
 
@@ -668,16 +668,32 @@ Definido los archivos lo que resta es hacer la ejecución con el cluster de Kube
 Para crear los objetos en el clúster, abrimos una consola y vamos al directorio donde se encuentran los archivos de configuración definidos hasta ahora. 
 
 ```console
-
+/Users/lstabile/Courses/Devops/Kubernetes/devops_v4
+lulu:devops_v4 lstabile$ ls -la
+total 72
+drwxr-xr-x@ 11 lstabile  staff   374 Feb 19  2021 .
+drwxr-xr-x@  7 lstabile  staff   238 Mar 15 12:30 ..
+-rw-r--r--@  1 lstabile  staff   375 Feb 18  2021 configmap-postgres-initbd.yaml
+-rw-r--r--@  1 lstabile  staff   454 Feb 18  2021 deployment-pgadmin.yaml
+-rw-r--r--@  1 lstabile  staff  1263 Feb 18  2021 deployment-postgres.yaml
+-rw-r--r--@  1 lstabile  staff   327 Feb 18  2021 persistence-volume-claim.yaml
+-rw-r--r--@  1 lstabile  staff   800 Feb 19  2021 persistence-volume.yaml
+-rw-r--r--@  1 lstabile  staff   341 Feb 18  2021 secret-dev.yaml
+-rw-r--r--@  1 lstabile  staff   355 Feb 18  2021 secret-pgadmin.yaml
+-rw-r--r--@  1 lstabile  staff   184 Feb 18  2021 service-pgadmin.yaml
+-rw-r--r--@  1 lstabile  staff   232 Feb 18  2021 service-postgres.yaml
 ```
 
 Revisamos el estado del cluster con `minikube status`. Con la herramienta `kubectl` que utilizaremos para interactuar con el clúster podemos crear uno a uno los objetos o todos a la vez. Arrancaremos con la primera alternativa y luego lo haremos todo en conjunto.
 
-Para crear el objeto `Secret` ejecutamos:
+Para crear el objeto `Secret` ejecutamos `kubectl apply -f secret-dev.yaml`.
 
 ```console
-
+lulu:devops_v4 lstabile$ kubectl apply -f secret-dev.yaml 
+secret/postgres-secret created
 ```
+
+Podemos abrir en dashboard ejecutando desde otra consola `minikube dashboard` e ir a la sección _Config and Storage_ donde veremos el objeto con nombre `postgres-secret`. Podemos ingresar y ver los detalles.
 
 
 # Comandos útiles
