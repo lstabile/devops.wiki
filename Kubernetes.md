@@ -711,6 +711,48 @@ lulu:devops_v4 lstabile$ kubectl apply -f persistence-volume-claim.yaml
 persistentvolumeclaim/postgres-claim created
 ```
 
+Una vez creados los _Secrets_, _ConfigMaps_, _PV_ y _PVC_ ya podemos crear los _Deployments_.
+
+```console
+lulu:devops_v4 lstabile$ kubectl apply -f deployment-postgres.yaml 
+deployment.apps/postgres-deployment created
+lulu:devops_v4 lstabile$ kubectl apply -f deployment-pgadmin.yaml 
+deployment.apps/pgadmin-deployment created
+```
+
+En el dashboard vamos a la parte de _Deployments_ y los veremos los dos objetos creados. Esto nos debió haber creado también los _Pods_ por lo que aprovechamos el dashboard para verificarlo también. En la parte de los _Pods_, haciendo click en los tres puntitos que aparecen para cada uno en la derecha podemos ver entre varias opciones los _Logs_ asociados al mismo. 
+
+Lo que nos queda es levantar los servicios.
+
+```console
+lulu:devops_v4 lstabile$ kubectl apply -f service-postgres.yaml 
+service/postgres-service created
+lulu:devops_v4 lstabile$ kubectl apply -f service-pgadmin.yaml 
+service/pgadmin-service created
+```
+
+Al igual que antes, lo verificamos en el dashboard. También lo podríamos haber hecho desde la consola ejecutando `kubectl get all`. Podemos también ejecutar `kubectl get pods`, `kubectl get services`, etcétera.
+
+```console
+lulu:devops_v4 lstabile$ kubectl get all
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/pgadmin-deployment-54db4cf9d4-2nrb7   1/1     Running   0          11m
+pod/postgres-deployment-b489494bf-zlc9j   1/1     Running   0          12m
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/kubernetes         ClusterIP   10.96.0.1       <none>        443/TCP          3d2h
+service/pgadmin-service    NodePort    10.104.163.17   <none>        80:30200/TCP     3m58s
+service/postgres-service   NodePort    10.96.213.51    <none>        5432:30432/TCP   4m5s
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pgadmin-deployment    1/1     1            1           12m
+deployment.apps/postgres-deployment   1/1     1            1           12m
+
+NAME                                            DESIRED   CURRENT   READY   AGE
+replicaset.apps/pgadmin-deployment-54db4cf9d4   1         1         1       12m
+replicaset.apps/postgres-deployment-b489494bf   1         1         1       12m
+```
+
 # Comandos útiles
 
 ## Minikube
@@ -736,5 +778,6 @@ persistentvolumeclaim/postgres-claim created
 | `kubectl describe services NOMBRE_SERVICE` | mostrar la información del servicio NOMBRE_SERVICE |
 | `kubectl delete service NOMBRE_SERVICE` | eliminar el servicio |
 | `kubectl apply -f FILENAME.yml` | aplicar la configuración indicada en el archivo FILENAME |
+| `kubectl get all` | mostrar un resumen de los objetos ejecutándose en el cluster |
 
 
