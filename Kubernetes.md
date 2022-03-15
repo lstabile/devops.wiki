@@ -693,8 +693,23 @@ lulu:devops_v4 lstabile$ kubectl apply -f secret-dev.yaml
 secret/postgres-secret created
 ```
 
-Podemos abrir en dashboard ejecutando desde otra consola `minikube dashboard` e ir a la sección _Config and Storage_ donde veremos el objeto con nombre `postgres-secret`. Podemos ingresar y ver los detalles.
+Podemos abrir en dashboard ejecutando desde otra consola `minikube dashboard` e ir a la sección _Config and Storage_ donde veremos el objeto con nombre `postgres-secret`. Podemos ingresar y ver los detalles. Repetimos el proceso para el siguiente Secret `secret-pgadmin.yaml` (`kubectl apply -f secret-pgadmin.yaml`).
 
+Ahora que ya tenemos los Secrets, vamos a aplicar el ConfigMap.
+
+```console
+lulu:devops_v4 lstabile$ kubectl apply -f configmap-postgres-initbd.yaml 
+configmap/postgres-init-script-configmap created
+```
+
+Al igual que antes podemos verlo en el dashboard, también en la sección _Config and Storage_. Ya tenemos los Secrets y los ConfigMaps por lo que vamos a aplicar la parte de los Volúmenes `persistence-volume.yaml` y `persistence-volume-claim.yaml`. En el dashboard lo verificamos en la parte de _Volumes_.
+
+```console
+lulu:devops_v4 lstabile$ kubectl apply -f persistence-volume.yaml 
+persistentvolume/postgres-volume created
+lulu:devops_v4 lstabile$ kubectl apply -f persistence-volume-claim.yaml 
+persistentvolumeclaim/postgres-claim created
+```
 
 # Comandos útiles
 
