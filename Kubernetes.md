@@ -533,7 +533,59 @@ spec:
 
 Al igual que todos, la primera parte es metadata y allí definimos el tipo (`kind: Deployment`), la versión de la api (`apiVersion: apps/v1`), nombre (`name: postgres-deployment`) y etiquetas (`labels:`). Luego en la especificación (`spec:`) lo que hacemos es definir todos los detalles de la imagen y los _pods_ que vamos a tener. Recordamos que los _pods_ son los que se encargan de ejecutar la aplicación. Para una misma aplicación uno puede tener uno o más _pods_. En este caso por tratarse de un manejador de base de datos, para evitar potenciales problemas de concurrencia, etc. vamos a trabajar con un único _pod_ (`replicas: 1`). Por eso no creamos el pod manualmente. Cuando este archivo de configuración se ejecute se va a crear uno o varios _pods_; los que nosotros indiquemos en `replicas`.
 
-En la parte de selectores (`selector`) le estamos indicando como va a identificar los distintos _pods_. Básicamente en la parte de `label`, dentro del `template` le estamos indicando que para todos los _pods _le asigne el `label` definido en el atributo `app: postgres`. 
+En la parte de selectores (`selector`) le estamos indicando como va a identificar los distintos _pods_. Básicamente en la parte de `matchLabels:` le estamos indicando que cuando se creen esos pods le asigne la etiqueta (`label`) que está dentro del `template` `app: postgres`. Es para que el clúster como tal sepa como identificar los pods que pertenezcan a esta misma aplicación. 
+
+```yml
+  #Pods number replicates
+  replicas: 1
+  #Define how the Deployment identify the pods that it could manage
+  selector: 
+    matchLabels:
+     app: postgres
+     #pod template specification
+  template:
+    metadata:
+    #define the labels for all pods
+      labels:
+        app: postgres 
+```
+
+Luego, debajo del segundo `sprec` tenemos la definición del contenedor como tal. Le asignamos un nombre y le indicamos la imagen de la cual va a partir. Con `imagePullPolicy: IfNotPresent` le indicamos que la descargue de _docker hub_ en caso de que no la tenga local. También le indicamos los puertos (`ports`) mediante los cuales va a estar escuchando el contenedor (`containerPort`). En este caso es `5432`. A continuación le inidicamos diferentes parámetros que son las variables de entorno (`envFrom`). Aquí es donde nosotros le vamos a indicar el archivo de configuración `Secret` que definimos anteriormente por medio del atributo `secretRef`. De este modo cuando el pod se inicialice el clúster va a poblar las variables de entorno dentro del contenedor con los valores que tiene definido en el archivo `secret-dev.yml`. 
+
+```yml
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:latest
+          imagePullPolicy: IfNotPresent
+          #open the port to allow send and receive traffic in teh container
+          ports:
+            - containerPort: 5432
+            #read envars from secret file
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+```
+
+Luego vamos a utilizar los volúmenes (`volumeMounts`). Como la base de datos por defecto utiliza la ruta a continuación para almacenar la información, la referenciamos con el atributo `mountPath: /var/lib/postgresql/data`. Esta información sale de la documentación de la imagen en _docker hub_. Este volumen no es efímero y mantiene un ciclo de vida independiente del _pod_. Lo referenciamos con el nombre `name: postgredb` el cual describimos un poco más abajo en ese mismo archivo en donde definimos dos volúmenes. El primero `postgredb` es el que tiene que ver con toda la parte de almacenar los datos y el otro `init-script` ese el que guarda el script de inicialización que definimos en el _configMap_. Este último lo estamos cargando como un volúmen aunque ahí solo tendremos el archivo `configmap-postgres-initdb.yml`. En cuanto al primer volumen, el mismo va a ser variable porque es donde vamos a ir almacenando toda la información de la base de datos. La petición para hacer uso de ese volumen lo hacemos por medio del _Persistence Volume Claim_ definido en el archivo `persistence-volume-claim.yml` por medio del nombre `postgres-claim`. Todas las referencias se hacen por medio del atributo de metadata `name`. 
+
+En cuanto al `mountPath: /docker-entrypoint-initdb.d` se obtiene también de la documentación de la imagen de Postgres publicada en _docker hub_ ([https://hub.docker.com/_/postgres](https://hub.docker.com/_/postgres) en la sección _Initialization Script_) y es justamente donde tiene que estar los scripts de inicialización de la base de datos. 
+
+```yml
+          volumeMounts:
+          #This is the path in the container on which the mounting will take place.
+            - mountPath: /var/lib/postgresql/data
+              name: postgredb
+            - mountPath: /docker-entrypoint-initdb.d
+              name : init-script
+      volumes:
+        - name: postgredb
+          persistentVolumeClaim:
+            claimName: postgres-claim
+        - name: init-script
+          configMap:
+             name: postgres-init-script-configmap
+```
 
 A continuación creamos un archivo llamado `deployment-pgadmin.yml`
 
