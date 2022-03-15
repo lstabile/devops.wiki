@@ -478,9 +478,11 @@ Lo que nos queda por hacer es construir el pods como tal para unir todo ésto co
 
 ## Definir el estado deseado de la aplicación (deployment o manifiesto)
 
-En esta sección definimos el estado deseado de las las aplicaciones a través del archivo de configuración deployment. Arrancamos por la aplicación _Postgres_ y seguimos por _PgAdmin_. 
+Lo que nos queda por hacer es construir los pods como tal junto con las imágenes que ya están publicadas en _docker hub_. Ésto lo vamos a meter dentro de un archivo de configuración que se llama `deployment`. 
 
-Creamos un archivo llamado `deployment-postgres.yml`
+A través de éste archivo de configuración definimos el estado deseado de las las aplicaciones. Arrancamos por la aplicación _Postgres_ y seguimos por _PgAdmin_. 
+
+Arrancamos con la aplicación _Postgres_. Creamos un archivo llamado `deployment-postgres.yml` con el contenido de abajo el cual detallaremos a continuación.
 
 ```yml
 apiVersion: apps/v1
