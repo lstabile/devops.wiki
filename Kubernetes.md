@@ -765,7 +765,13 @@ pgadmin-service    NodePort    10.104.163.17   <none>        80:30200/TCP     18
 postgres-service   NodePort    10.96.213.51    <none>        5432:30432/TCP   18m
 ```
 
-Por lo que accediendo desde un navegador a 192.168.49.2:30200 accedemos al _PgAdmin_ y a  192.168.49.2:30432 al _Postgres_. 
+Por lo que accediendo desde un navegador a 192.168.49.2:30200 accedemos al _PgAdmin_ y a  192.168.49.2:30432 al _Postgres_. Desde el PgAdmin creamos una conexión a manejador de base de datos. Esta puede ser por medio de la IP y puerto interno, es decir, `10.96.213.51:5432` o, dado que se presenta como un servicio hacia afuera, con la IP del clúster y el puerto externo que es `192.168.49.2:30432`. 
+
+De esta forma concluimos lo que es levantar un servicio de base de datos utilizando dos Pods utilizando el clúster de Kubernetes. Nos va a quedar luego levantar una aplicación _Angular_, que se expodrá hacia afura a través de otro servicio y una aplicación de backend que es una api de microservicios sobre _Spring Boot_. 
+
+## Eliminar y recrear la orquestación del servicio
+
+En esta sección veremos como eliminar todo y volverlo a recrear. Lo que hacemos es parados en el directorio donde están los archivos de configuración de los objetos ejecutamos `kubectl delete -f ./` lo que se interpreta como dar de baja todos los objetos cuyos archivos de configuración están en el directorio actual. 
 
 # Comandos útiles
 
