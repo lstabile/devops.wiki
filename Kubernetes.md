@@ -624,8 +624,38 @@ Lo que nos queda por hacer es definir los servicos. Si bien ya tenemos las aplic
 En esta sección habiliaremos el acceso a las aplicaciones desde afuera del clúster. Haremos un servicio para el _PgAdmin_ y otro para _Postgres_ por lo que tendremos que definir dos archivos más. El primero, que es para el servicio de _Postgres_ se llama `service-postgres.yml` cuyo contenido aparece a continuación.
 
 ````yml
-
+kind: Service
+apiVersion: v1
+metadata:
+  name: postgres-service
+  labels:
+    app: postgres
+spec:  
+  ports:
+  - name: postgres
+    port: 5432
+    nodePort : 30432 
+  #type: LoadBalancer
+  type: NodePort
+  selector:
+   app: postgres
 ````
+
+```yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: pgadmin-service
+  labels:
+    app: pgadmin
+spec:
+  selector:
+   app: pgadmin
+  type: NodePort
+  ports:
+   - port: 80
+     nodePort: 30200
+```
 
 
 
