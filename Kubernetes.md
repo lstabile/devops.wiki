@@ -531,6 +531,9 @@ spec:
              name: postgres-init-script-configmap
 ```
 
+Al igual que todos, la primera parte es metadata y allí definimos el tipo (`kind: Deployment`), la versión de la api (`apiVersion: apps/v1`), nombre (`name: postgres-deployment`) y etiquetas (`labels:`). Luego en la especificación (`spec:`) lo que hacemos es definir todos los detalles de la imagen y los _pods_ que vamos a tener. Recordamos que los _pods_ son los que se encargan de ejecutar la aplicación. 
+
+
 A continuación creamos un archivo llamado `deployment-pgadmin.yml`
 
 ```yml
