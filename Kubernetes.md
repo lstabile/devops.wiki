@@ -501,7 +501,7 @@ spec:
      #pod template specification
   template:
     metadata:
-    #define teh labels for all pods
+    #define the labels for all pods
       labels:
         app: postgres       
     spec:
@@ -531,8 +531,9 @@ spec:
              name: postgres-init-script-configmap
 ```
 
-Al igual que todos, la primera parte es metadata y allí definimos el tipo (`kind: Deployment`), la versión de la api (`apiVersion: apps/v1`), nombre (`name: postgres-deployment`) y etiquetas (`labels:`). Luego en la especificación (`spec:`) lo que hacemos es definir todos los detalles de la imagen y los _pods_ que vamos a tener. Recordamos que los _pods_ son los que se encargan de ejecutar la aplicación. 
+Al igual que todos, la primera parte es metadata y allí definimos el tipo (`kind: Deployment`), la versión de la api (`apiVersion: apps/v1`), nombre (`name: postgres-deployment`) y etiquetas (`labels:`). Luego en la especificación (`spec:`) lo que hacemos es definir todos los detalles de la imagen y los _pods_ que vamos a tener. Recordamos que los _pods_ son los que se encargan de ejecutar la aplicación. Para una misma aplicación uno puede tener uno o más _pods_. En este caso por tratarse de un manejador de base de datos, para evitar potenciales problemas de concurrencia, etc. vamos a trabajar con un único _pod_ (`replicas: 1`). Por eso no creamos el pod manualmente. Cuando este archivo de configuración se ejecute se va a crear uno o varios _pods_; los que nosotros indiquemos en `replicas`.
 
+En la parte de selectores (`selector`) le estamos indicando como va a identificar los distintos _pods_. Básicamente en la parte de `label`, dentro del `template` le estamos indicando que para todos los _pods _le asigne el `label` definido en el atributo `app: postgres`. 
 
 A continuación creamos un archivo llamado `deployment-pgadmin.yml`
 
