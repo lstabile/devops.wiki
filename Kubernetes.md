@@ -621,7 +621,7 @@ Lo que nos queda por hacer es definir los servicos. Si bien ya tenemos las aplic
 
 ## Acceso a las aplicaciones desde afuera del clúster; definición de servicios
 
-En esta sección habiliaremos el acceso a las aplicaciones desde afuera del clúster. Haremos un servicio para el _PgAdmin_ y otro para _Postgres_ por lo que tendremos que definir dos archivos más. El primero, que es para el servicio de _Postgres_ se llama `service-postgres.yml` cuyo contenido aparece a continuación.
+En esta sección habilitaremos el acceso a las aplicaciones desde afuera del clúster. Haremos un servicio para el contenedor que corre _PgAdmin_ y otro para _Postgres_. Definiremos dos dos archivos, uno para cada servicio. El primero, que es para el servicio de _Postgres_ se llama `service-postgres.yml` cuyo contenido aparece a continuación.
 
 ````yml
 kind: Service
@@ -641,6 +641,10 @@ spec:
    app: postgres
 ````
 
+Como hasta ahora en la primera parte del archivo definimos el tipo (`kind: Service`) y la versión de la API (`apiVersion: v1`). En la sección de metadatos definimos el nombre (`name: postgres-service`) y las etiquetas (`app: postgres`) al igual que lo hicimos hasta ahora. En la especificación (`sprec:`) le indicamos que vamos a tener un puerto interno (`port: 5432`) y que vamos a exponer hacia el exterior un puerto externo `nodePort : 30432`. El tipo, al ser una unico pod le asignamos `NodePort`. Si tuviéramos más de un pod eligiríamos `LoadBalancer` para balancear la carga entre los _pods_. 
+
+El siguiente servicio será para el contenedor de _PgAdmin_ por lo que creamos un archivo con el nombre `service-pgadmin.yml`. Casi es idéntico al anterior, con el nodo interno `80` y el externo `30200` definido en la sección `ports`. 
+
 ```yml
 apiVersion: v1
 kind: Service
@@ -657,6 +661,9 @@ spec:
      nodePort: 30200
 ```
 
+Definido los archivos lo que resta es hacer la ejecución con el cluster de Kubernetes. Por medio de la herramienta `kubectl` nos vamos a conectar con el cluster haciéndo uso de la api-server. 
+
+## Crear los  objetos en el cluster y probar los servicios
 
 
 
