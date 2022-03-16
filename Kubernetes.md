@@ -896,7 +896,7 @@ Para levantar el clúster utilizando _hyperkit_, previo a ejecutar `minikube sta
 
 ## Orquestar la aplicación Billing App
 
-
+![k8s-billingapp](https://user-images.githubusercontent.com/1918392/158640442-9a1453ee-0380-4bc2-bea2-cfd22bd9b845.png)
 
 # Comandos útiles
 
