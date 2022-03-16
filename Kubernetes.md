@@ -988,7 +988,107 @@ billingapp-back                           0.0.4          40f4e5359bd9   6 minute
 ...
 ```
 
-Volvemos la directorio de buillingApp que es donde vamos a colocar los archivos de configuración para crear los _deployments_ y los _services_ que nos faltan.
+Volvemos la directorio de buillingApp que es donde vamos a colocar los archivos de configuración para crear los _deployments_ y los _services_ que nos faltan. Arrancamos creando un archivo que llamamos `deployment-billing-app-back.yaml` con el siguiente contenido.
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-app-back-deployment
+spec:
+  selector:
+   matchLabels:
+    app: billing-app-back
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: billing-app-back
+    spec:
+      containers:
+        - name: billing-app-back
+          image: billingapp-back:0.0.4       
+          ports:
+            - containerPort: 7080
+              name: billingappbport
+```
+
+Básicamente le estamos indicando que cree `3` réplicas, que utilice la imagen que acabamos de crear y que utilice el puerto `7080`. 
+
+Creamos a continuación otro archivo con el nombre `deployment-builling-app-front.yaml` con el siguiente contenido.
+
+```console
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-app-front-deployment
+spec:
+  selector:
+   matchLabels:
+    app: billing-app-front
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: billing-app-front
+    spec:
+      containers:
+        - name: billing-app-front
+          image: billingapp-front:0.0.4 
+          ports:
+            - containerPort: 80
+              name: billingappfport
+```
+
+De la misma manera le indicamos que genere `2` replicas, use la imagen recién creada y que utilice el puerto 80. 
+
+Continuamos con los servicios por lo que creamos otro archivo `service-billingapp-back.yaml` con el siguiente contenido.
+
+```yml
+kind: Service
+apiVersion: v1
+metadata:
+  name: billing-app-back-service
+  labels:
+    app: billing-app-back
+spec:   
+  ports:
+  - name: billing-app-back
+    port: 7080
+    nodePort : 30780 
+  #type: LoadBalancer
+  type: NodePort
+  selector:
+   app: billing-app-back
+```
+
+Nada nuevo en este archivo por lo que pasamos al siguiente. Creamos uno más con el nombre `service-billingapp-front.yaml` cuyo contenido es el siguiente.
+
+```yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: billing-app-front-service
+  labels:
+    app: billing-app-front
+spec:
+  selector:
+   app: billing-app-front
+  type: NodePort 
+  ports:
+   - port: 80
+     nodePort: 30100
+```
+
+Creado los cuatro archivos pasamos a aplicarlos con `kubectl apply -f ./`.
+
+```console
+lulu:billingApp lstabile$ kubectl apply -f ./
+deployment.apps/billing-app-back-deployment created
+deployment.apps/billing-app-front-deployment created
+service/billing-app-back-service created
+service/billing-app-front-service created
+```
 
 # Comandos útiles
 
