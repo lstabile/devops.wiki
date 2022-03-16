@@ -900,7 +900,7 @@ Ya tenemos claro como realizar orquestaciones dentro de _Kubernetes_ y como trab
 
 Como los servidores de _backend_ necesitan acceder al servicio de _Postgres_ lo que hacemos es definirle al mismo una IP fija. Esto se debe a que, como vimos, los Pods son efímeros; entonces cada vez que se eliminan y crean las IPs cambian. Otro detalle a tener en cuenta es las dependencias entre en en _frontend_ y el _backend_. Esto es así básicamente porque la aplicación que corre en el frontend es una aplicación _Angular_ entonces los request hacia el _backend_ van a venir directamente de ahí, sin el preprocesamiento del _nginx_. 
 
-![k8s-billingapp](https://user-images.githubusercontent.com/1918392/158649731-9e6fcc92-6f95-42cb-8ae1-bb363b39978a.png)
+![k8s-billingapp](https://user-images.githubusercontent.com/1918392/158694171-157a2f77-7d32-4c54-8aae-3284dfa6728d.png)
 
 Hasta ahora hemos trabajado con imágenes de _docker hub_. Veremos más adelante como hacer para que en _engine_ de _docker_ apunte al repositorio de minikube de modo que las imágenes que nosotros creemos se creen en el repositorio de minikube y podamos trabajar con imágenes locales. Pasamos entonces a crear dos archivos de _deployment_ y dos _services_ más.
 
