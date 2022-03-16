@@ -904,8 +904,91 @@ Como los servidores de _backend_ necesitan acceder al servicio de _Postgres_ lo 
 
 Hasta ahora hemos trabajado con imágenes de _docker hub_. Veremos más adelante como hacer para que en _engine_ de _docker_ apunte al repositorio de minikube de modo que las imágenes que nosotros creemos se creen en el repositorio de minikube y podamos trabajar con imágenes locales. Pasamos entonces a crear dos archivos de _deployment_ y dos _services_ más.
 
+Creamos entonces un directorio _db_ dentro del directorio de trabajo _devops_v5_ y donde colocamos todos los archivos de configuración que tenemos hasta ahora para el servicio de base de datos. Creamos un directorio billingApp_images_v4 con lo que se necesita para generar las imágenes, y otro directorio _billingApps_ en donde vamos a colocar los archivos de configuración para los dos _deployments_ y para los dos _services_. 
 
+Arrancamos apuntando al _engine_ de _docker_ apuntando al repositorio de _minikube_. El comando `minikube docker-env` vemos la configuración necesaria para apuntar al repositorio de _minikube_. Lo aplicamos con el comando `eval $(minikube -p minikube docker-env)`, tal como se muestra al final del primero. Esta configuración solo tendrá efecto dentro de la terminal donde estamos. Cuando salgamos y volvamos a abrir una volverá a apuntar al _docker hub_. 
 
+```console
+lulu:devops_v5 lstabile$ minikube docker-env
+❗  Executing "docker container inspect minikube --format={{.State.Status}}" took an unusually long time: 2.88405412s
+💡  Restarting the docker service may improve performance.
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://127.0.0.1:62058"
+export DOCKER_CERT_PATH="/Users/lstabile/.minikube/certs"
+export MINIKUBE_ACTIVE_DOCKERD="minikube"
+
+# To point your shell to minikube's docker-daemon, run:
+# eval $(minikube -p minikube docker-env)
+lulu:devops_v5 lstabile$  eval $(minikube -p minikube docker-env)
+```
+
+Continuamos ingresando al directorio _billingApp_images_v4/java_ y construimos la imagen con `docker build` como mostramos a continuación.
+
+```console
+lulu:devops_v5 lstabile$ cd billingApp_images_v4/
+lulu:billingApp_images_v4 lstabile$ ls
+angular	java
+lulu:billingApp_images_v4 lstabile$ cd java/
+lulu:java lstabile$ ls
+Dockerfile			billing-0.0.4-SNAPSHOT.jar
+lulu:java lstabile$ cat Dockerfile 
+FROM openjdk:8-jdk-alpine
+RUN addgroup -S devopsc && adduser -S javams -G devopsc
+USER javams:devopsc
+ENV JAVA_OPTS=""
+ARG JAR_FILE
+ADD ${JAR_FILE} app.jar
+ # use a volume is mor efficient and speed that filesystem
+VOLUME /tmp
+EXPOSE 7080
+ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /app.jar" ]
+
+lulu:java lstabile$ docker build -t billingapp-back:0.0.4 --no-cache --build-arg JAR_FILE=./*.jar .
+Sending build context to Docker daemon  47.88MB
+Step 1/9 : FROM openjdk:8-jdk-alpine
+...
+Successfully built 40f4e5359bd9
+Successfully tagged billingapp-back:0.0.4
+```
+
+De la misma manera generamos la imagen del frontend.
+
+```console
+lulu:java lstabile$ cd ..
+lulu:billingApp_images_v4 lstabile$ cd angular/
+lulu:angular lstabile$ ls
+Dockerfile	billingApp	nginx.conf
+lulu:angular lstabile$ cat Dockerfile 
+FROM nginx:alpine
+ # use a volume is mor efficient and speed that filesystem
+VOLUME /tmp
+RUN rm -rf /usr/share/nginx/html/*
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY billingApp /usr/share/nginx/html
+#expose app and 80 for nginx app
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
+lulu:angular lstabile$ docker build -t billingapp-front:0.0.4 --no-cache .
+Sending build context to Docker daemon  6.591MB
+Step 1/7 : FROM nginx:alpine
+alpine: Pulling from library/nginx
+...
+Successfully built 1045bf74b8ac
+Successfully tagged billingapp-front:0.0.4
+```
+
+Podemos comprobar que se hayan creado correctamente las imágenes ejecutando `docker images ls`.
+
+```console
+lulu:angular lstabile$ docker image ls
+REPOSITORY                                TAG            IMAGE ID       CREATED         SIZE
+billingapp-front                          0.0.4          1045bf74b8ac   2 minutes ago   30MB
+billingapp-back                           0.0.4          40f4e5359bd9   6 minutes ago   153MB
+...
+```
+
+Volvemos la directorio de buillingApp que es donde vamos a colocar los archivos de configuración para crear los _deployments_ y los _services_ que nos faltan.
 
 # Comandos útiles
 
