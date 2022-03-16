@@ -340,7 +340,9 @@ service "kbillingapp" deleted
 
 ## Crear servicios más complejos con archivos de configuración
 
-Hasta ahora hemos creado los pods y lo servicios por línea de comandos. A partir de ahora crearemos un servicio un poco más complejo por lo que utilizaremos archivos deconfiguración. Básicamente tendremos dos pods que van a respresentar dos aplicaciones que son: un manejador de base de datos Postgres y un administrador de base de datos web que es PgAdmin. Por encima montaremos un servicio que podrá acceder a esos dos pods de tal manera que un usuario pueda acceder por medio de un navegador web y realizar la administración de la base de datos directamente al motor o al  PgAdmin.  También dejaremos un servicio alternativo que el cliente puede acceder desde afuera a una interfaz web que acceda directamente a la base de datos. 
+Hasta ahora hemos creado los pods y lo servicios por línea de comandos. A partir de ahora crearemos un servicio un poco más complejo por lo que utilizaremos archivos de configuración. Básicamente tendremos dos pods que van a respresentar dos aplicaciones que son: un manejador de base de datos Postgres y un administrador de base de datos web que es PgAdmin. Por encima montaremos un servicio que podrá acceder a esos dos pods de tal manera que un usuario pueda acceder por medio de un navegador web y realizar la administración de la base de datos directamente al motor o al  PgAdmin.  También dejaremos un servicio alternativo que el cliente puede acceder desde afuera a una interfaz web que acceda directamente a la base de datos. 
+
+![k8s-postgres](https://user-images.githubusercontent.com/1918392/158636757-cd38740a-6128-4cd1-a528-9fc0c1d7f306.png)
 
 El pod de base de datos lo que contiene es un una imagen de Postgres, un volumen que es donde vamos a almacenar todos los datos. Lo montamos como un volumen de modo que cuando el pod se elimine no afecte a la información ingresada. Montaremos también otro volumen que es donde mantendremos los scripts de inicialización de ese pod de tal manera que cuando ese pod se inicie, se cree una base de datos propia que usaremos más adelante y unos usuarios. 
 
