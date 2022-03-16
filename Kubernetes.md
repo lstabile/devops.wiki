@@ -839,7 +839,7 @@ service/postgres-service created
 
 ### Problemas al acceder a los servicios
 
-En caso de trabajar con _Docker Desktop_, al intentar acceder al servicio desde afuera es posible que obtengamos el siguiente error:
+En caso de trabajar con _Docker Desktop_, al intentar acceder al servicio desde afuera es posible que obtengamos el siguiente mensaje, se abra el navegador pero nos devuelva un error de que no se pudo conectar.
 
 ```console
 lulu:devops_v4 lstabile$ minikube service pgadmin-service
