@@ -1017,7 +1017,7 @@ Básicamente le estamos indicando que cree `3` réplicas, que utilice la imagen 
 
 Creamos a continuación otro archivo con el nombre `deployment-builling-app-front.yaml` con el siguiente contenido.
 
-```console
+```yml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
