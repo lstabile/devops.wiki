@@ -856,10 +856,14 @@ Si ejecutáramos `minikube ssh` podemos acceder al contenedor de minikube y ejec
 
 La forma de manejar la interfaz de red en Mac es diferente a como se hace en Linux (). El túnel se crea entre la Mac y el Clúster en lugar del Node IP. Los pasos que debemos seguir son los siguientes:
 
-1. Obtener la IP del clúster
+1. Obtener la IP del clúster. En este caso para acceder al servicio pgadmin-service es `10.109.77.68`.
 
 ```console
-kubectl get svc -o wide
+lulu:devops_v4 lstabile$ kubectl get svc -o wide
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+kubernetes         ClusterIP   10.96.0.1       <none>        443/TCP          2m48s   <none>
+pgadmin-service    NodePort    10.109.77.68    <none>        80:30200/TCP     29s     app=pgadmin
+postgres-service   NodePort    10.98.195.115   <none>        5432:30432/TCP   28s     app=postgres
 ```
 2. Obtener el puerto del túnel 
 
