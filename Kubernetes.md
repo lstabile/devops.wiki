@@ -896,6 +896,10 @@ Para levantar el clúster utilizando _hyperkit_, previo a ejecutar `minikube sta
 
 ## Orquestar la aplicación Billing App
 
+Ya tenemos claro como realizar orquestaciones dentro de _Kubernetes_ y como trabajar con los principales comandos. Lo que nos queda por hacer es la orquestación de nuestro servicio de facturación, el que hemos venido trabajando. Simplemente vamos a exponer dos servicios más; el frontend que es un servidor _nginx_ que tiene la aplicación en _Angular_ y el backend, que es el microservicio escrito en _Spring Boot_. Lo que vamos a hacer es deplegar alta disponibilidad teniendo dos _Pods _para la parte del _frontend_ y tres _Pods_ para la parte del _backend_. 
+
+Como los servidores de _backend_ necesitan acceder al servicio de _Postgres_ lo que hacemos es definirle al mismo una IP fija. Esto se debe a que, como vimos, los Pods son efímeros; entonces cada vez que se eliminan y crean las IPs cambian. Lo que hacemos entonces es modificar el servicio postgres para que tenga una IP fija independientemente de la IP del _Pod_ que presenta hacia afuera.
+
 ![k8s-billingapp](https://user-images.githubusercontent.com/1918392/158643230-c880b30c-bc8f-46dc-8360-acd33dc04a2a.png)
 
 
