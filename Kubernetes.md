@@ -854,7 +854,7 @@ Si ejecutáramos `minikube ssh` podemos acceder al contenedor de minikube y ejec
 
 #### Workaround para trabajar con Docker
 
-La forma de manejar la interfaz de red en Mac es diferente a como se hace en Linux (). El túnel se crea entre la Mac y el Clúster en lugar del Node IP. Los pasos que debemos seguir son los siguientes:
+La forma de manejar la interfaz de red en Mac es diferente a como se hace en Linux ([issue#7332](https://github.com/kubernetes/minikube/issues/7332#issuecomment-608133325)). El túnel se crea entre la Mac y el Clúster en lugar del Node IP ejecutando el comando `minikube service pgadmin-service` desde una consola aparte. Los pasos que debemos seguir para acceder al servicio son los siguientes:
 
 1. Obtener la IP del clúster. En este caso para acceder al servicio pgadmin-service es `10.109.77.68`.
 
@@ -865,21 +865,26 @@ kubernetes         ClusterIP   10.96.0.1       <none>        443/TCP          2m
 pgadmin-service    NodePort    10.109.77.68    <none>        80:30200/TCP     29s     app=pgadmin
 postgres-service   NodePort    10.98.195.115   <none>        5432:30432/TCP   28s     app=postgres
 ```
-2. Obtener el puerto del túnel 
+2. Obtener el puerto del túnel. Es `62546` (el cual está antes de la IP del Clúster).
 
 ```console
-ps -ef | grep ssh
+lulu:devops_v4 lstabile$ ps -ef | grep ssh
+  501 89988 89962   0 10:22AM ttys001    0:00.03 ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -N docker@127.0.0.1 -p 62057 -i /Users/lstabile/.minikube/machines/minikube/id_rsa -L 62546:10.109.77.68:80
 ``` 
 
 3. Acceder desde localhost
 
 ```console
-curl http://127.0.0.1:
+lulu:devops_v4 lstabile$ curl http://127.0.0.1:62546
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to target URL: <a href="/login?next=%2F">/login?next=%2F</a>. If not click the link.
 ```
 
-En caso de estar trabajando con el objeto _Ingress_ dirigirse a 
+En caso de estar trabajando con el objeto _Ingress_ dirigirse a [https://github.com/kubernetes/minikube/pull/12089](https://github.com/kubernetes/minikube/pull/12089)
 
-Fuente: [https://github.com/kubernetes/minikube/issues/13788](https://github.com/kubernetes/minikube/issues/13788)
+Fuente: [https://github.com/kubernetes/minikube/issues/13788](issue#13788)
 
 #### VirtualBox o Hyperkit
 
