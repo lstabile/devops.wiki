@@ -879,7 +879,7 @@ curl http://127.0.0.1:
 
 En caso de estar trabajando con el objeto _Ingress_ dirigirse a 
 
-Fuente: 
+Fuente: [https://github.com/kubernetes/minikube/issues/13788](https://github.com/kubernetes/minikube/issues/13788)
 
 #### VirtualBox o Hyperkit
 
