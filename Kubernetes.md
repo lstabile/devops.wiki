@@ -753,7 +753,7 @@ replicaset.apps/pgadmin-deployment-54db4cf9d4   1         1         1       12m
 replicaset.apps/postgres-deployment-b489494bf   1         1         1       12m
 ```
 
-Nos queda por probar que todo esté funcionando. Este procedimiento es para Docker sobre Linux. Sirve también para VirtualBox sobre Linux y Mac. En caso de estar utilizando _Docker Desktop_ (Mac o Windows) ir a la sección de más abajo titulada _Problemas para acceder a los servicios_.  Lo primero que tenemos que saber es la IP del clúster, la cual la podemos saber a través de `minikube ip`. Luego, el puerto de cada uno de los servicios lo podemos obtener por medio del comando `kubectl get services`. 
+Nos queda por probar que todo esté funcionando. Este procedimiento es para Docker sobre Linux. Sirve también para VirtualBox sobre Linux y Mac. En caso de estar utilizando _Docker Desktop_ (Mac o Windows) ir a la sección de más abajo titulada [Problemas para acceder a los servicios](https://github.com/lstabile/devops/wiki/Kubernetes#problemas-al-acceder-a-los-servicios).  Lo primero que tenemos que saber es la IP del clúster, la cual la podemos saber a través de `minikube ip`. Luego, el puerto de cada uno de los servicios lo podemos obtener por medio del comando `kubectl get services`. 
 
 ```console
 lulu:devops_v4 lstabile$ minikube ip
