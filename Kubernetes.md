@@ -882,9 +882,9 @@ lulu:devops_v4 lstabile$ curl http://127.0.0.1:62546
 <p>You should be redirected automatically to target URL: <a href="/login?next=%2F">/login?next=%2F</a>. If not click the link.
 ```
 
-En caso de estar trabajando con el objeto _Ingress_ dirigirse a [https://github.com/kubernetes/minikube/pull/12089](https://github.com/kubernetes/minikube/pull/12089)
+En caso de estar trabajando con el objeto _Ingress_ dirigirse a [issue#12089](https://github.com/kubernetes/minikube/pull/12089)
 
-Fuente: [https://github.com/kubernetes/minikube/issues/13788](issue#13788)
+Fuente: [issue#13788](https://github.com/kubernetes/minikube/issues/13788)
 
 #### VirtualBox o Hyperkit
 
