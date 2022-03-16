@@ -852,6 +852,8 @@ Una alternativa es trabajar con virtualbox, iniciando minikube con `minikube sta
 
 También se puede levantar utilizando _hyperkit_. Previo a ejecutar `minikube start --driver=hyperkit` debemos instalarlo con `brew install hyperkit`.
 
+Para ver todos los servicios disponibles en el cluster ejecutamos `minikube service list`. También, para abrir una solicitud podemos ejecutar `minikube service NAME` siendo `NAME` el nombre del servicio. 
+
 ## Orquestar la aplicación Billing App
 
 
@@ -867,6 +869,8 @@ También se puede levantar utilizando _hyperkit_. Previo a ejecutar `minikube st
 | `minikube status` | mostrar el estado del contenedor de minikube |
 | `minikube delete` | eliminar el cluster de minikube |
 | `minikube dashboard` | levantar el sitio web de minikube dashboard |
+| `minikube service list` | listar los servicios disponibles del cluster |
+| `minikube service NAME` | abrir una solicitud para el servicio con nombre `NAME` |
 
 
 ## Kubernetes
