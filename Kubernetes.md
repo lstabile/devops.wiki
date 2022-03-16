@@ -848,11 +848,40 @@ lulu:devops_v4 lstabile$ minikube service pgadmin-service
 ❗  Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
 ```
 
-Una alternativa es trabajar con virtualbox, iniciando minikube con `minikube start --driver=virtualbox` en caso de que tengamos VirtualBox instalado. 
+Para ver todos los servicios disponibles en el clúster ejecutamos `minikube service list`. También, para abrir una solicitud podemos ejecutar `minikube service NAME` siendo `NAME` el nombre del servicio. Con `docker port minikube` cuando el túnel esté abierto podemos ver los puertos que expone el cluster si utilizamos _Docker_.
 
-También se puede levantar utilizando _hyperkit_. Previo a ejecutar `minikube start --driver=hyperkit` debemos instalarlo con `brew install hyperkit`.
+Si ejecutáramos `minikube ssh` podemos acceder al contenedor de minikube y ejecutar `curl` para ver que el servicio está efectivamente levantado. 
 
-Para ver todos los servicios disponibles en el cluster ejecutamos `minikube service list`. También, para abrir una solicitud podemos ejecutar `minikube service NAME` siendo `NAME` el nombre del servicio. 
+#### Workaround para trabajar con Docker
+
+La forma de manejar la interfaz de red en Mac es diferente a como se hace en Linux (). El túnel se crea entre la Mac y el Clúster en lugar del Node IP. Los pasos que debemos seguir son los siguientes:
+
+1. Obtener la IP del clúster
+
+```console
+kubectl get svc -o wide
+```
+2. Obtener el puerto del túnel 
+
+```console
+ps -ef | grep ssh
+``` 
+
+3. Acceder desde localhost
+
+```console
+curl http://127.0.0.1:
+```
+
+En caso de estar trabajando con el objeto _Ingress_ dirigirse a 
+
+Fuente: 
+
+#### VirtualBox o Hyperkit
+
+Otra alternativa es trabajar con _VirtualBox_ o _hyperkit_. Para levantar el clúster con _VirtualBox_, iniciando minikube con `minikube start --driver=virtualbox` en caso de que tengamos VirtualBox instalado. 
+
+Para levantar el clúster utilizando _hyperkit_, previo a ejecutar `minikube start --driver=hyperkit` debemos instalarlo con `brew install hyperkit`.
 
 ## Orquestar la aplicación Billing App
 
@@ -872,7 +901,6 @@ Para ver todos los servicios disponibles en el cluster ejecutamos `minikube serv
 | `minikube service list` | listar los servicios disponibles del cluster |
 | `minikube service NAME` | abrir una solicitud para el servicio con nombre `NAME` |
 
-
 ## Kubernetes
 | Comando | Descripción |
 |:--------|:------------|
@@ -888,5 +916,3 @@ Para ver todos los servicios disponibles en el cluster ejecutamos `minikube serv
 | `kubectl get all` | mostrar un resumen de los objetos ejecutándose en el cluster |
 | `kubectl apply -f ./` | levantar todos los objetos según la configuraciones del directorio actual |
 | `kubectl delete -f ./` | bajar todos los objetos cuyo archivo de configuración está en el directorio actual |
-
-
