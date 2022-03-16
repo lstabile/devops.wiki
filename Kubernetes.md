@@ -837,6 +837,21 @@ service/pgadmin-service created
 service/postgres-service created
 ```
 
+### Problemas al acceder a los servicios
+
+En caso de trabajar con _Docker Desktop_, al intentar acceder al servicio desde afuera es posible que obtengamos el siguiente error:
+
+```console
+lulu:devops_v4 lstabile$ minikube service pgadmin-service
+🏃  Starting tunnel for service pgadmin-service.
+🎉  Opening service default/pgadmin-service in default browser...
+❗  Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+```
+
+Una alternativa es trabajar con virtualbox, iniciando minikube con `minikube start --driver=virtualbox` en caso de que tengamos VirtualBox instalado. 
+
+También se puede levantar utilizando _hyperkit_. Previo a ejecutar `minikube start --driver=hyperkit` debemos instalarlo con `brew install hyperkit`.
+
 ## Orquestar la aplicación Billing App
 
 
