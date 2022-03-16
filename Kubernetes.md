@@ -1090,6 +1090,8 @@ service/billing-app-back-service created
 service/billing-app-front-service created
 ```
 
+Podemos ver los objetos creados yendo al dashboard (`minikube dashboard`) o ver los objetos desde consola ejecutando `kubectl get all`.
+
 # Comandos útiles
 
 ## Minikube
