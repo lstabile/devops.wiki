@@ -136,6 +136,10 @@ PS C:\Users\e216108> docker-compose --version
 docker-compose version 1.29.2, build 5becea4c
 ```
 
+### Alternativa a Docker Desktop en Mac
+
+[https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469](https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469)
+
 ## Instalación de Docker Compose
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
