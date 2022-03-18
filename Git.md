@@ -12,5 +12,5 @@ user.name=Luis Stábile
 user.email=lstabile@gmail.com
 ```
 
-El siguiente paso es ir a [GitHub](github.com) o [GitLab](gitlab.com) y crearnos una cuenta.
+El siguiente paso es ir a [GitHub](https://github.com) o [GitLab](https://gitlab.com) y crearnos una cuenta.
 
