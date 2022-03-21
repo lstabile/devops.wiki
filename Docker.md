@@ -100,7 +100,24 @@ export MINIKUBE_ACTIVE_DOCKERD="minikube"
 lulu:~ lstabile$ eval $(minikube -p minikube docker-env)
 ```
 
-Podemos probarlo ya levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
+Revisamos ahora que haya levantado el demonio de docker.
+
+```console
+lulu:~ lstabile$ docker info
+Client:
+ Context:    default
+ Debug Mode: false
+
+Server:
+ Containers: 19
+  Running: 14
+  Paused: 0
+  Stopped: 5
+ Images: 13
+ Server Version: 20.10.12
+```
+
+Para probarlo levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
 
 ```console
 lulu:~ lstabile$ docker run hello-world
