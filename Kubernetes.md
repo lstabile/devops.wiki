@@ -1105,6 +1105,8 @@ Podemos ver los objetos creados yendo al dashboard (`minikube dashboard`) o ver 
 | `minikube dashboard` | levantar el sitio web de minikube dashboard |
 | `minikube service list` | listar los servicios disponibles del cluster |
 | `minikube service NAME` | abrir una solicitud para el servicio con nombre `NAME` |
+| `minikube config set cpus 2` | configurar el límite de cpu en 2 |
+| `minikube config set memory 2g` | configurar el límite de memoria a 2 gigas |
 
 ## Kubernetes
 | Comando | Descripción |
