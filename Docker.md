@@ -1,43 +1,106 @@
 # Instalación
 
-## Instalación de Docker Desktop en Mac
+## Instalación de Docker en Mac
 
-Nos dirigimos a la página de Docker, en la sección Docker Engine [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/) y descargamos el ejecutable. Con el comando `docker version` chequeamos que haya quedado correctamente instalado.
+Si bien la opción más sencilla es instalar _Docker Desktop_, la misma consume demasiado recursos y por esa razón veremos otra alternativa. En primer lugar vamos a desinstalar _Docker Desktop_ con `brew uninstall docker`. 
+
+### Instalar Hyperkit
+El siguiente paso es instalar `hyperkit`. Lo hacemos con `brew install hyperkit`. Ejecutamos `hyperkit -v` para chequear que el mismo se ha instalado correctamente.
 
 ```console
-lulu:~ lstabile$ docker version
-Client:
- Cloud integration: v1.0.22
- Version:           20.10.12
- API version:       1.41
- Go version:        go1.16.12
- Git commit:        e91ed57
- Built:             Mon Dec 13 11:46:56 2021
- OS/Arch:           darwin/amd64
- Context:           default
- Experimental:      true
+lulu:~ lstabile$ hyperkit -v
+hyperkit: 0.20200908
 
-Server: Docker Desktop 4.5.0 (74594)
- Engine:
-  Version:          20.10.12
-  API version:      1.41 (minimum version 1.12)
-  Go version:       go1.16.12
-  Git commit:       459d0df
-  Built:            Mon Dec 13 11:43:56 2021
-  OS/Arch:          linux/amd64
-  Experimental:     false
- containerd:
-  Version:          1.4.12
-  GitCommit:        7b11cfaabd73bb80907dd23182b9347b4245eb5d
- runc:
-  Version:          1.0.2
-  GitCommit:        v1.0.2-0-g52b36a2
- docker-init:
-  Version:          0.19.0
-  GitCommit:        de40ad0
+Homepage: https://github.com/docker/hyperkit
+License: BSD
 ```
 
-Incluso podemos probarlo ya levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
+### Instalar Docker CLI
+
+Para instalar _Docker CLI_ ejecutamos `brew install docker`. Este comando no instalará Docker daemon (`dockerd`). Podemos chequearlo ejecutando `docker info`. 
+
+```console
+lulu:~ lstabile$ brew install docker
+...
+lulu:~ lstabile$ docker info
+Client:
+ Context:    default
+ Debug Mode: false
+
+Server:
+ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+errors pretty printing info
+```
+
+### Instalamos Kubectl
+
+Instalamos `kubectl` y chequeamos con `kubectl version --client`. 
+
+```console
+lulu:~ lstabile$ brew install kubectl
+
+==> Cloning https://github.com/kubernetes/kubernetes.git
+Updating /Users/lstabile/Library/Caches/Homebrew/kubernetes-cli--git
+==> Checking out tag v1.23.5
+HEAD is now at c285e781331 Release commit for Kubernetes v1.23.5
+HEAD is now at c285e781331 Release commit for Kubernetes v1.23.5
+==> make WHAT=cmd/kubectl
+==> hack/update-generated-docs.sh
+==> Caveats
+Bash completion has been installed to:
+  /usr/local/etc/bash_completion.d
+==> Summary
+🍺  /usr/local/Cellar/kubernetes-cli/1.23.5: 227 files, 54.3MB, built in 17 minutes 47 seconds
+==> Running `brew cleanup kubernetes-cli`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+Removing: /usr/local/Cellar/kubernetes-cli/1.23.4... (227 files, 56.8MB)
+lulu:~ lstabile$ kubectl version --client
+Client Version: version.Info{Major:"1", Minor:"23", GitVersion:"v1.23.5", GitCommit:"c285e781331a3785a7f436042c65c5641ce8a9e9", GitTreeState:"clean", BuildDate:"2022-03-16T15:51:05Z", GoVersion:"go1.18", Compiler:"gc", Platform:"darwin/amd64"}
+```
+
+### Instalamos Minikube (y el demonio de Docker)
+
+Con Hyperkit desplegado, estamos prontos para desplegar el cluster de Kubernetes y en el proceso obtener el dominio de Docker. Instalamos `minikube`, un cluster de Kubernetes liviano para desarrollo. Con los comandos `minikube config set cpus 2` y `minikube config set memory 2g` establecemos los límites de cpu y memoria respectivamente. 
+
+```console
+lulu:~ lstabile$ brew install minikube
+...
+lulu:~ lstabile$ minikube config set cpus 2
+❗  These changes will take effect upon a minikube delete and then a minikube start
+lulu:~ lstabile$ minikube config set memory 2g
+❗  These changes will take effect upon a minikube delete and then a minikube start
+```
+
+Finalmente levantamos el Cluster de Kubernetes utilizando como _container runtime_ (software responsable de ejecutar los contenedores) _Docker_.
+
+```console
+lulu:~ lstabile$ minikube start --kubernetes-version=v1.19.14 --driver=hyperkit --container-runtime=docker
+```
+
+Chequeamos que el Cluster esté levantado con el comando `kubectl get nodes`. 
+
+```console
+lulu:~ lstabile$ kubectl get nodes
+NAME       STATUS   ROLES    AGE    VERSION
+minikube   Ready    master   109m   v1.19.14
+```
+
+En este punto tenemos el Cluster corriendo y como usamos el driver de Docker también tenemos el demonio corriendo. Para apuntar la consola en la que ejecutamos al demonio de Docker de minikube ejecutamos `eval $(minikube -p minikube docker-env)`.
+
+```console
+lulu:~ lstabile$ minikube -p minikube docker-env
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://192.168.64.3:2376"
+export DOCKER_CERT_PATH="/Users/lstabile/.minikube/certs"
+export MINIKUBE_ACTIVE_DOCKERD="minikube"
+
+# To point your shell to minikube's docker-daemon, run:
+# eval $(minikube -p minikube docker-env)
+lulu:~ lstabile$ eval $(minikube -p minikube docker-env)
+```
+
+Podemos probarlo ya levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
 
 ```console
 lulu:~ lstabile$ docker run hello-world
