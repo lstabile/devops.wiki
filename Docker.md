@@ -1181,6 +1181,8 @@ lulu:docker-billingapp-v3 lstabile$ npx kill-port 3306
 | `docker volume ls` | listar todos los volumenes |
 | `docker volume prune` | eliminar todos los volumenes |
 | `docker network ls` | listar las redes virtuales |
+| `docker network create NETWORK_NAME` | crear una red virtual con el nombre especificado |
+| `docker network connect NETWORK_NAME CONTAINER_NAME` | conectar el contenedor CONTAINER_NAME a la red virtual NETWORK_NAME |
 | `docker network prune` | eliminar las redes virtuales |
 | `docker run -d -p 81:80 docker/getting-started` | instanciar el contenedor getting-started como demonio en el puerto 81 y traducirlo al 80 |
 | `docker start CONTAINER_ID` | Iniciar el contenedor con el ID indicado (puede ser el nombre también) |
@@ -1192,6 +1194,7 @@ lulu:docker-billingapp-v3 lstabile$ npx kill-port 3306
 | `docker login` | loguearnos desde consola a docker hub |
 | `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
 | `docker stats` | ver los recursos asignados a cada contenedor |
+| `docker container inspect CONTAINER_NAME` | mostrar los detalles del contenedor CONTAINER_NAME |
 
 ## Docker compose
 
