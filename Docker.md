@@ -1,11 +1,13 @@
 # Instalación
 
-## Instalación de Docker en Linux
+## Instalación de Docker Engine y Docker Compose en Linux
+
+Vamos a realizar la instalación de Docker Engine y Docker Compose (que nos va a servir para hacer orquestaciones) en una máquina con sistema operativo Linux y distribución Ubuntu según la documentación oficial publicada en el siguiente enlace [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/). 
 
 
-***
+**Referencias:** [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
-## Instalación de Docker en Mac
+## Instalación de Docker Engine y Docker Compose en Mac
 
 Si bien la opción más sencilla es instalar _Docker Desktop_, la misma consume demasiado recursos y por esa razón veremos otra alternativa. En primer lugar vamos a desinstalar _Docker Desktop_ con `brew uninstall docker`. 
 
