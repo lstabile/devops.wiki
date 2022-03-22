@@ -1,6 +1,6 @@
 # Instalación
 
-## Instalación de Docker con Minikube como demonio en Mac
+## Instalación de Docker en Mac
 
 Si bien la opción más sencilla es instalar _Docker Desktop_, la misma consume demasiado recursos y por esa razón veremos otra alternativa. En primer lugar vamos a desinstalar _Docker Desktop_ con `brew uninstall docker`. 
 
@@ -166,7 +166,7 @@ root@6602c37dbd0a:/#
 
 **Referencias**: [https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469](https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469)
 
-## Docker Engine con Docker Machine
+### Docker Engine con Docker Machine
 
 Instalamos `docker-machine` con el siguiente comando `brew install docker-machine`. 
 
