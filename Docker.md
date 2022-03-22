@@ -1,6 +1,6 @@
 # Instalación
 
-## Instalación de Docker en Mac
+## Instalación de Docker con Minikube como demonio en Mac
 
 Si bien la opción más sencilla es instalar _Docker Desktop_, la misma consume demasiado recursos y por esa razón veremos otra alternativa. En primer lugar vamos a desinstalar _Docker Desktop_ con `brew uninstall docker`. 
 
@@ -32,7 +32,8 @@ ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is th
 errors pretty printing info
 ```
 
-### Instalamos Kubectl
+### Docker daemon con minikube
+#### Instalamos Kubectl
 
 Instalamos `kubectl` y chequeamos con `kubectl version --client`. 
 
@@ -59,7 +60,7 @@ lulu:~ lstabile$ kubectl version --client
 Client Version: version.Info{Major:"1", Minor:"23", GitVersion:"v1.23.5", GitCommit:"c285e781331a3785a7f436042c65c5641ce8a9e9", GitTreeState:"clean", BuildDate:"2022-03-16T15:51:05Z", GoVersion:"go1.18", Compiler:"gc", Platform:"darwin/amd64"}
 ```
 
-### Instalamos Minikube (y el demonio de Docker)
+#### Instalamos Minikube (y el demonio de Docker)
 
 Con Hyperkit desplegado, estamos prontos para desplegar el cluster de Kubernetes y en el proceso obtener el dominio de Docker. Instalamos `minikube`, un cluster de Kubernetes liviano para desarrollo. Con los comandos `minikube config set cpus 2` y `minikube config set memory 2g` establecemos los límites de cpu y memoria respectivamente. 
 
@@ -117,6 +118,15 @@ Server:
  Server Version: 20.10.12
 ```
 
+#### Docker daemon con Docker Machine
+
+Instalamos docker-machine
+
+```console
+
+```
+
+
 Para probarlo levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
 
 ```console
@@ -160,6 +170,27 @@ Digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
 Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
+
+## Instalación de Docker con Docker Machine como demonio en Mac
+
+Instalamos `docker-machine` con `brew`.
+
+```console
+lulu:~ lstabile$ brew install docker-machine
+Running `brew update --preinstall`...
+==> Auto-updated Homebrew!
+Updated 2 taps (homebrew/cask and homebrew/core).
+==> New Formulae
+rslint
+==> Updated Formulae
+Updated 23 formulae.
+==> Updated Casks
+Updated 4 casks.
+...
+```
+
+A continuación creamos la máquina virtual 
+
 
 ## Instalación de Docker Desktop en Windows
 
