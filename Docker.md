@@ -1,5 +1,10 @@
 # Instalación
 
+## Instalación de Docker en Linux
+
+
+***
+
 ## Instalación de Docker en Mac
 
 Si bien la opción más sencilla es instalar _Docker Desktop_, la misma consume demasiado recursos y por esa razón veremos otra alternativa. En primer lugar vamos a desinstalar _Docker Desktop_ con `brew uninstall docker`. 
@@ -255,65 +260,6 @@ For more examples and ideas, visit:
 ```
 
 **Referencias**: [https://www.datamachines.io/blog/how-to-install-a-docker-machine-on-a-macos](https://www.datamachines.io/blog/how-to-install-a-docker-machine-on-a-macos)
-
-## Instalación de Docker Desktop en Windows
-
-Seguimos los pasos detallados en [https://docs.docker.com/desktop/windows/install/](https://docs.docker.com/desktop/windows/install/). Debemos instalarnos WSL 2 backend (sobre un subsistema de linux que es lo recomendado a partir de windows 10) y activar la virtualización del hardware. 
-
-Para chequear si tenemos activada la virutalización del hardware vamos al _Task Manager_, _Performance_, _CPU_ y _Virtualización_. Deberá decir _Habilitado_, como mostramos en la imagen de abajo. 
-
-![imagen](https://user-images.githubusercontent.com/1918392/156396417-eaf287f0-6e4a-4fbd-9b19-cc260f7a09be.png) 
-
-A continuación vamos a _Settings_, _Apps_, _Programs and Features_ y hacemos click en _Turn Windows features on or off_. En las opciones habilitamos las siguientes características:
-
-* Windows Subsystem For Windows
-* Virtual Machine Platform
-
-![imagen](https://user-images.githubusercontent.com/1918392/156398394-f358ecc1-b6a6-4112-aa2a-2c4c248b668c.png)
-
-A continuación descargamos _Docker Desktop for Windows_ y seguimos el paso a paso para instalarlo. 
-
-El siguiente paso es instalar _WSL 2 Backend_ (_Windows Subsystem Linux_), el cual descargamos de la misma página antes mencionada. 
-
-```console
-C:\Users\e216108>wsl -l
-El subsistema de Windows para Linux no tiene distribuciones instaladas.
-Para instalar las distribuciones, se puede visitar Microsoft Store:
-https://aka.ms/wslstore
-
-C:\Users\e216108>wsl --list --online
-A continuación, se muestra una lista de las distribuciones válidas que se pueden instalar.
-Instalar con 'wsl --install -d <Distribución>'.
-
-NAME            FRIENDLY NAME
-Ubuntu          Ubuntu
-Debian          Debian GNU/Linux
-kali-linux      Kali Linux Rolling
-openSUSE-42     openSUSE Leap 42
-SLES-12         SUSE Linux Enterprise Server v12
-Ubuntu-16.04    Ubuntu 16.04 LTS
-Ubuntu-18.04    Ubuntu 18.04 LTS
-Ubuntu-20.04    Ubuntu 20.04 LTS
-
-C:\Users\e216108>wsl --install -d Ubuntu-20.04
-Descargando: Ubuntu 20.04 LTS
-Instalando: Ubuntu 20.04 LTS
-Se ha instalado Ubuntu 20.04 LTS.
-Iniciando Ubuntu 20.04 LTS...
-```
-
-Al levantar _Docker Desktop_ en Windows 10 Home, **luego de varios intentos para resolver el error "Failed to set version to docker-desktop: exit code: -1", y siguiendo los pasos descriptos en: https://www.dark-hamster.com/software/how-to-solve-error-message-docker-failed-to-initialize-docker-desktop-is-shutting-down-when-running-docker-in-microsoft-windows/ no tuvimos éxito.** Sin embargo los comandos de `docker `y `docker-compose` funcionan en correctamente en _PowerShell_.
-
-```console
-PS C:\Users\e216108> docker --version
-Docker version 20.10.12, build e91ed57
-PS C:\Users\e216108> docker-compose --version
-docker-compose version 1.29.2, build 5becea4c
-```
-
-### Alternativa a Docker Desktop en Mac
-
-[https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469](https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469)
 
 ## Instalación de Docker Compose
 
