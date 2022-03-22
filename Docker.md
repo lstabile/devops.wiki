@@ -118,15 +118,6 @@ Server:
  Server Version: 20.10.12
 ```
 
-#### Docker daemon con Docker Machine
-
-Instalamos docker-machine
-
-```console
-
-```
-
-
 Para probarlo levantando el contenedor hello-world del repositorio central de Docker con `docker run hello-world`.
 
 ```console
@@ -171,9 +162,9 @@ Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
 
-## Instalación de Docker con Docker Machine como demonio en Mac
+## Docker daemon con Docker Machine
 
-Instalamos `docker-machine` con `brew`.
+Instalamos `docker-machine` con el siguiente comando `brew install docker-machine`. 
 
 ```console
 lulu:~ lstabile$ brew install docker-machine
@@ -189,8 +180,75 @@ Updated 4 casks.
 ...
 ```
 
-A continuación creamos la máquina virtual 
+A continuación creamos una máquina virtual con el comando `docker-machine create` como mostramos a continuación.
 
+```console
+lulu:~ lstabile$ docker-machine create --virtualbox-cpu-count "2" --virtualbox-memory "2048" --virtualbox-disk-size "4000" default
+Running pre-create checks...
+Creating machine...
+(default) Copying /Users/lstabile/.docker/machine/cache/boot2docker.iso to /Users/lstabile/.docker/machine/machines/default/boot2docker.iso...
+(default) Creating VirtualBox VM...
+(default) Creating SSH key...
+(default) Starting the VM...
+(default) Check network to re-create if needed...
+(default) Waiting for an IP...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with boot2docker...
+Copying certs to the local machine directory...
+Copying certs to the remote machine...
+Setting Docker configuration on the remote daemon...
+Checking connection to Docker...
+Docker is up and running!
+To see how to connect your Docker Client to the Docker Engine running on this virtual machine, run: docker-machine env default
+```
+
+Con `eval $(docker-machine env)` vinculamos el cliente de _Docker_ (_Docker CLI_) con Docker Engine utilizando _Docker Machine_.
+
+```console
+lulu:~ lstabile$ docker-machine env
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://192.168.99.101:2376"
+export DOCKER_CERT_PATH="/Users/lstabile/.docker/machine/machines/default"
+export DOCKER_MACHINE_NAME="default"
+# Run this command to configure your shell: 
+# eval $(docker-machine env)
+lulu:~ lstabile$ eval $(docker-machine env)
+```
+
+A continuación ejecutamos `docker run` con la imagen `hello-world` para verificar que todo haya ido bien.
+
+```console
+lulu:~ lstabile$ docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+2db29710123e: Pull complete 
+Digest: sha256:6d60b42fdd5a0aa8a718b5f2eab139868bb4fa9a03c9fe1a59ed4946317c4318
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+```
 
 ## Instalación de Docker Desktop en Windows
 
