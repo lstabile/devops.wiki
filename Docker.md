@@ -32,7 +32,9 @@ ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is th
 errors pretty printing info
 ```
 
-### Docker daemon con minikube
+**Referencias**: [https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469](https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469)
+
+### Docker Engine con Minikube
 #### Instalamos Kubectl
 
 Instalamos `kubectl` y chequeamos con `kubectl version --client`. 
@@ -162,7 +164,9 @@ Status: Downloaded newer image for ubuntu:latest
 root@6602c37dbd0a:/# 
 ```
 
-## Docker daemon con Docker Machine
+**Referencias**: [https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469](https://itnext.io/goodbye-docker-desktop-hello-minikube-3649f2a1c469)
+
+## Docker Engine con Docker Machine
 
 Instalamos `docker-machine` con el siguiente comando `brew install docker-machine`. 
 
@@ -249,6 +253,8 @@ Share images, automate workflows, and more with a free Docker ID:
 For more examples and ideas, visit:
  https://docs.docker.com/get-started/
 ```
+
+**Referencias**: [https://www.datamachines.io/blog/how-to-install-a-docker-machine-on-a-macos](https://www.datamachines.io/blog/how-to-install-a-docker-machine-on-a-macos)
 
 ## Instalación de Docker Desktop en Windows
 
