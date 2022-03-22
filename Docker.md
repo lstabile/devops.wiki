@@ -314,9 +314,7 @@ For more examples and ideas, visit:
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
 
-Si en el paso anterior lo que descargamos fue _Docker Desktop_, _docker compose_ ya viene incluido. Si lo que hicimos fue descargarlo para una distribución linux, debemos seguir los siguientes pasos.
-
-Lo descargamos de [https://github.com/docker/compose/releases](https://github.com/docker/compose/releases). Debemos moverlo a un directorio donde permanecerá el ejecutable y agregar la ruta al _PATH_ para poder ejecutarlo desde cualquier directorio. Luego, con `docker-compose --version` chequeamos que haya quedado correctamente instalado. 
+Descargamos _Docker Compose_ de [https://github.com/docker/compose/releases](https://github.com/docker/compose/releases). Debemos moverlo a un directorio donde permanecerá el ejecutable y agregar la ruta al _PATH_ para poder ejecutarlo desde cualquier directorio. Luego, con `docker-compose --version` chequeamos que haya quedado correctamente instalado. 
 
 # Trabajando con imágenes y contenedores
 
