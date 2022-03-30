@@ -374,9 +374,9 @@ lstabile@T0300242:/mnt/c$
 
 ### Instalación de Docker
 
-
-
-``````
+```console
+lstabile@T0300242:/mnt/c$ 
+```
 
 # Trabajando con imágenes y contenedores
 
