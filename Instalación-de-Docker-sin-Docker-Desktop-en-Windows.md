@@ -91,7 +91,7 @@ Una vez actualizado el archivo de configuración del DNS, agregamos los proxies 
 lstabile@T0300242:/mnt/c$ nano $HOME/.bashrc
 ```
 
-Agregamos al final:
+Agregamos al final el siguiente contenido.
 
 ```console
 export HTTP_PROXY='http://vmlx-k8sm-mdm-prod.in.iantel.com.uy:30128'
@@ -100,5 +100,9 @@ export HTTPS_PROXY='http://vmlx-k8sm-mdm-prod.in.iantel.com.uy:30128'
 export NO_PROXY='10.*,intranet.*,*.in.iantel.com.uy,192.*'
 ```
 
-#### Instalación 
+El siguiente paso es ejecutar desde la consola con `source $HOME/.bashrc`. Salimos del wsl con el comando `logout`. Desde la consola de windows ejecutamos wsl `--shutdown` para reiniciar el ubuntu. Lo levantamos nuevamente con `wsl` y seguimos con la siguiente sección.
+
+#### Instalación de Docker 
+
+
 
