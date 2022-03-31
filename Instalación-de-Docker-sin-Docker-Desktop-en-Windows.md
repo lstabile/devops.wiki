@@ -78,6 +78,13 @@ nameserver 10.34.16.4
 search net.in.iantel.com.uy in.iantel.com.uy
 ```
 
+Para que el archivo mismo no se autogenere debemos agregar la siguiente contenido al archivo `/etc/wsl.conf`.
+
+```console
+[network]
+generateResolvConf = false
+```
+
 Una vez actualizado el archivo de configuración del DNS, agregamos los proxies en el archivo `$HOME/.bashrc`. 
 
 ```console
