@@ -4,15 +4,13 @@ Docker es un software que permite ejecutar contentedores a partir de imágenes. 
 
 Es una tendencia que se usa muchísimo ahora. Las compañías, independiente del tamañao están usando muchísimo esta tecnología para administrar toda su infraestructura, ya sea para usarlo en una _cloud_ o _on premise_ porque facilita muchísimo el trabajo, la gestión de la infraestructura y la entrega de las aplicaciones. Para iniciar vamos a instalarlo.
 
-# Instalación
-
-## Instalación de Docker Engine
+# Instalación de Docker Engine
 
 1. [Instalación en Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)
 2. [Instalación en Linux](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-y-Docker-Compose-en-Linux)
 3. [Instalación en Mac](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-en-Mac)
 
-## Instalación de Docker Compose
+# Instalación de Docker Compose
 
 Docker compose permite hacer orquestaciones con las imágines definiendo en un mismo archivo de configuración yaml varios contenedores, redes y administrarlo de una manera más centralizada. 
 
