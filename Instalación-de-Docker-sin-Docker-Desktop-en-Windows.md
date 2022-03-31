@@ -150,13 +150,13 @@ A continuación habilitamos el inicio automático del demonio de docker en wsl2 
 lstabile@T0300242:/mnt/c/$ sudo visudo
 ```
 
-```config
+```console
 $USER ALL=(ALL) NOPASSWORD: /user/bin/dockerd
 ```
 
 Iniciamos el demonio por defecto. Ejecutamos `sudo nano $HOME/.bashrc` y le agregamos el siguiente contenido:
 
-```config
+```console
 # Start Docker daemon automatically when logging in if not running.
 RUNNING=`ps aux | grep dockerd | grep -v grep`
 if [ -z "$RUNNING" ]; then
