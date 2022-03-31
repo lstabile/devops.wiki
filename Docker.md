@@ -8,8 +8,8 @@ Es una tendencia que se usa muchísimo ahora. Las compañías, independiente del
 
 ## Instalación de Docker Engine
 
-1. [Instalación en Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)\
-2. [Instalación en Linux](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-y-Docker-Compose-en-Linux)\
+1. [Instalación en Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)
+2. [Instalación en Linux](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-y-Docker-Compose-en-Linux)
 3. [Instalación en Mac](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-en-Mac)
 
 ## Instalación de Docker Compose
