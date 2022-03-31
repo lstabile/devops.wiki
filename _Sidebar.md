@@ -1,6 +1,6 @@
 1. [Introducción](https://github.com/lstabile/devops/wiki/Introducción)
 2. [Docker](https://github.com/lstabile/devops/wiki/Docker)
-> 2.1 [Instalación en Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)
+> 2.1 [Instalación en Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)\
 > 2.2 [Instalación en Linux](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-Engine-y-Docker-Compose-en-Linux)
 3. [Kubernetes](https://github.com/lstabile/devops/wiki/Kubernetes)
 4. [Git](https://github.com/lstabile/devops/wiki/Git)
