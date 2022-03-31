@@ -26,7 +26,7 @@ PS C:\> wsl --set-default Ubuntu
 PS C:\> wsl --set-version Ubuntu 2
 ```
 
-Luego lo iniciamos con `wsl` o `wsl -d Ubuntu`.
+Luego lo iniciamos con `wsl` o `wsl -d Ubuntu`. 
 
 ```console
 PS C:\> wsl
@@ -53,6 +53,12 @@ This message is shown once a day. To disable it please create the
 /home/lstabile/.hushlogin file.
 lstabile@T0300242:/mnt/c$
 ```
+
+En caso de al iniciar la distribución instalada informa el siguiente error, debemos seguir los pasos de abajo. 
+
+![Screen Shot 2022-03-31 at 12 55 21 PM](https://user-images.githubusercontent.com/1918392/161098571-bc91e1a0-7c14-4ead-a60c-6a9f1761e509.png)
+
+Descargamos el ejecutable del siguiente link [NoLsp.exe](http://www.proxifier.com/tmp/Test20200228/NoLsp.exe). Desde la consola, como Administrador, ejecutamos `NoLsp.exe C:\Windows\system32\wsl.exe` y luego ejecutamos nuevamente el comando `wsl`.
 
 ### Instalación de Docker
 
@@ -165,8 +171,48 @@ if [ -z "$RUNNING" ]; then
 fi
 ```
 
-Finalmente agregamos al usuario al grupo de docker (Importante: sustituir $USER por el usuario de linux en wsl).
+Agregamos al usuario al grupo de docker (Importante: sustituir $USER por el usuario de linux en wsl).
 
 ```console
 lstabile@T0300242:/mnt/c/$ sudo usermod -aG docker $USER
 ```
+
+#### Autenticación en Docker corporativo.
+
+Para autenticarnos debemos hacer login mediante el comando:
+
+```console
+lstabile@T0300242:/mnt/c/$ docker login registry.in.iantel.com.uy:443
+```
+
+Si al intentar autenticarnos nos muestra el siguiente error:
+
+```console
+Error response from daemon: Get https://registry.in.iantel.com.uy:443/v2/: x509: certificate signed by unknown authority
+```
+
+Debemos confiar en el certificado. Lo hacemos de forma manual descargando el certificado del link [Certificado](https://corp.antel.com.uy/wiki/download/attachments/634880138/registryiniantelcomuy.crt?version=1&modificationDate=1557162090485&api=v2). Lo copiamos en la carpeta `/usr/local/share/ca-certificates/` y ejecutamos `update-ca-certificates`. 
+
+Luego lo agregamos al archivo `/etc/docker/daemon.json` el siguiente el siguiente atributo.
+
+```json
+{
+    "insecure-registries": ["registry.in.iantel.com.uy:443"]
+}
+```
+
+Finalmente reiniciamos el servidor de Docker para que tome el cambio con el comando a continuación.
+
+```console
+lstabile@T0300242:/mnt/c/$ systemctl restart docker
+```
+
+A continuación probamos descargar la imagen de sonarqube y levantarla.
+
+
+```console
+lstabile@T0300242:/mnt/c/$ docker pull sonarqube
+...
+
+```
+
