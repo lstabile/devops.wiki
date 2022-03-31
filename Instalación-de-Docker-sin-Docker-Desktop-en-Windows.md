@@ -60,7 +60,7 @@ En caso de al iniciar la distribución instalada informa el siguiente error, deb
 
 Descargamos el ejecutable del siguiente link [NoLsp.exe](http://www.proxifier.com/tmp/Test20200228/NoLsp.exe). Desde la consola, como Administrador, ejecutamos `NoLsp.exe C:\Windows\system32\wsl.exe` y luego ejecutamos nuevamente el comando `wsl`.
 
-**Referencias**: [https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)
+**Referencias**: [https://wangyj.medium.com/the-solution-to-wsl-error-the-attempted-operation-is-not-supported-for-the-type-of-object-aa559854d1e3](https://wangyj.medium.com/the-solution-to-wsl-error-the-attempted-operation-is-not-supported-for-the-type-of-object-aa559854d1e3)
 
 ### Instalación de Docker
 
