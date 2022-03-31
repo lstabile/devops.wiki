@@ -1,6 +1,4 @@
-## Instalación de Docker Engine y Docker Compose en Windows sin Docker Desktop
-
-### Windows Subsystem for Linux
+# Windows Subsystem for Linux
 
 La idea de esa sección es instalar _Docker Engine_ sin _Docker Desktop_. Lo primeros que debemos hacer es instalar _wsl_ (Windows Subsystem for Linux) siguiendo los pasos que se muestran en el link [https://docs.microsoft.com/en-us/windows/wsl/install](https://docs.microsoft.com/en-us/windows/wsl/install).
 
@@ -62,11 +60,11 @@ Descargamos el ejecutable del siguiente link [NoLsp.exe](http://www.proxifier.co
 
 **Referencias**: [https://wangyj.medium.com/the-solution-to-wsl-error-the-attempted-operation-is-not-supported-for-the-type-of-object-aa559854d1e3](https://wangyj.medium.com/the-solution-to-wsl-error-the-attempted-operation-is-not-supported-for-the-type-of-object-aa559854d1e3)
 
-### Instalación de Docker
+# Instalación de Docker
 
 En caso de estar dentro de una red corporativa, primero debemos actualizar los servidores de nombre de dominio del archivo `resolv.conf`. Si no es el caso, seguimos con la siguiente sección. 
 
-#### Configuración del DNS, Proxy y Gateway
+## Configuración del DNS, Proxy y Gateway
 
 ```console
 # Eliminamos el archivo de configuración del DNS
@@ -110,7 +108,7 @@ export NO_PROXY='10.*,intranet.*,*.in.iantel.com.uy,192.*'
 
 El siguiente paso es ejecutar desde la consola con `source $HOME/.bashrc`. Salimos del wsl con el comando `logout`. Desde la consola de windows ejecutamos wsl `--shutdown` para reiniciar el ubuntu. Lo levantamos nuevamente con `wsl` y seguimos con la siguiente sección.
 
-#### Instalación de Docker 
+## Instalación de Docker 
 
 En caso de tener habilitado un firewall de un antivirus de windows como ser _Symantec Endpoint Protection_ debemos deshabilitarlo yendo a `Network and Host Exploit Mitigation Settings` y sacar el chechbox que dice `Enable Firewall`.
 
@@ -179,7 +177,7 @@ Agregamos al usuario al grupo de docker (Importante: sustituir $USER por el usua
 lstabile@T0300242:/mnt/c/$ sudo usermod -aG docker $USER
 ```
 
-#### Autenticación en Docker corporativo.
+## Autenticación en Docker corporativo.
 
 Para autenticarnos debemos hacer login mediante el comando:
 
