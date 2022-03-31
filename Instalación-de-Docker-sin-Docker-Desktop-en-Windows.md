@@ -56,6 +56,42 @@ lstabile@T0300242:/mnt/c$
 
 ### Instalación de Docker
 
+En caso de estar dentro de una red corporativa, primero debemos actualizar los servidores de nombre de dominio del archivo `resolv.conf`. Si no es el caso, seguimos con la siguiente sección. 
+
+#### Configuración del DNS, Proxy y Gateway
+
 ```console
-lstabile@T0300242:/mnt/c$ 
+# Eliminamos el archivo de configuración del DNS
+lstabile@T0300242:/mnt/c$ sudo rm /etc/resolv.conf
+
+# Abrir un editor de texto
+lstabile@T0300242:/mnt/c$ sudo nano /etc/resolv.conf
 ```
+
+Agregamos las siguientes líneas en el archivo y guardamos.
+
+```console
+domain net.in.iantel.com.uy
+nameserver 10.34.16.3
+nameserver 10.34.16.4
+
+search net.in.iantel.com.uy in.iantel.com.uy
+```
+
+Una vez actualizado el archivo de configuración del DNS, agregamos los proxies en el archivo `$HOME/.bashrc`. 
+
+```console
+lstabile@T0300242:/mnt/c$ nano $HOME/.bashrc
+```
+
+Agregamos al final:
+
+```console
+export HTTP_PROXY='http://vmlx-k8sm-mdm-prod.in.iantel.com.uy:30128'
+export HTTPS_PROXY='http://vmlx-k8sm-mdm-prod.in.iantel.com.uy:30128'
+
+export NO_PROXY='10.*,intranet.*,*.in.iantel.com.uy,192.*'
+```
+
+#### Instalación 
+
