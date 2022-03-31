@@ -60,6 +60,8 @@ En caso de al iniciar la distribución instalada informa el siguiente error, deb
 
 Descargamos el ejecutable del siguiente link [NoLsp.exe](http://www.proxifier.com/tmp/Test20200228/NoLsp.exe). Desde la consola, como Administrador, ejecutamos `NoLsp.exe C:\Windows\system32\wsl.exe` y luego ejecutamos nuevamente el comando `wsl`.
 
+**Referencias**: [https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows](https://github.com/lstabile/devops/wiki/Instalación-de-Docker-sin-Docker-Desktop-en-Windows)
+
 ### Instalación de Docker
 
 En caso de estar dentro de una red corporativa, primero debemos actualizar los servidores de nombre de dominio del archivo `resolv.conf`. Si no es el caso, seguimos con la siguiente sección. 
@@ -215,4 +217,3 @@ lstabile@T0300242:/mnt/c/$ docker pull sonarqube
 ...
 
 ```
-
