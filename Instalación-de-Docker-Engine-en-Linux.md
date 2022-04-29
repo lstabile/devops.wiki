@@ -42,8 +42,12 @@ lstabile@vmhlx-uda-prod:~$ sudo apt-get update
 lstabile@vmhlx-uda-prod:~$ sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
-Luego probamos ejecutando `docker version`. También lo podemos probar con `sudo docker run hello-world`. En este último comando tuvimos que agregar el comando `sudo`. Para evitar tener que agregarlo cada vez vamos a realizar una pequeña configuración a continuación. Básicamente lo que hacemos es agregar al usuario actual `lstabile` al grupo de docker.
-
-
+Luego probamos ejecutando `docker version`. También lo podemos probar con `sudo docker run hello-world`. En este último comando tuvimos que agregar el comando `sudo`. 
 
 **Referencias:** [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+
+### Agregamos al usuario actual al grupo de docker
+
+Para evitar tener que agregarlo cada vez vamos a realizar una pequeña configuración a continuación. Básicamente lo que hacemos es agregar al usuario actual `lstabile` al grupo de `docker`. El grupo `docker` se crea por defecto cuando se instala la herramienta. En caso de que no exista se agrega con `sudo groupadd docker`. Agregamos al usuario con `sudo usermod -aG docker ${USER}`. Este cambio no se verá reflejado hasta que no cambiemos de sesión. Una vez que cambiamos de sesión (logout y login) ejecutamos como antes `docker run hello-world` pero esta vez sin `sudo` al principio.
+
+
