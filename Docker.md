@@ -16,17 +16,6 @@ Docker compose permite hacer orquestaciones con las imágines definiendo en un m
 
 Descargamos _Docker Compose_ de [https://github.com/docker/compose/releases](https://github.com/docker/compose/releases). Debemos moverlo a un directorio donde permanecerá el ejecutable y agregar la ruta al _PATH_ para poder ejecutarlo desde cualquier directorio. Luego, con `docker-compose --version` chequeamos que haya quedado correctamente instalado. 
 
-Desde la consola lo instalamos con el siguiente comando habiendo visto cual es la última versión en la URL de arriba. En este caso es `v2.5.0`. También le damos permisos de ejecución, creamos link simbólico y lo probamos.
-
-```console
-lulu:~ lstabile$ DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
-lulu:~ lstabile$ mkdir -p $DOCKER_CONFIG/cli-plugins
-lulu:~ lstabile$ curl -SL https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
-lulu:~ lstabile$ chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
-lulu:~ lstabile$ docker compose version
-Docker Compose version v2.5.0
-```
-
 # Trabajando con imágenes y contenedores
 
 Veremos a continuación como trabajar con imágenes y contenedores. Básicamente como descargar imágenes de un repositorio y como iniciar las aplicaciones.
