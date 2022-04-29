@@ -50,4 +50,16 @@ Luego probamos ejecutando `docker version`. También lo podemos probar con `sudo
 
 Para evitar tener que agregarlo cada vez vamos a realizar una pequeña configuración a continuación. Básicamente lo que hacemos es agregar al usuario actual `lstabile` al grupo de `docker`. El grupo `docker` se crea por defecto cuando se instala la herramienta. En caso de que no exista se agrega con `sudo groupadd docker`. Agregamos al usuario con `sudo usermod -aG docker ${USER}`. Este cambio no se verá reflejado hasta que no cambiemos de sesión. Una vez que cambiamos de sesión (logout y login) ejecutamos como antes `docker run hello-world` pero esta vez sin `sudo` al principio.
 
+### Instalación de docker compose
+
+Desde la consola lo instalamos con el siguiente comando habiendo visto cual es la última versión en la URL de arriba. En este caso es `v2.5.0`. También le damos permisos de ejecución, creamos link simbólico y lo probamos.
+
+```console
+lulu:~ lstabile$ DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
+lulu:~ lstabile$ mkdir -p $DOCKER_CONFIG/cli-plugins
+lulu:~ lstabile$ curl -SL https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
+lulu:~ lstabile$ chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+lulu:~ lstabile$ docker compose version
+Docker Compose version v2.5.0
+```
 
