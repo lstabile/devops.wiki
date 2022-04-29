@@ -19,11 +19,12 @@ Descargamos _Docker Compose_ de [https://github.com/docker/compose/releases](htt
 Desde la consola lo instalamos con el siguiente comando habiendo visto cual es la última versión en la URL de arriba. En este caso es 2.5.0. También le damos permisos de ejecución, creamos link simbólico y lo probamos.
 
 ```console
-lulu:~ lstabile$ curl -L "https://github.com/docker/compose/releases/download/2.5.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose	
-...
-lulu:~ lstabile$ chmod +x /usr/local/bin/docker-compose
-lulu:~ lstabile$ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
-lulu:~ lstabile$ docker-compose --version
+lulu:~ lstabile$ DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
+lulu:~ lstabile$ mkdir -p $DOCKER_CONFIG/cli-plugins
+lulu:~ lstabile$ curl -SL https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
+lulu:~ lstabile$ chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+lulu:~ lstabile$ docker compose version
+Docker Compose version v2.5.0
 ```
 
 # Trabajando con imágenes y contenedores
