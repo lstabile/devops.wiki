@@ -162,7 +162,7 @@ lstabile@T0300242:/mnt/c/$ sudo visudo
 $USER ALL=(ALL) NOPASSWD: /usr/bin/dockerd
 ```
 
-Iniciamos el demonio por defecto. Ejecutamos `sudo nano $HOME/.bashrc` y le agregamos el siguiente contenido:
+Iniciamos el demonio por defecto. Ejecutamos `sudo nano $HOME/.bashrc` y le agregamos el siguiente contenido al final del archivo.
 
 ```shell
 # Start Docker daemon automatically when logging in if not running.
