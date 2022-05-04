@@ -114,7 +114,7 @@ En caso de tener habilitado un firewall de un antivirus de windows como ser _Sym
 
 ![Screen Shot 2022-03-31 at 10 09 16 AM](https://user-images.githubusercontent.com/1918392/161062448-fe201a1f-79ea-43c6-8e9e-bcf567b153a9.png)
 
-Deshabilitado el firewall, levantamos nuevamente la distribución de Ubuntu con `wsl` y a continuación ejecutamos `sudo apt-get update` para actualizar la lista de fuentes.
+Deshabilitado el firewall, levantamos nuevamente la distribución de Ubuntu con `wsl` y a continuación ejecutamos `sudo apt-get update` y `sudo apt-get install docker.io -y` para instalarlo. 
 
 ```console
 PS C:\Users\e216108> wsl
@@ -144,6 +144,8 @@ lstabile@T0300242:/mnt/c/Users/e216108$ sudo apt-get update
 [sudo] password for lstabile:
 Hit:1 http://archive.ubuntu.com/ubuntu focal InRelease
 Get:2 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
+...
+lstabile@T8100242:/mnt/c/Users/e216108$ sudo apt-get install docker.io -y
 ...
 lstabile@T0300242:/mnt/c/Users/e216108$
 ```
