@@ -106,7 +106,7 @@ export HTTPS_PROXY='http://vmlx-k8sm-mdm-prod.in.iantel.com.uy:30128'
 export NO_PROXY='10.*,intranet.*,*.in.iantel.com.uy,192.*'
 ```
 
-El siguiente paso es ejecutar desde la consola con `source $HOME/.bashrc`. Salimos del wsl con el comando `logout`. Desde la consola de windows ejecutamos wsl `--shutdown` para reiniciar el ubuntu. Lo levantamos nuevamente con `wsl` y seguimos con la siguiente sección.
+El siguiente paso es ejecutar desde la consola con `source $HOME/.bashrc`. Salimos del wsl con el comando `logout`. Desde la consola de windows ejecutamos `wsl --shutdown` para reiniciar el ubuntu. Lo levantamos nuevamente con `wsl` y seguimos con la siguiente sección.
 
 ## Instalación de Docker 
 
