@@ -159,7 +159,7 @@ lstabile@T0300242:/mnt/c/$ sudo visudo
 ```
 
 ```shell
-$USER ALL=(ALL) NOPASSWORD: /usr/bin/dockerd
+$USER ALL=(ALL) NOPASSWD: /usr/bin/dockerd
 ```
 
 Iniciamos el demonio por defecto. Ejecutamos `sudo nano $HOME/.bashrc` y le agregamos el siguiente contenido:
