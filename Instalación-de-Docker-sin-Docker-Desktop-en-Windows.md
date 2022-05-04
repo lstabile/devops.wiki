@@ -114,7 +114,7 @@ En caso de tener habilitado un firewall de un antivirus de windows como ser _Sym
 
 ![Screen Shot 2022-03-31 at 10 09 16 AM](https://user-images.githubusercontent.com/1918392/161062448-fe201a1f-79ea-43c6-8e9e-bcf567b153a9.png)
 
-Deshabilitado el firewall, levantamos nuevamente la distribución de Ubuntu con `wsl`.
+Deshabilitado el firewall, levantamos nuevamente la distribución de Ubuntu con `wsl` y a continuación ejecutamos `sudo apt-get update` para actualizar la lista de fuentes.
 
 ```console
 PS C:\Users\e216108> wsl
@@ -148,7 +148,7 @@ Get:2 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
 lstabile@T0300242:/mnt/c/Users/e216108$
 ```
 
-En caso de fallar, forzamos que utilice el proxy `sudo apt-get -o Acquire::http::proxy="http://USUARIO:PASSWORD@proxy.in.iantel.com.uy:80/" install docker.io -y`.
+En caso de fallar el comando `sudo apt-get update`, forzamos que utilice el proxy `sudo apt-get -o Acquire::http::proxy="http://USUARIO:PASSWORD@proxy.in.iantel.com.uy:80/" install docker.io -y`.
 
 A continuación habilitamos el inicio automático del demonio de docker en wsl2 y agregamos al final del archivo, donde $USER debemos cambiarlo por el nombre del usuario de linux en wsl.
 
