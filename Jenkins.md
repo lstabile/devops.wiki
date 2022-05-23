@@ -36,3 +36,9 @@ USER jenkins
 ```console
 docker build -t jenkins/blueocean_ci --no-cache .
 ```
+
+Una vez construida la imagen ejecutamos el comando para instanciar el contenedor que es:
+
+```console
+docker run -p 8080:8080 -p 50000:50000 --name jenkinsblue jenkins/blueocean_ci
+```
