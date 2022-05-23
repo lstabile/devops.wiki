@@ -15,6 +15,8 @@ A continuación veremos unos conceptos que nos ayudarán durante la instalación
 
 # Instalación del servidor de Integración Continua (Jenkins)
 
+Para instalar Jenkins vamos a utilizar la distribución de blueocean que es un poco más amigable gráficamente. También vamos a instalar en esa misma imagen maven. La forma más sencilla es crear un archivo `Dockerfile` con el siguiente contenido y a continuación ejecutar `docker build` como mostramos más abajo.
+
 ```Dockerfile
 FROM jenkinsci/blueocean
 USER root
@@ -29,4 +31,8 @@ RUN chown jenkins:jenkins /opt/maven;
 ENV MAVEN_HOME=/opt/mvn
 
 USER jenkins
+```
+
+```console
+docker build -t jenkins/blueocean_ci --no-cache
 ```
