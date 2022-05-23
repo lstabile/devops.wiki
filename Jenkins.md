@@ -34,5 +34,5 @@ USER jenkins
 ```
 
 ```console
-docker build -t jenkins/blueocean_ci --no-cache
+docker build -t jenkins/blueocean_ci --no-cache .
 ```
