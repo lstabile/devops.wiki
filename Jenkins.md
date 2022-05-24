@@ -15,7 +15,7 @@ A continuación veremos unos conceptos que nos ayudarán durante la instalación
 
 # Instalación del servidor de Integración Continua (Jenkins)
 
-Para instalar Jenkins vamos a utilizar la distribución de blueocean que es un poco más amigable gráficamente. También vamos a instalar en esa misma imagen maven. La forma más sencilla es crear un archivo `Dockerfile` con el siguiente contenido y a continuación ejecutar `docker build` como mostramos más abajo.
+Para instalar Jenkins vamos a utilizar la distribución de blueocean que es un poco más linda gráficamente. También vamos a instalar en esa misma imagen maven. La forma más sencilla es crear un archivo `Dockerfile` con el siguiente contenido y a continuación ejecutar `docker build` como mostramos más abajo.
 
 ```Dockerfile
 FROM jenkinsci/blueocean
@@ -34,7 +34,33 @@ USER jenkins
 ```
 
 ```console
-docker build -t jenkins/blueocean_ci --no-cache .
+lstabile@lulu:~$ mkdir jenkins
+lstabile@lulu:~$ cd jenkins/
+lstabile@lulu:~/jenkins$ touch Dockerfile
+lstabile@lulu:~/jenkins$ vi Dockerfile
+lstabile@lulu:~/jenkins$ docker build -t jenkins/blueocean_ci --no-cache .
+Sending build context to Docker daemon  2.048kB
+Step 1/11 : FROM jenkinsci/blueocean
+latest: Pulling from jenkinsci/blueocean
+df9b9388f04a: Pull complete
+caa2071d3c82: Pull complete
+8638bf01a5ee: Pull complete
+cc97a093f8e8: Pull complete
+05543458d7d0: Pull complete
+ea18af266852: Pull complete
+46ccc7070bae: Pull complete
+6936592fc984: Pull complete
+88775942d976: Pull complete
+3d5d55b046f4: Pull complete
+e41fd6a553d4: Pull complete
+8f1043079277: Pull complete
+5eefb64801a3: Pull complete
+68015cce99e1: Pull complete
+f2f8661f72b0: Pull complete
+9c520de52985: Pull complete
+7cd9f1045ce3: Pull complete
+0fdd0939b88d: Pull complete
+...
 ```
 
 Una vez construida la imagen ejecutamos el comando para instanciar el contenedor que es:
