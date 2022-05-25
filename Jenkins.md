@@ -99,8 +99,66 @@ Successfully built f91b67957551
 Successfully tagged jenkins/blueocean_ci:latest
 ```
 
-Una vez construida la imagen ejecutamos el comando para instanciar el contenedor que es:
+Una vez construida la imagen ejecutamos el comando para instanciar el contenedor por medio de `docker run`.
 
 ```console
-docker run -p 8080:8080 -p 50000:50000 --name jenkinsblue jenkins/blueocean_ci
+lstabile@lulu:~/jenkins$ docker run -p 8080:8080 -p 50000:50000 --name jenkinsblue jenkins/blueocean_ci
+Running from: /usr/share/jenkins/jenkins.war
+webroot: EnvVars.masterEnvVars.get("JENKINS_HOME")
+2022-05-25 14:55:58.134+0000 [id=1]     INFO    org.eclipse.jetty.util.log.Log#initialized: Logging initialized @569ms to org.eclipse.jetty.util.log.JavaUtilLog
+2022-05-25 14:55:58.219+0000 [id=1]     INFO    winstone.Logger#logInternal: Beginning extraction from war file
+2022-05-25 14:55:59.417+0000 [id=1]     WARNING o.e.j.s.handler.ContextHandler#setContextPath: Empty contextPath
+2022-05-25 14:55:59.484+0000 [id=1]     INFO    org.eclipse.jetty.server.Server#doStart: jetty-9.4.43.v20210629; built: 2021-06-30T11:07:22.254Z; git: 526006ecfa3af7f1a27ef3a288e2bef7ea9dd7e8; jvm 11.0.15+10
+2022-05-25 14:55:59.853+0000 [id=1]     INFO    o.e.j.w.StandardDescriptorProcessor#visitServlet: NO JSP Support for /, did not find org.eclipse.jetty.jsp.JettyJspServlet
+2022-05-25 14:55:59.926+0000 [id=1]     INFO    o.e.j.s.s.DefaultSessionIdManager#doStart: DefaultSessionIdManager workerName=node0
+2022-05-25 14:55:59.927+0000 [id=1]     INFO    o.e.j.s.s.DefaultSessionIdManager#doStart: No SessionScavenger set, using defaults
+2022-05-25 14:55:59.928+0000 [id=1]     INFO    o.e.j.server.session.HouseKeeper#startScavenging: node0 Scavenging every 660000ms
+2022-05-25 14:56:00.574+0000 [id=1]     INFO    hudson.WebAppMain#contextInitialized: Jenkins home directory: /var/jenkins_home found at: EnvVars.masterEnvVars.get("JENKINS_HOME")
+2022-05-25 14:56:00.862+0000 [id=1]     INFO    o.e.j.s.handler.ContextHandler#doStart: Started w.@70f822e{Jenkins v2.332.3,/,file:///var/jenkins_home/war/,AVAILABLE}{/var/jenkins_home/war}
+2022-05-25 14:56:00.899+0000 [id=1]     INFO    o.e.j.server.AbstractConnector#doStart: Started ServerConnector@3fa2213{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2022-05-25 14:56:00.900+0000 [id=1]     INFO    org.eclipse.jetty.server.Server#doStart: Started @3336ms
+2022-05-25 14:56:00.912+0000 [id=23]    INFO    winstone.Logger#logInternal: Winstone Servlet Engine running: controlPort=disabled
+2022-05-25 14:56:01.146+0000 [id=30]    INFO    jenkins.InitReactorRunner$1#onAttained: Started initialization
+2022-05-25 14:56:03.584+0000 [id=29]    INFO    hudson.PluginManager#considerDetachedPlugin: Loading a detached plugin as a dependency: /var/jenkins_home/plugins/bouncycastle-api.jpi
+2022-05-25 14:56:03.690+0000 [id=29]    INFO    hudson.PluginManager#considerDetachedPlugin: Loading a detached plugin as a dependency: /var/jenkins_home/plugins/command-launcher.jpi
+2022-05-25 14:56:03.698+0000 [id=29]    INFO    hudson.PluginManager#considerDetachedPlugin: Loading a detached plugin as a dependency: /var/jenkins_home/plugins/jdk-tool.jpi
+2022-05-25 14:56:03.819+0000 [id=28]    INFO    jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+2022-05-25 14:56:08.094+0000 [id=31]    INFO    jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+2022-05-25 14:56:08.128+0000 [id=30]    INFO    jenkins.InitReactorRunner$1#onAttained: Started all plugins
+2022-05-25 14:56:08.173+0000 [id=29]    INFO    jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.codehaus.groovy.reflection.CachedClass (file:/var/jenkins_home/war/WEB-INF/lib/groovy-all-2.4.21.jar) to method java.lang.Object.finalize()
+WARNING: Please consider reporting this to the maintainers of org.codehaus.groovy.reflection.CachedClass
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+2022-05-25 14:56:09.682+0000 [id=31]    INFO    jenkins.InitReactorRunner$1#onAttained: System config loaded
+2022-05-25 14:56:09.683+0000 [id=31]    INFO    jenkins.InitReactorRunner$1#onAttained: System config adapted
+2022-05-25 14:56:09.684+0000 [id=31]    INFO    jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+2022-05-25 14:56:09.691+0000 [id=30]    INFO    jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+2022-05-25 14:56:09.739+0000 [id=45]    INFO    hudson.model.AsyncPeriodicWork#lambda$doRun$1: Started Download metadata
+2022-05-25 14:56:09.767+0000 [id=45]    INFO    hudson.util.Retrier#start: Attempt #1 to do the action check updates server
+2022-05-25 14:56:10.352+0000 [id=29]    INFO    jenkins.install.SetupWizard#init:
+
+*************************************************************
+*************************************************************
+*************************************************************
+
+Jenkins initial setup is required. An admin user has been created and a password generated.
+Please use the following password to proceed to installation:
+
+2eedd773d6b943a2a09d1a59051c0e51
+
+This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+
+*************************************************************
+*************************************************************
+*************************************************************
 ```
+
+Como vemos en la consola, se generó una clave para el usuario admin y es la que vamos a utilizar para continuar con la instalación. Vamos a la url del servidor y accedemos al puerto 8080. Allí ingresamos el password que aparece en consola y a continuación elegimos `Install suggested plugins`. A continuación ingresamos los datos solicitados para el usuario admin y finalizamos el proceso. 
+
+
+
+
+
+
