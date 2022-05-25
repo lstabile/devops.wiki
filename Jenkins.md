@@ -165,7 +165,7 @@ CONTAINER ID   IMAGE                  COMMAND                  CREATED          
 lstabile@vmhlx-docker-uda-prod:~/jenkins$ docker start 774d09f5f096
 774d09f5f096
 ```
-
+Una vez iniciado el contenedor, vamos a la url del mismo y nos logueamos con el usuario admin recientemente creado. 
 
 
 
