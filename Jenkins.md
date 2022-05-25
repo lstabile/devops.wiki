@@ -41,6 +41,8 @@ lstabile@lulu:~/jenkins$ vi Dockerfile
 lstabile@lulu:~/jenkins$ docker build -t jenkins/blueocean_ci --no-cache .
 Sending build context to Docker daemon  2.048kB
 Step 1/11 : FROM jenkinsci/blueocean
+Sending build context to Docker daemon  2.048kB
+Step 1/11 : FROM jenkinsci/blueocean
 latest: Pulling from jenkinsci/blueocean
 df9b9388f04a: Pull complete
 caa2071d3c82: Pull complete
@@ -60,7 +62,61 @@ f2f8661f72b0: Pull complete
 9c520de52985: Pull complete
 7cd9f1045ce3: Pull complete
 0fdd0939b88d: Pull complete
-...
+Step 2/11 : USER root
+ ---> Running in 706b219b8735
+Removing intermediate container 706b219b8735
+ ---> f3c94c232376
+Step 3/11 : RUN apk update && apk add wget
+ ---> Running in f79386f82fe1
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.15/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.15/community/x86_64/APKINDEX.tar.gz
+v3.15.4-164-g5ff351d78e [https://dl-cdn.alpinelinux.org/alpine/v3.15/main]
+v3.15.4-165-gf31a770f5f [https://dl-cdn.alpinelinux.org/alpine/v3.15/community]
+OK: 15860 distinct packages available
+(1/2) Installing libidn2 (2.3.2-r0)
+(2/2) Installing wget (1.21.2-r2)
+Executing busybox-1.34.1-r5.trigger
+Executing glibc-bin-2.33-r0.trigger
+/usr/glibc-compat/sbin/ldconfig: /usr/glibc-compat/lib/ld-linux-x86-64.so.2 is not a symbolic link
+
+OK: 315 MiB in 93 packages
+Removing intermediate container f79386f82fe1
+ ---> 9d4b1593a6a8
+Step 4/11 : RUN  wget --no-verbose -O /tmp/apache-maven-3.6.3-bin.tar.gz https://downloads.apache.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
+ ---> Running in c87b0ac9c73d
+2022-05-25 13:31:28 URL:https://downloads.apache.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz [9506321/9506321] -> "/tmp/apache-maven-3.6.3-bin.tar.gz" [1]
+Removing intermediate container c87b0ac9c73d
+ ---> d20a5eb662e5
+Step 5/11 : RUN tar xzf /tmp/apache-maven-3.6.3-bin.tar.gz -C /opt/
+ ---> Running in 7c99c7b911cd
+Removing intermediate container 7c99c7b911cd
+ ---> d23046819e61
+Step 6/11 : RUN ln -s  /opt/apache-maven-3.6.3 /opt/maven
+ ---> Running in 1b2c5984f227
+Removing intermediate container 1b2c5984f227
+ ---> 38c77a936078
+Step 7/11 : RUN ln -s /opt/maven/bin/mvn /usr/local/bin
+ ---> Running in 9de07345811a
+Removing intermediate container 9de07345811a
+ ---> b4728b23176f
+Step 8/11 : RUN rm /tmp/apache-maven-3.6.3-bin.tar.gz
+ ---> Running in ca363f006a72
+Removing intermediate container ca363f006a72
+ ---> 5ef615becf29
+Step 9/11 : RUN chown jenkins:jenkins /opt/maven;
+ ---> Running in 3be79714b4b0
+Removing intermediate container 3be79714b4b0
+ ---> 860a436ddfcb
+Step 10/11 : ENV MAVEN_HOME=/opt/mvn
+ ---> Running in 9b9d8e0dbf26
+Removing intermediate container 9b9d8e0dbf26
+ ---> f07c8f181a9d
+Step 11/11 : USER jenkins
+ ---> Running in e001eca19977
+Removing intermediate container e001eca19977
+ ---> c0214eb95b95
+Successfully built c0214eb95b95
+Successfully tagged jenkins/blueocean_ci:latest
 ```
 
 Una vez construida la imagen ejecutamos el comando para instanciar el contenedor que es:
