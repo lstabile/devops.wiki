@@ -155,7 +155,18 @@ This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
 *************************************************************
 ```
 
-Como vemos en la consola, se generó una clave para el usuario admin y es la que vamos a utilizar para continuar con la instalación. Vamos a la url del servidor y accedemos al puerto 8080. Allí ingresamos el password que aparece en consola y a continuación elegimos `Install suggested plugins`. A continuación ingresamos los datos solicitados para el usuario admin y finalizamos el proceso. 
+Como vemos en la consola, se generó una clave para el usuario admin y es la que vamos a utilizar para continuar con la instalación. Vamos a la url del servidor y accedemos al puerto 8080. Allí ingresamos el password que aparece en consola y a continuación elegimos `Install suggested plugins`. A continuación ingresamos los datos solicitados para el usuario admin y finalizamos el proceso. En caso de que nos pida reiniciar el contenedor darle ok y luego desde consola lo volvemos a levantar como vemos a continuación:
+
+```console
+lstabile@vmhlx-docker-uda-prod:~/jenkins$ docker ps -a
+CONTAINER ID   IMAGE                  COMMAND                  CREATED          STATUS                     PORTS                                                                                  NAMES
+774d09f5f096   jenkins/blueocean_ci   "/sbin/tini -- /usr/…"   26 minutes ago   Exited (5) 6 minutes ago                                                                                          cdf38d37a282   sonarqube              "/opt/sonarqube/bin/…"   8 days ago       Up 8 days                  0.0.0.0:9000->9000/tcp, :::9000->9000/tcp, 0.0.0.0:9092->9092/tcp, :::9092->9092/tcp   sonarqube
+0cf70aba2a87   sonatype/nexus3        "sh -c ${SONATYPE_DI…"   3 weeks ago      Up 3 weeks                 0.0.0.0:8081->8081/tcp, :::8081->8081/tcp                                              nexus
+lstabile@vmhlx-docker-uda-prod:~/jenkins$ docker start 774d09f5f096
+774d09f5f096
+```
+
+
 
 
 
