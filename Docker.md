@@ -1063,6 +1063,7 @@ lulu:docker-billingapp-v3 lstabile$ npx kill-port 3306
 | `docker push IMAGE_ID:TAG` | subir la imagen IMAGE_ID:TAG a docker hub |
 | `docker stats` | ver los recursos asignados a cada contenedor |
 | `docker container inspect CONTAINER_NAME` | mostrar los detalles del contenedor CONTAINER_NAME |
+| `docker build -t billingapp:prod --no-cache --build-arg JAR_FILE=target/billing-0.0.1-SNAPSHOT.jar .` | Construye una imagen con el archivo Dockerfile del contexto (`.`) y los parámetros recibidos |
 
 ## Docker compose
 
