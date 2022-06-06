@@ -173,6 +173,8 @@ A continuación vamos a crear una tarea que se conecte al repositorio de gitlab,
 
 
 
-
+Deshabilitar chequeo de certificados: 
+1. Ingresamos a la consola del contenedor que corre jenkins con `docker exec -it jenkinsblue /bin/bash`
+2. Ejecutamos ´git config --global http.sslVerify false´
 
 
