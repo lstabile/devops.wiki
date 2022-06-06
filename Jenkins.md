@@ -165,8 +165,11 @@ CONTAINER ID   IMAGE                  COMMAND                  CREATED          
 lstabile@lulu:~/jenkins$ docker start 774d09f5f096
 774d09f5f096
 ```
-Una vez iniciado el contenedor, vamos a la url del mismo y nos logueamos con el usuario admin recientemente creado. 
+Una vez iniciado el contenedor, vamos a la url del mismo y nos logueamos con el usuario admin recientemente creado. Si vamos al menú `Administrar Jenkins` y ahí a la parte de `Administrar Plugins` podemos ver que plugins nos instaló por defecto. 
 
+# Crear un pipeline de estilo libre con maven y gitlab
+
+A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `Create a job` y le asignamos un nombre, en nuestro caso `compilar`, vamos a la opción `Crear un proyecto de estilo libre` y luego click en `OK`. 
 
 
 
