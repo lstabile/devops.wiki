@@ -35,7 +35,7 @@ NETWORK ID     NAME                DRIVER    SCOPE
 A continuación lo que hacemos es conectar los dos contenedores a esa red por medio de `docker network connect jenkins_sonarqube jenkinsblue` y `docker network connect jenkins_sonarqube sonarqube`.
 
 ```console
-lstabile@vmhlx-docker-uda-prod:~$ docker network connect jenkins_sonarqube jenkinsblue
-lstabile@vmhlx-docker-uda-prod:~$ docker network connect jenkins_sonarqube sonarqube
+lstabile@lulu:~$ docker network connect jenkins_sonarqube jenkinsblue
+lstabile@lulu:~$ docker network connect jenkins_sonarqube sonarqube
 
 ```
