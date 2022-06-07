@@ -182,7 +182,10 @@ En la siguiente pantalla, en la pestaña `Source Code Management` indicamos la u
 
 En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `main` (o `master`). Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` elegimos por ejemplo `clean install` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`).
 
+Luego de finalizada la tarea podemos ir al contenedor donde esta corrinedo jenkins, ingresar a la consola con el comando `docker exec -it jenkinsblue /bin/bash` y por medio de `ls` en el directorio `/var/jenkins_home/.m2/repository` veremos que se han descargado las dependencias necesarias para compilar el proyecto. En particular si vamos al `groupId` del artefacto que corrimos veremo también su `jar` en el directorio correspondiente. 
 
+Si bien el objetivo del servidor de integración continua es crear los archivos de las aplicaciones, no es ejecutar las mismas. Esto lo vamos a hacer dentro del Cluster de Kubernetes. 
+ 
 
 
 
