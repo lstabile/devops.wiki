@@ -37,5 +37,9 @@ A continuación lo que hacemos es conectar los dos contenedores a esa red por me
 ```console
 lstabile@lulu:~$ docker network connect jenkins_sonarqube jenkinsblue
 lstabile@lulu:~$ docker network connect jenkins_sonarqube sonarqube
-
 ```
+
+Ya estarían conectados los contenedores. Igual lo podemos verificar por medio del comando `docker container inspect` seguido del nombre del contenedor. Allí, en el json podremos ver dentro de `"Networks"` que efectivamente esta conectado a la red `jenkins_sonarqube`. Esto quiere decir qu estos dos contenedores ya pueden hablar entre sí. 
+
+
+
