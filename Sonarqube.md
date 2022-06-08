@@ -39,7 +39,9 @@ lstabile@lulu:~$ docker network connect jenkins_sonarqube jenkinsblue
 lstabile@lulu:~$ docker network connect jenkins_sonarqube sonarqube
 ```
 
-Ya estarían conectados los contenedores. Igual lo podemos verificar por medio del comando `docker container inspect` seguido del nombre del contenedor. Allí, en el json podremos ver dentro de `"Networks"` que efectivamente esta conectado a la red `jenkins_sonarqube`. Esto quiere decir qu estos dos contenedores ya pueden hablar entre sí. 
+Ya estarían conectados los contenedores. Igual lo podemos verificar por medio del comando `docker container inspect` seguido del nombre del contenedor. Allí, en el json podremos ver dentro de `"Networks"` que efectivamente esta conectado a la red `jenkins_sonarqube`. Esto quiere decir que estos dos contenedores ya pueden hablar entre sí. 
+
+A continuación vamos a la interfaz gráfica de SonarQube. El usuario por defecto es `admin` con clave `admin`. Una vez logueado nos pide que cambiemos la contraseña. Luego vamos al menú `Administration`, `Security`, `Users` y generamos para un usuario (que puede ser mismo el administrador) un token que utilizaremos para conectarnos desde Jenkins. Lo nombramos jenkins al token para que sea más fácil identificarlo y lo copiamos porque lo vamos a necesitar desde la configuración de Jenkins.
 
 
 
