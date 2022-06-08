@@ -43,5 +43,5 @@ Ya estarían conectados los contenedores. Igual lo podemos verificar por medio d
 
 A continuación vamos a la interfaz gráfica de SonarQube. El usuario por defecto es `admin` con clave `admin`. Una vez logueado nos pide que cambiemos la contraseña. Luego vamos al menú `Administration`, `Security`, `Users` y generamos para un usuario (que puede ser mismo el administrador) un token que utilizaremos para conectarnos desde Jenkins. Lo nombramos jenkins al token para que sea más fácil identificarlo y lo copiamos porque lo vamos a necesitar desde la configuración de Jenkins.
 
-
+Vamos a Jenkins, en la página principal hacemos click en `Manage Jenkins`, `Manage Plugins` y vamos a la pestaña de los plugins disponibles (`available`). Filtarmos por `sonarqube` e instalamos el plugin `SonarQube Scanner`. 
 
