@@ -47,4 +47,8 @@ Vamos a Jenkins, en la página principal hacemos click en `Manage Jenkins`, `Man
 
 Desde la página principal, que es donde nos lleva luego de `Save` vamos a `Manage Jenkins`, `Global Tool configuration` y en la sección `SonarQube Scanner` hacemos click en `Add SonarQube Scanner`. En el formulario ingresamos como `Name` `sonarcanner` y seleccionamos el checkbox `Install Automatically` y elegimos la última versión de `SonarQube Scanner` y hacemos click en `Save`. 
 
+Ya tenemos todo lo necesario para agregar SonarQube dentro del pipeline de Jenkins que veníamos trabajando. A continuación veremos como Agregar el escaneo automático a un pipeline.
+
+# Agregar escaneo de código automático a un pipeline
+
 
