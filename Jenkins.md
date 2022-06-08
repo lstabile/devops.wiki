@@ -188,7 +188,7 @@ Si bien el objetivo del servidor de integración continua es crear los archivos 
  
 # Ejecuciones basadas en eventos con webhooks
 
-
+En esta parte veremos como conectar nuestro servidor de integración continua con nuestro servidor de código fuente de forma automática, basada en eventos. La idea es que por ejemplo cuando un desarrollador envíe un push al repositorio central, se ejecute un pipeline en nuestro servidor de integración continua y que Jenkins se encargue de ejecutar las tareas que tiene ese pipeline. Para esto vamos a hacer uso de una característica que se conoce como `webhooks` permitiéndonos tener comunicación basada en eventos de tal manera que cuando suceda un evento en nuestro servidor de código ese evento puede ser notificado a diferentes interesados. En este caso quién será notificado será Jenkins que está dentro de nuestro servidor de integración continua. En caso de que el servidor de código fuente esté en internet, nuestro servidor de integración continua tendría que ser visible y accesible desde allí. En caso de no serlo podríamos utilizar una herramienta que nos permita hacer de proxy entre nuestro repositorio de código y el servidor de integración continua. Una herraminta bastante utilizada para esto es [ngrok](https://ngrok.com/).
 
 
 
