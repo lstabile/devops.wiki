@@ -194,6 +194,10 @@ En caso de que el servidor de código fuente esté en internet (por ejemplo GitH
 
 Lo que vamos a hacer a continuación es ir al repositorio fuente y dentro del proyecto vamos a `Settings`, `Webhooks` y hacemos click en `Add webhooks`. 
 
+* [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html)
+
+
+
 ## Configuración de ngrok
 
 
