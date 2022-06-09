@@ -196,9 +196,9 @@ Lo que vamos a hacer a continuación es ir al repositorio fuente (GitHub). Dentr
 
 A continuación vamos a crear un Pipeline en Jenkins, basado en la configuración de webhook anterior de modo que responda al evento `push`. Vamos a `Manage Jenkins`, `Configure System`, vamos a la parte de GitHub y hacemos click en `Add GitHub Server`. En el formulario le damos un nombre, y en `API URL` dejamos la que viene por defecto que es `https://api.github.com`. En `Credentials` hacemos click en `Add` y luego `jenkins`. En el formulario elegimos la opción `Secret text`. Ese token lo vamos a obtener de nuestra cuenta de GitHub yendo a `Settings` del `Profile`, opción `Developer Settings` y luego a `Personal access token`. En esa pantalla seleccionamos `Generate new token`. En el formulario le asignamos un nombre y seleccionamos el checkbox `repo` y hacemos click en `Generate token`. Copiamos el token generado, volvemos a al formulario de Jenkins y lo pegamos en el campo `Secret`. También le escribimos una descripción para que sea más fácil identificarlo. Hacemos click en `Test connection` para verificar que todo ha ido bien. De ser así hacemos click en `Save`.
 
-
 * Para el caso de GitLab seguir los pasos del siguiente link: [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html)
 
+Lo que hemos hecho entonces es conectarnos con nuestro servidor de código fuente desde Jenkins. A continuación vamos a crear un nuevo pipeline basado en eventos webhooks por lo que hacemos click en `New Item`, le damos un nombre (por ejemplo: `webhook_pipeline`), seleccionamos `Freestyle project` y le damos `OK`. En el formulario de configuración de este pipeline vamos a seleccionar el checkbox de `GitHub project` e indicamos la URL del repositorio del proyecto (vamos a la página `Code` del proyecto y copiamos la URL de la dirección del browser). 
 
 
 ## Configuración de ngrok
