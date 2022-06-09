@@ -192,9 +192,12 @@ En esta parte veremos como conectar nuestro servidor de integración continua co
 
 En caso de que el servidor de código fuente esté en internet (por ejemplo GitHub), nuestro servidor de integración continua tendría que ser visible y accesible desde allí. En caso de no serlo podríamos utilizar una herramienta que nos permita hacer de proxy entre nuestro repositorio de código y el servidor de integración continua. Una herraminta bastante utilizada para esto es [ngrok](https://ngrok.com/). Básicamente lo que hace es que cuando se inicia una petición a cierto puerto, ngrok la redirige a nuestro servidor de integración continua. Obviamente ngrok nos va a dar una url pública asociada a nuestro usuario y necesitamos dejar corriendo un agente que es a través del cual se va a comunicar con el servidor. Veremos como hacer este paso en la sección _Configuración de ngrok_ dado que es necesario solo si nuestro servidor de código está en internet.
 
-Lo que vamos a hacer a continuación es ir al repositorio fuente y dentro del proyecto vamos a `Settings`, `Webhooks` y hacemos click en `Add webhooks`. 
+Lo que vamos a hacer a continuación es ir al repositorio fuente (GitHub). Dentro del proyecto vamos a `Settings`, `Webhooks` y hacemos click en `Add webhooks`. Luego indicamos la url de GitHub seguido del nombre del proyecto. En `Content type` elegimos `application/json`, habilitamos `Enable SSL verification` y en `Which events would you like to trigger this webhooks` elegimos `just the push event`. Dejamos marcado el checkbox `Active` y hacemos click en `Add webhook`. 
 
-* [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html)
+A continuación vamos a crear un Pipeline en Jenkins, basado en la configuración de webhook anterior de modo que responda al evento `push`. Vamos a `Manage Jenkins`, `Configure System`, vamos a la parte de GitHub y hacemos click en `Add GitHub Server`. En el formulario le damos un nombre, y en `API URL` dejamos la que viene por defecto que es `https://api.github.com`. En `Credentials` hacemos click en `Add` y luego `jenkins`. En el formulario elegimos la opción `Secret text`. Ese token lo vamos a obtener de nuestra cuenta de GitHub yendo a `Settings` del `Profile`, opción `Developer Settings` y luego a `Personal access token`. En esa pantalla seleccionamos `Generate new token`. En el formulario le asignamos un nombre y seleccionamos el checkbox `repo` y hacemos click en `Generate token`.
+
+
+* Para el caso de GitLab seguir los pasos del siguiente link: [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html)
 
 
 
