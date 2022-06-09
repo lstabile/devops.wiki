@@ -198,7 +198,9 @@ A continuación vamos a crear un Pipeline en Jenkins, basado en la configuració
 
 * Para el caso de GitLab seguir los pasos del siguiente link: [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html)
 
-Lo que hemos hecho entonces es conectarnos con nuestro servidor de código fuente desde Jenkins. A continuación vamos a crear un nuevo pipeline basado en eventos webhooks por lo que hacemos click en `New Item`, le damos un nombre (por ejemplo: `webhook_pipeline`), seleccionamos `Freestyle project` y le damos `OK`. En el formulario de configuración de este pipeline vamos a seleccionar el checkbox de `GitHub project` e indicamos la URL del repositorio del proyecto (vamos a la página `Code` del proyecto y copiamos la URL de la dirección del browser). 
+Lo que hemos hecho entonces es conectarnos con nuestro servidor de código fuente desde Jenkins. A continuación vamos a crear un nuevo pipeline basado en eventos webhooks por lo que hacemos click en `New Item`, le damos un nombre (por ejemplo: `webhook_pipeline`), seleccionamos `Freestyle project` y le damos `OK`. En el formulario de configuración de este pipeline vamos a seleccionar el checkbox de `GitHub project` e indicamos la URL del repositorio del proyecto (vamos a la página `Code` del proyecto y copiamos la URL de la dirección del browser). Vamos hasta la parte que dice `Source Code Management`, seleccionamos `Git` e ingresamos la URL del repositorio que es la que deberíamos usar en un `git clone` e ingresamos en `Credentials` usuario y contraseña. Luego en la sección `Branches to build` agregamos en el campo `Branch Specifier (blank for 'any')` `origin/master` (todos deben empezar con `origin`; haciendo click en la ayuda están los detalles del campo). 
+
+Luego, en la parte de `Build Triggers` marcamos el checkbox `GitHub hook trigger for GITScm polling`. En la parte de `Build` elegimos `Invoke top-level Maven targets`; en `Goals` ingresamos `clean install`, en la parte de configuración avanzada indicamos la ubicación del archivo POM y para terminar hacemos click en `Save`. 
 
 
 ## Configuración de ngrok
