@@ -209,7 +209,7 @@ Para el caso de GitLab debemos seguir los pasos del siguiente link [Integración
 
 ## Configuración de ngrok
 
-
+# Como realizar un merge desde un pipeline de forma automática 62.
 
 
 
