@@ -55,7 +55,7 @@ Nos logueamos en Jenkins e ingresamos dentro del pipeline que venimos trabajando
 
 Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por lo que vamos a la pestaña `Build`, hacemos click en el menú `Add build step` y elegimos la opción `Execute SonarQube Scanner`. Nos abrirá un formulario que lo completamos de la siguiente manera:
 
-* En `Task to run` le asignamos el nombre scan.
+* En `Task to run` lo dejamos vacío dado que no esta soportado para versiones posteriores a SonarQube 7.6.
 * En `JDK` lo dejamos por defecto (toma el JDK que esta utilizando Jenkins).
 * En `Path to project properties` no vamos a indicar nada. Esto se utiliza cuando uno define para sonarqube un archivo de propiedades. En nuestro caso, al ser tan pocas propiedades, las mismas las vamos a ingresar directamente en el campo `Analysis properties`.
 * En `Analysis properties` ingresamos el siguiente contenido:
