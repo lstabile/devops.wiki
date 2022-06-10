@@ -72,7 +72,10 @@ La primera (`sonar.projectKey`) indica el nombre del proyecto en sonarqube. El s
 
 Otra cosa que podemos hacer acá es cambiar el orden de las actividades arrastrando los formularios desde los tres puntos que aparecen arriba a la izquierda de cada uno. 
 
-Por ejemplo podríamos preferir que antes de compilar ejecute el análisis de código fuente por lo que en ese caso lo ponemos primero en las tareas del build. 
+Por ejemplo podríamos preferir que antes de compilar ejecute el análisis de código fuente por lo que en ese caso lo ponemos primero en las tareas del build. Para finalizar hacemos click en `Save`. 
+
+Para verificar que haya quedado bien hacemos click (dentro del pipeline) a la opción `Build Now`.
+
 
 
 
