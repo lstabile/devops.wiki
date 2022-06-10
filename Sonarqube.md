@@ -62,8 +62,8 @@ Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por l
 
 ```properties
 sonar.projectKey=ejemplo 
-sonar.source=source/main/java
-sonar.java.binaries=target/clases
+sonar.source=src/main/java
+sonar.java.binaries=target/classes
 ```
 
 La primera (`sonar.projectKey`) indica el nombre del proyecto en sonarqube. El segundo (`sonar.source`) es la ruta donde se encuentra el código de las clases que nosotros queremos analizar. El tercero (`sonar.java.binaries`) es el directorio donde se encuentran los binarios. 
