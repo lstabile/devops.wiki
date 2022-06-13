@@ -104,7 +104,7 @@ settings.xml
 		</server>
 		<server>
 			<id>nexus-releases</id>
-			<username>usuario</username>
+			<username>lstabile</username>
 			<password>clave</password>
 			<filePermissions>664</filePermissions>
 			<directoryPermissions>775</directoryPermissions>
