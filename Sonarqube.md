@@ -54,6 +54,43 @@ https://docs.sonarqube.org/latest/setup/install-server/
 
 ## Base de datos
 
+A continuación descargamos la imagen de postgres y creamos un volumen nominado para almacenar los datos de Postgres con el siguiente comando:
+
+```console
+lstabile@lulu:~$ docker pull postgres
+Using default tag: latest
+latest: Pulling from library/postgres
+42c077c10790: Pull complete
+3c2843bc3122: Pull complete
+12e1d6a2dd60: Pull complete
+9ae1101c4068: Pull complete
+fb05d2fd4701: Pull complete
+9785a964a677: Pull complete
+16fc798b0e72: Pull complete
+f1a0bfa2327a: Pull complete
+fd2d68720749: Pull complete
+83b23beac012: Pull complete
+7962517582d4: Pull complete
+6b4a569b8013: Pull complete
+ad029fbc8984: Pull complete
+Digest: sha256:2d1e636f07781d4799b3f2edbff78a0a5494f24c4512cb56a83ebfd0e04ec074
+Status: Downloaded newer image for postgres:latest
+docker.io/library/postgres:latest
+lstabile@lulu:~$ docker volume create postgres_data
+postgres_data
+```
+
+Levantamos la imagen de postgres con el siguiente comando:
+
+```console
+lstabile@lulu:~$ docker run -d \
+  -v pgdata:/var/lib/postgresql/data \
+  -e POSTGRES_PASSWORD=mysecretpassword postgres
+bdb3e060ade09b746aec22b286c509a1b3e59fe505aa3463a28614afb0eaf16c
+
+```
+
+
 ## Levantar la imagen
 
 ## Integración con Jenkins
