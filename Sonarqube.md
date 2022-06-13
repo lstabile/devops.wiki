@@ -80,21 +80,15 @@ lstabile@lulu:~$ docker volume create postgres_data
 postgres_data
 ```
 
-Levantamos la imagen de postgres de forma interactiva con el fin de configuarla:
-
-```console
-lstabile@lulu:~$ docker run -d --name postgres\
-  -v pgdata:/var/lib/postgresql/data  \
-  -e POSTGRES_PASSWORD=grupeteASF postgres
-```
-
-Levantamos la imagen de postgres con el siguiente comando:
+Levantamos la imagen de postgres y accedemos a la misma por medio del comando `docker exec -it postgres /bin/bash`:
 
 ```console
 lstabile@lulu:~$ docker run -d \
   -v pgdata:/var/lib/postgresql/data \
   -e POSTGRES_PASSWORD=grupeteASF postgres
 bdb3e060ade09b746aec22b286c509a1b3e59fe505aa3463a28614afb0eaf16c
+lstabile@lulu:~$ docker exec -it postgres /bin/bash
+root@126432995c23:/#
 ```
 
 Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres`. 
