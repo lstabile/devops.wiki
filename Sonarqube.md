@@ -28,7 +28,7 @@ https://docs.sonarqube.org/latest/setup/install-server/
 
 ## Levantar la imagen
 
-
+## Integración con Jenkins
 
 El siguiente paso es crear una red virtual en docker que nos permita conectar jenkins y sonarqube. Para eso ejecutamos `docker network create jenkins_sonarqube` y nos va a devolver el ID de esa red. De hecho lo podemos verificar ejecutando el comando `docker netowrk ls`
 
