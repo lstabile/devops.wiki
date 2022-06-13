@@ -39,6 +39,17 @@ lstabile@lulu:~$ docker volume create --name sonarqube_extensions
 sonarqube_extensions
 ```
 
+Levantamos sonarqube con el siguiente comando:
+
+```console
+lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 -p 9092:9092 \
+ -v sonarqube_data:/opt/sonarqube/data \
+ -v sonarqube_extensions:/opt/sonarqube/extensions \
+ -v sonarqube_logs:/opt/sonarqube/logs \
+ sonarqube
+0fc260960d4c77582afd857e5312bf30357568db99b5bd6a3d7ef57b0a42d8f5
+```
+
 https://docs.sonarqube.org/latest/setup/install-server/
 
 ## Base de datos
