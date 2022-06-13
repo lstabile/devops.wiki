@@ -117,6 +117,68 @@ settings.xml
 pom.xml
 
 ```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>uy.lstabile.ejemplo</groupId>
+  <artifactId>ejemplo</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>Ejemplo</name>
+  <description>Ejemplo de proyecto que utiliza nexus recientemente instalado</description>
+  
+  <repositories>
+        <repository>
+            <id>nexus-central</id>
+            <url>http://nexus.dominio/repository/maven-central/</url>
+        </repository>
+        <repository>
+            <id>releases</id>
+            <url>http://nexus.dominio/repository/maven-releases/</url>
+        </repository>
+        <repository>
+            <id>snapshots</id>
+            <url>http://nexus.dominio/repository/maven-snapshots/</url>
+        </repository>
+    </repositories>
 
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <uniqueVersion>false</uniqueVersion>
+            <name>Internal Releases</name>
+            <url>http://nexus.dominio/repository/maven-releases//</url>
+        </repository>
+
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <uniqueVersion>false</uniqueVersion>
+            <name>Internal Snapshots</name>
+            <url>http://nexus.dominio/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+
+    <build>
+        <defaultGoal>install</defaultGoal>
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <source>${source.version}</source>
+                    <target>${target.version}</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        
+       <!-- plugin -->
+        <source.version>1.8</source.version>
+        <target.version>1.8</target.version>
+        <maven-compiler-plugin.version>3.3</maven-compiler-plugin.version>
+    </properties>
+</project>
 ```
 
