@@ -35,7 +35,7 @@ lstabile@lulu:~$ docker run -d -p 8081:8081 --name nexus -v nexus-data:/nexus-da
 ```
 Una vez levantado el contenedor, vamos a la url http://10.97.68.121:8081/ y nos logueamos con el usuario admin. La clave generada para el mismo está dentro del volumen nominado nexus-data, en un archivo que se llama admin.password. Para ver donde está montado el volumen ejecutamos docker inspect volume nexus-data desde la consola y luego desplegamos el contenido del archivo por medio del comando cat.
 
-````console
+```console
 lstabile@lulu:~$ sudo cat /var/lib/docker/volumes/nexus-data/_data/admin.password
 dbed78dc-3209-4855-b89c-9eb647f4800alstabile@vmhlx-docker-uda-prod:~$ docker inspect nexus-data
 [
