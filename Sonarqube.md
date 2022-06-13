@@ -22,6 +22,23 @@ En la documentación indica que por defecto la imagen utiliza una base de datos 
 
 ## Volúmenes nominados
 
+Crear los siguientes volúmenes nos ayuda a prevenir pérdida de información cuando actualicemos a una nueva versión. Por tal motivo creamos los siguientes volúmenes
+
+* `sonarqube_data`: contiene archivos de datos tales como los embebidos en la base de datos `H2`
+* `sonarqube_logs`: contiene logs de acceso, procesamiento web y Elasticsearch
+* `sonarqube_extensions`: contendrá cualquier plugin que instalemos
+
+Creamos los volúmenes con los siguientes comandos:
+
+```console
+lstabile@lulu:~$ docker volume create --name sonarqube_data
+sonarqube_data
+lstabile@lulu:~$ docker volume create --name sonarqube_logs
+sonarqube_logs
+lstabile@lulu:~$ docker volume create --name sonarqube_extensions
+sonarqube_extensions
+```
+
 https://docs.sonarqube.org/latest/setup/install-server/
 
 ## Base de datos
