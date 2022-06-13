@@ -4,7 +4,7 @@ Sonarqube es una herramienta para realizar análisis de código fuente de forma 
 
 # Instalación
 
-Para instalar Sonarqube simplemente vamos a una consola y ejecutamos `docker pull sonarqube` y luego la levantamos con `docker run -d --name sonarqube -p 9000:9000 -p 9092:9092 sonarqube`. Podemos chequear que efectivamente se haya levantado por medio de `docker ps -a`.
+Para instalar Sonarqube simplemente vamos a una consola y ejecutamos `docker pull sonarqube` y luego la levantamos con `docker run -d --name sonarqube -p 9000:9000 -p 9092:9092 sonarqube`. Podemos chequear que efectivamente se haya levantado por medio de `docker ps -a`. 
 
 ```console 
 lstabile@lulu:~$ docker pull sonarqube
@@ -17,6 +17,18 @@ e3dbbaadfb4b   sonarqube              "/opt/sonarqube/bin/…"   17 seconds ago 
 774d09f5f096   jenkins/blueocean_ci   "/sbin/tini -- /usr/…"   13 days ago      Up 57 minutes   0.0.0.0:8080->8080/tcp, :::8080->8080/tcp, 0.0.0.0:50000->50000/tcp, :::50000->50000/tcp   jenkinsblue
 0cf70aba2a87   sonatype/nexus3        "sh -c ${SONATYPE_DI…"   5 weeks ago      Up 5 weeks      0.0.0.0:8081->8081/tcp, :::8081->8081/tcp
 ```
+
+En la documentación indica que por defecto la imagen utiliza una base de datos _H2_ por lo que la misma no es adecuada para un ambiente de producción. A continuación configuraremos que la misma utilice volumenes y una base de datos postgres. 
+
+## Volúmenes nominados
+
+https://docs.sonarqube.org/latest/setup/install-server/
+
+## Base de datos
+
+## Levantar la imagen
+
+
 
 El siguiente paso es crear una red virtual en docker que nos permita conectar jenkins y sonarqube. Para eso ejecutamos `docker network create jenkins_sonarqube` y nos va a devolver el ID de esa red. De hecho lo podemos verificar ejecutando el comando `docker netowrk ls`
 
