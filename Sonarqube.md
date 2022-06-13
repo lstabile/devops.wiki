@@ -95,9 +95,9 @@ lstabile@lulu:~$ docker run -d \
   -v pgdata:/var/lib/postgresql/data \
   -e POSTGRES_PASSWORD=grupeteASF postgres
 bdb3e060ade09b746aec22b286c509a1b3e59fe505aa3463a28614afb0eaf16c
-
 ```
 
+Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres`. 
 
 ## Levantar la imagen
 
