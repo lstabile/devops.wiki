@@ -83,7 +83,7 @@ postgres_data
 Levantamos la imagen de postgres de forma interactiva con el fin de configuarla:
 
 ```console
-lstabile@lulu:~$ docker run -d -name postgres\
+lstabile@lulu:~$ docker run -d --name postgres\
   -v pgdata:/var/lib/postgresql/data  \
   -e POSTGRES_PASSWORD=grupeteASF postgres
 ```
