@@ -83,13 +83,33 @@ postgres_data
 Levantamos la imagen de postgres y accedemos a la misma por medio del comando `docker exec -it postgres /bin/bash`:
 
 ```console
-lstabile@lulu:~$ docker run -d \
-  -v pgdata:/var/lib/postgresql/data \
-  -e POSTGRES_PASSWORD=grupeteASF postgres
-bdb3e060ade09b746aec22b286c509a1b3e59fe505aa3463a28614afb0eaf16c
-lstabile@lulu:~$ docker exec -it postgres /bin/bash
-root@126432995c23:/#
+lstabile@vmhlx-docker-uda-prod:~$ docker run -d -p 5432:5432 \
+  -v postgres_data:/var/lib/postgresql/data \
+  -e POSTGRES_USER=automatismos \
+  -e POSTGRES_PASSWORD=grupeteASF \
+  -e POSTGRES_DB=postgres \
+  --name=postgres postgres
+ffc710d5a9e4cad33413dd6850877c57696a4b7a0da2123e989952ddd5c26fee
+lstabile@vmhlx-docker-uda-prod:~$ docker exec -it postgres "psql" "--username=automatismos" "--dbname=postgres"
+psql (14.3 (Debian 14.3-1.pgdg110+1))
+Type "help" for help.
+
+postgres=# create role sonarqube with login encrypted password 'grupeteASF';
+CREATE ROLE
+postgres=# ALTER USER sonarqube SET search_path to sonarqube;
+ALTER ROLE
+postgres=# \du
+                                     List of roles
+  Role name   |                         Attributes                         | Member of
+--------------+------------------------------------------------------------+-----------
+ automatismos | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ sonarqube    |                                                            | {}
+
+postgres=# alter user sonarqube with CREATEDB;
+ALTER ROLE
 ```
+
+Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le asignamos por defecto el esquema `sonarqube` y le asignamos permisos para poder crear bases de datos. Salimos de la consola del `psql`` con `\q`.
 
 Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres`. 
 
