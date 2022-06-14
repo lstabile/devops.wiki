@@ -133,7 +133,7 @@ A continuación ingresamos al contenedor de sonarqube para ingresar en el archiv
 ```properties
 sonar.jdbc.username=sonarqube
 sonar.jdbc.password=grupeteASF
-sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube
+sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube?currentSchema=sonarqube
 ```
 
 ## Levantar la imagen
