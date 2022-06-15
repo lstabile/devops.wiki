@@ -136,7 +136,12 @@ postgres=# \l
            |              |          |            |            | automatismos=CTc/automatismos
 (4 rows)
 
-postgres=# GRANT ALL ON SCHEMA sonarqube TO sonarqube;
+postgres=# \connect sonarqube
+You are now connected to database "sonarqube" as user "automatismos".
+sonarqube=# create schema sonarqube;
+CREATE SCHEMA
+sonarqube=# grant all on schema sonarqube to sonarqube;
+GRANT
 ```
 
 Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le asignamos por defecto el esquema `sonarqube` y le asignamos permisos para poder crear bases de datos. Salimos de la consola del `psql`` con `\q`.
