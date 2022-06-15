@@ -142,13 +142,23 @@ lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 \
 Ingreresamos al contenedor de sonarqube para agregar en el archivo `/opt/sonarqube/conf/sonar.properties` la siguiente información referente a la conexión de la base de datos.
 
 ```console
-lstabile@vmhlx-docker-uda-prod:~$ docker exec -it sonarqube "/bin/bash"
+lstabile@lulu:~$ docker exec -it sonarqube "/bin/bash"
+bash-5.1# ls
+COPYING                  conf                     dependency-license.json  extensions               logs                     web
+bin                      data                     elasticsearch            lib                      temp
+bash-5.1# vi conf/sonar.properties
 ```
 
 ```properties
 sonar.jdbc.username=sonarqube
 sonar.jdbc.password=grupeteASF
 sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube
+```
+
+Debemos ejecutar el siguiente comando para que elastic search no falle:
+
+```console
+ sudo sysctl -w vm.max_map_count=262144
 ```
 
 ## Levantar la imagen
