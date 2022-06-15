@@ -84,7 +84,7 @@ lstabile@lulu:~$ docker volume create postgres_data
 postgres_data
 ```
 
-Levantamos la imagen de postgres y accedemos a la misma por medio del comando `docker exec -it postgres "psql" "--username=automatismos" "--dbname=postgres"`:
+Levantamos la imagen de postgres con `docker run` y accedemos a la misma por medio del comando `docker exec -it postgres "psql" "--username=automatismos" "--dbname=postgres"`:
 
 ```console
 lstabile@vmhlx-docker-uda-prod:~$ docker run -d -p 5432:5432 \
@@ -115,29 +115,40 @@ ALTER ROLE
 
 Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le asignamos por defecto el esquema `sonarqube` y le asignamos permisos para poder crear bases de datos. Salimos de la consola del `psql`` con `\q`.
 
-Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres` y conectamos ambos contenedores a la misma. Con el comando `docker network ls` vemos todas las redes y con `docker network connect` establecemos la conexión. Con `docker inspect sonarqube` por ejemplo podríamos chequear que haya quedado conectada pero en realidad si el comando devuelve vacío es porque salió todo bien.
+Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres` y conectamos el contenedor de postgres a la misma. Con el comando `docker network ls` vemos todas las redes y con `docker network connect` establecemos la conexión. Con `docker inspect postgres` por ejemplo podríamos chequear que haya quedado conectada pero en realidad si el comando devuelve vacío es porque salió todo bien.
 
 ```console
-lstabile@vmhlx-docker-uda-prod:~$ docker network ls
+lstabile@lulu:~$ docker network ls
 NETWORK ID     NAME                 DRIVER    SCOPE
 48c9985bf225   bridge               bridge    local
 2b2d29868b21   host                 host      local
 303514c27cda   jenkins_sonarqube    bridge    local
 14709b2917f5   none                 null      local
 44d87231cdfd   sonarqube_postgres   bridge    local
-lstabile@vmhlx-docker-uda-prod:~$ docker netowrk connect sonarqube_postgres sonarqube
-docker: 'netowrk' is not a docker command.
-See 'docker --help'
-lstabile@vmhlx-docker-uda-prod:~$ docker network connect sonarqube_postgres sonarqube
 lstabile@vmhlx-docker-uda-prod:~$ docker network connect sonarqube_postgres postgres
 ```
 
-A continuación ingresamos al contenedor de sonarqube para ingresar en el archivo `/opt/sonarqube/conf/sonar.properties` la siguiente información referente a la conexión de la base de datos.
+A continuación levantamos el contenedor de sonarqube sin los parámetros de la base de datos de modo que levante la base H2. 
+
+```console
+lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 \
+  -v sonarqube_data:/opt/sonarqube/data \
+  -v sonarqube_conf:/opt/sonarqube/conf \
+  -v sonarqube_extensions:/opt/sonarqube/extensions \
+  -v sonarqube_logs:/opt/sonarqube/logs \
+  --network sonarqube_postgres sonarqube
+```
+
+Ingreresamos al contenedor de sonarqube para agregar en el archivo `/opt/sonarqube/conf/sonar.properties` la siguiente información referente a la conexión de la base de datos.
+
+```console
+lstabile@vmhlx-docker-uda-prod:~$ docker exec -it sonarqube "/bin/bash"
+```
 
 ```properties
 sonar.jdbc.username=sonarqube
 sonar.jdbc.password=grupeteASF
-sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube?currentSchema=sonarqube
+sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube
 ```
 
 ## Levantar la imagen
