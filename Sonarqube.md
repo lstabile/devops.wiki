@@ -111,6 +111,32 @@ postgres=# \du
 
 postgres=# alter user sonarqube with CREATEDB;
 ALTER ROLE
+postgres=# \l
+                                       List of databases
+   Name    |    Owner     | Encoding |  Collate   |   Ctype    |       Access privileges
+-----------+--------------+----------+------------+------------+-------------------------------
+ postgres  | automatismos | UTF8     | en_US.utf8 | en_US.utf8 |
+ sonarqube | automatismos | UTF8     | en_US.utf8 | en_US.utf8 |
+ template0 | automatismos | UTF8     | en_US.utf8 | en_US.utf8 | =c/automatismos              +
+           |              |          |            |            | automatismos=CTc/automatismos
+ template1 | automatismos | UTF8     | en_US.utf8 | en_US.utf8 | =c/automatismos              +
+           |              |          |            |            | automatismos=CTc/automatismos
+(4 rows)
+postgres=# alter database sonarqube owner to sonarqube;
+ALTER DATABASE
+postgres=# \l
+                                       List of databases
+   Name    |    Owner     | Encoding |  Collate   |   Ctype    |       Access privileges
+-----------+--------------+----------+------------+------------+-------------------------------
+ postgres  | automatismos | UTF8     | en_US.utf8 | en_US.utf8 |
+ sonarqube | sonarqube    | UTF8     | en_US.utf8 | en_US.utf8 |
+ template0 | automatismos | UTF8     | en_US.utf8 | en_US.utf8 | =c/automatismos              +
+           |              |          |            |            | automatismos=CTc/automatismos
+ template1 | automatismos | UTF8     | en_US.utf8 | en_US.utf8 | =c/automatismos              +
+           |              |          |            |            | automatismos=CTc/automatismos
+(4 rows)
+
+postgres=# GRANT ALL ON SCHEMA sonarqube TO sonarqube;
 ```
 
 Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le asignamos por defecto el esquema `sonarqube` y le asignamos permisos para poder crear bases de datos. Salimos de la consola del `psql`` con `\q`.
