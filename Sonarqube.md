@@ -194,19 +194,16 @@ Debemos ejecutar el siguiente comando para que elastic search no falle:
 
 ## Levantar la imagen
 
-```console
- sudo sysctl -w vm.max_map_count=262144
-```
+Para levantar la imagen simplemente volvemos a ejecutar el siguiente comando. La diferencia ahora es que va a lenvantar la configuración que pusimos en el archivo `sonar.properties`.
 
 ```console
-lstabile@lulu:~$ lstabile@vmhlx-docker-uda-prod:~$ docker run -d -p 5432:5432 -v pgdata:/var/lib/postgresql/data -e POSTGRES_PASSWORD=grupeteASF -e POSTGRES_USER=automatismos --network sonarqube_postgres --name=postgres  -d  postgres
-2a6209ee4895698db967e9b26e144e41881ebbc9604f583c2709d2d0ab663f8b
+lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 \
+  -v sonarqube_data:/opt/sonarqube/data \
+  -v sonarqube_conf:/opt/sonarqube/conf \
+  -v sonarqube_extensions:/opt/sonarqube/extensions \
+  -v sonarqube_logs:/opt/sonarqube/logs \
+  --network sonarqube_postgres sonarqube
 ```
-
-```console
-lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 -e SONAR_JDBC_URL=jdbc:postgresql://postgres/postgres  -e SONAR_JDBC_USERNAME=automatismos   -e SONAR_JDBC_PASSWORD=grupeteASF   -v sonarqube_data:/opt/sonarqube/data   -v sonarqube_conf:/opt/sonarqube/conf   -v sonarqube_extensions:/opt/sonarqube/extensions   -v sonarqube_logs:/opt/sonarqube/logs   --network sonarqube_postgres sonarqube
-```
-
 
 ## Integración con Jenkins
 
