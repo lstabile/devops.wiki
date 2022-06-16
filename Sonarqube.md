@@ -142,7 +142,7 @@ sonarqube=# grant all on schema sonarqube to sonarqube;
 GRANT
 ```
 
-Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le asignamos por defecto el esquema `sonarqube` y le asignamos permisos para poder crear bases de datos. Salimos de la consola del `psql` con `\q`.
+Dentro de la consola del `psql` creamos un `role` sonarqube con la clave de arriba, le damos permisos para la creación de bases de datos. Creamos una que llamamos sonarqube, nos conectamos, creamos el esquema sonarqube y le damos todos los permisos al usuario. Salimos de la consola del `psql` con `\q`.
 
 Creamos una red para conectar postgres y sonarqube con `docker network create sonarqube_postgres` y conectamos el contenedor de postgres a la misma. Con el comando `docker network ls` vemos todas las redes y con `docker network connect` establecemos la conexión. Con `docker inspect postgres` por ejemplo podríamos chequear que haya quedado conectada pero en realidad si el comando devuelve vacío es porque salió todo bien.
 
