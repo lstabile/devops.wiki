@@ -2,7 +2,7 @@ En esta sección veremos como armar un pipeline de estilo libre integrado con gi
 
 # Crear un pipeline de estilo libre con maven y gitlab
 
-A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `Create a job` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `build-remote-generic-client`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
+A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `New Item` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `build-remote-generic-client`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174318689-4567d017-3ced-4ef5-9a7e-02de1faa85b2.png)
 
