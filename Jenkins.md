@@ -204,8 +204,6 @@ Luego, en la parte de `Build Triggers` marcamos el checkbox `GitHub hook trigger
 
 ## Integración con GitLab
 
-# Integración con GitLab
-
 Para conectar Jenkins con Gitlab vamos a usar el usuario `automatismos`. El mismo tiene que tener un token de acceso definido. Esto es algo que se hace una vez. Para hacerlo vamos al perfil del usuario `automatismos` y hacemos click en el lápiz arriba a la derecha (`Edit Profile`).
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174301322-37a2db9d-83b4-46b9-bdf6-4b61a9b0c07a.png)
