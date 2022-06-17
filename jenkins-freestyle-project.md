@@ -14,11 +14,18 @@ En el formulario que aparece le damos un nombre, por ejemplo `jenkins` y marcamo
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174302725-2cdaf732-598b-4988-983f-a4d44a101a22.png)
 
+Esto mostrará luego de hacer click el token generado arriba el cual debemos copiar porque es la única oportunidad que se muestra. Lo vamos a necesitar para agregarlo en Jenkins.
+
+![imagen](https://user-images.githubusercontent.com/1918392/174307081-d7267e7b-7eab-4bac-afa7-6e114eb43c01.png)
+
+
 El siguiente paso es ir al servidor de Jenkins, loguearnos y hacer click en `Manage Jenkins` > `Configure System`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174304074-50300380-70f7-415b-912b-1e5f927e0127.png)
 
-En la sección de GitLab, seleccionamos `Enable authentication for ‘/project’ end-point`, le asignamos el nombre `gitlab` y el repositorio `https://repo.in.iantel.com.uy/repo`. En `Credentials` 
+En la sección de GitLab, seleccionamos `Enable authentication for ‘/project’ end-point`, le asignamos el nombre `gitlab` y el repositorio `https://repo.in.iantel.com.uy/repo`. En `Credentials` hacemos click en `Add`, `Jenkins` y en `Kind` elegimos `GitLab API Token`
+
+Select Add, then choose Jenkins Credential Provider.
 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174305765-6878879e-a328-495c-ba4a-5e4c8f1b49fc.png)
