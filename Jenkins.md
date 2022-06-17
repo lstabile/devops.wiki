@@ -238,7 +238,7 @@ A continuación hacemos click en Save.
 
 Para esta parte seguimos los pasos del siguiente link [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html). 
 
-** Para la parte de crear los proyectos tener en cuenta que desde GitLab para agregar el webhook para disparar una tarea de Jenkins, debemos usar el siguiente formato de URL `https://USERID:APITOKEN@JENKINS_URL/project/YOUR_JOB` y no ingresar nada en `Secret Token`. **
+**Para la parte de crear los proyectos tener en cuenta que desde GitLab para agregar el webhook para disparar una tarea de Jenkins, debemos usar el siguiente formato de URL `https://USERID:APITOKEN@JENKINS_URL/project/YOUR_JOB` y no ingresar nada en `Secret Token`**.
 
 Para crear un pipeline simplemente seguimos los pasos ya descritos en [Crear un pipeline de estilo libre con maven y gitlab](https://github.com/lstabile/devops/wiki/Jenkins#crear-un-pipeline-de-estilo-libre-con-maven-y-gitlab).
 
