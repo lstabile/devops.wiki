@@ -2,6 +2,18 @@ En esta sección veremos como armar un pipeline de estilo libre integrado con gi
 
 # Integración con GitLab
 
+Para conectar Jenkins con Gitlab vamos a usar el usuario `automatismos`. El mismo tiene que tener un token de acceso definido. Esto es algo que se hace una vez. Para hacerlo vamos al perfil del usuario `automatismos` y hacemos click en el lápiz arriba a la derecha (`Edit Profile`).
+
+![imagen](https://user-images.githubusercontent.com/1918392/174301322-37a2db9d-83b4-46b9-bdf6-4b61a9b0c07a.png)
+
+A continuación hacemos click en `Access Token` del menú de la izquierda.
+
+![imagen](https://user-images.githubusercontent.com/1918392/174301985-d0db47de-1f77-40c4-a34a-f91945e1f072.png)
+
+En el formulario que aparece le damos un nombre, por ejemplo `jenkins` y marcamos los siguientes 'Scopes': 'read_user', 'read_api', 'read_repository'. Por más información sobre los `Scopes` ver [Scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html).
+
+![imagen](https://user-images.githubusercontent.com/1918392/174302725-2cdaf732-598b-4988-983f-a4d44a101a22.png)
+
 Para el caso de GitLab debemos seguir los pasos del siguiente link [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html). Además es importante tener en cuenta que desde GitLab para agregar el webhook para disparar una tarea de Jenkins, debemos usar el siguiente formato de URL `https://USERID:APITOKEN@JENKINS_URL/project/YOUR_JOB` y no ingresar nada en `Secret Token`.
 
 # Agregar escaneo de código automático a un pipeline
