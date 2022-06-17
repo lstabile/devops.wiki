@@ -10,7 +10,13 @@ A continuación hacemos click en `Access Token` del menú de la izquierda.
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174301985-d0db47de-1f77-40c4-a34a-f91945e1f072.png)
 
-En el formulario que aparece le damos un nombre, por ejemplo `jenkins` y marcamos los siguientes `Scopes`: `read_user`, `read_api`, `read_repository`. Por más información sobre los `Scopes` ver [Scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html).
+En el formulario que aparece le damos un nombre, por ejemplo `jenkins` y marcamos los siguientes `Scopes`: `read_user`, `read_api`, `read_repository`. Por más información sobre los `Scopes` ver [Scopes](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html). Hacemos click en `Create personal access token`. 
+
+El siguiente paso es ir al servidor de Jenkins, loguearnos y hacer click en `Manage Jenkins` > `Configure System`. 
+
+![imagen](https://user-images.githubusercontent.com/1918392/174304074-50300380-70f7-415b-912b-1e5f927e0127.png)
+
+
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174302725-2cdaf732-598b-4988-983f-a4d44a101a22.png)
 
