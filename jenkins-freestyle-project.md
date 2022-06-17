@@ -51,4 +51,5 @@ Otra cosa que podemos hacer acá es cambiar el orden de las actividades arrastra
 
 Por ejemplo podríamos preferir que antes de compilar ejecute el análisis de código fuente por lo que en ese caso lo ponemos primero en las tareas del build. Para finalizar hacemos click en `Save`. 
 
-Para verificar que haya quedado bien hacemos click (dentro del pipeline) a la opción `Build Now`.
+Para verificar que haya quedado bien hacemos click (dentro del pipeline) a la opción `Build Now`. También (o mejor en este caso) podemos ir al webhook del proyecto de GitLab y hacer click en `Test`, `Push event` para simular que se realizó un push. Deberíamos ver en Jenkins, dentro del proyecto y dentro de `Console` la ejecución del pipeline.
+
