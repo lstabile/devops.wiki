@@ -1,13 +1,28 @@
 En esta sección veremos como armar un pipeline de estilo libre integrado con gitlab, sonarqube, dockers, kubernetes y slack. 
 
-# Agregar un webhook desde gitlab hacia Jenkins
+# Crear un pipeline de estilo libre con maven y gitlab
 
-Ingresamos a GitLab y en la lista de proyectos seleccionamos el que queremos vincularlo con Jenkins. Dentro del proyecto vamos al menú `Settings` y hacemos click en `Webhooks`. En el formulario ingresamos en el campo `URL` la url del proyecto de Jenkins previamente creado. Por ejemplo: `http://automatismos:CLAVE@jenkins-uda.in.iantel.com.uy/project/webhook-build-remote-generic-client` donde en clave debemos ingresar la contraseña del usuario `automatismos`. El campo `Secret Token` lo dejamos vacío, en `Trigger` marcamos `Push events` y en el campo podríamos indicar el branch (o wildcard pattern) que deseamos. Si lo dejamos vacío se aplica para todo. Vamos a elegir `master` por ejemplo.
+A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `Create a job` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `build-remote-generic-client`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
+
+En la siguiente pantalla, en la pestaña `Source Code Management` indicamos la url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
+
+En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `main` (o `master`). Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` elegimos por ejemplo `clean install` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`). Hacemos click en `Save`. 
+
+![imagen](https://user-images.githubusercontent.com/1918392/174317755-1eaa6462-e270-4e44-ae70-51f8eb911d1a.png)
+
+# Agregar un webhook desde GitLab hacia Jenkins
+
+Ingresamos a GitLab y en la lista de proyectos seleccionamos el que queremos vincularlo con Jenkins. Dentro del proyecto vamos al menú `Settings` y hacemos click en `Webhooks`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174313671-34f42a08-ef03-49d4-8f71-18acd37726bb.png)
 
+En el formulario ingresamos en el campo `URL` la url del proyecto de Jenkins previamente creado. Por ejemplo: `http://automatismos:CLAVE@jenkins-uda.in.iantel.com.uy/project/build-remote-generic-client` donde en clave debemos ingresar la contraseña del usuario `automatismos`. El campo `Secret Token` lo dejamos vacío, en `Trigger` marcamos `Push events` y en el campo podríamos indicar el branch (o wildcard pattern) que deseamos. Si lo dejamos vacío se aplica para todo. Vamos a elegir `master` por ejemplo. 
 
-# Agregar escaneo de código automático a un pipeline
+![imagen](https://user-images.githubusercontent.com/1918392/174315870-21e3ebb1-da9c-471d-9037-dc1af6824b5d.png)
+
+Habilitamos `Enable SSL verification` y hacemos click en `Add webhook`. Abajo también podríamos probarlo haciendo click en `Test` y eligiendo `Push events`. 
+
+# Agregar escaneo de código automático con SonarQube al pipeline
 
 Nos logueamos en Jenkins e ingresamos dentro del pipeline que venimos trabajando. Lo que nos queda por hacer es integrar el pipeline con SonarQube de modo que SonarQube pueda escanear nuestro repositorio de trabajo para hacer un análisis de todo el código que tenemos aquí. 
 
@@ -19,12 +34,12 @@ Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por l
 * En `Analysis properties` ingresamos el siguiente contenido:
 
 ```properties
-sonar.projectKey=ejemplo 
+sonar.projectKey=remote-generic-client
 sonar.source=src/main/java
 sonar.java.binaries=target/classes
 ```
 
-La primera (`sonar.projectKey`) indica el nombre del proyecto en sonarqube. El segundo (`sonar.source`) es la ruta donde se encuentra el código de las clases que nosotros queremos analizar. El tercero (`sonar.java.binaries`) es el directorio donde se encuentran los binarios. 
+La primera (`sonar.projectKey`) indica el nombre del proyecto que veremos en SonarQube. El segundo (`sonar.source`) es la ruta donde se encuentra el código de las clases que nosotros queremos analizar. El tercero (`sonar.java.binaries`) es el directorio donde se encuentran los binarios. 
 
 * Finalmente en `Additional arguments` le indicamos `-X` para activar debugging. 
 
