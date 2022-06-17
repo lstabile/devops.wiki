@@ -18,17 +18,21 @@ Esto mostrará luego de hacer click el token generado arriba el cual debemos cop
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174307081-d7267e7b-7eab-4bac-afa7-6e114eb43c01.png)
 
-
 El siguiente paso es ir al servidor de Jenkins, loguearnos y hacer click en `Manage Jenkins` > `Configure System`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174304074-50300380-70f7-415b-912b-1e5f927e0127.png)
 
-En la sección de GitLab, seleccionamos `Enable authentication for ‘/project’ end-point`, le asignamos el nombre `gitlab` y el repositorio `https://repo.in.iantel.com.uy/repo`. En `Credentials` hacemos click en `Add`, `Jenkins` y en `Kind` elegimos `GitLab API Token`
+En la sección de GitLab, seleccionamos `Enable authentication for ‘/project’ end-point`, le asignamos el nombre `gitlab` y el repositorio `https://repo.in.iantel.com.uy/repo`. En `Credentials` hacemos click en `Add`, `Jenkins`. En el formularioen `Kind` elegimos `GitLab API Token`, en `API Token` pegamos el token de GitLab y en `Description` ingresamos gitlab.
 
-Select Add, then choose Jenkins Credential Provider.
+![imagen](https://user-images.githubusercontent.com/1918392/174308204-a61989fd-77b9-4f3b-9ff3-ae36ca3b2867.png)
 
+Volvemos al formulario, en `Credentials` marcamos `gitlab`. En ese mismo formulario podemos ir a `Advances Options`, hacer click en `Test` y debería mostrar el mensaje de `Success`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174305765-6878879e-a328-495c-ba4a-5e4c8f1b49fc.png)
+
+A continuación hacemos click en Save.
+
+![imagen](https://user-images.githubusercontent.com/1918392/174308589-2cef4cdb-4f30-4c5d-aa18-86e1bb84496c.png)
 
 
 Para el caso de GitLab debemos seguir los pasos del siguiente link [Integración con GitLab](https://docs.gitlab.com/ee/integration/jenkins.html). Además es importante tener en cuenta que desde GitLab para agregar el webhook para disparar una tarea de Jenkins, debemos usar el siguiente formato de URL `https://USERID:APITOKEN@JENKINS_URL/project/YOUR_JOB` y no ingresar nada en `Secret Token`.
