@@ -8,7 +8,11 @@ A continuación vamos a crear una tarea que se conecte al repositorio de gitlab,
 
 En la siguiente pantalla, en la pestaña `Source Code Management` indicamos `Git` e ingresamos url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
 
-En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `main` (o `master`). Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` escribimos por ejemplo `clean install`. Hacemos click en el botón `Advanced...` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`). Hacemos click en `Save`. 
+En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `origin/main` (o `origin/master`). En el campo `Repository browser` ingresamos `gitlab` y en URL indicamos la URL del repositorio (por ejemplo: `https://repo.in.iantel.com.uy/repo/uda/clientes_ws/remote-generic-client`).
+
+![imagen](https://user-images.githubusercontent.com/1918392/174355324-4d7b2168-4a03-4e0c-80a0-c14d79c7f7cf.png)
+
+Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` escribimos por ejemplo `clean install`. Hacemos click en el botón `Advanced...` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`). Hacemos click en `Save`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174317755-1eaa6462-e270-4e44-ae70-51f8eb911d1a.png)
 
@@ -18,7 +22,7 @@ Ingresamos a GitLab y en la lista de proyectos seleccionamos el que queremos vin
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174313671-34f42a08-ef03-49d4-8f71-18acd37726bb.png)
 
-En el formulario ingresamos en el campo `URL` la url del proyecto de Jenkins previamente creado. Por ejemplo: `http://automatismos:CLAVE@jenkins-uda.in.iantel.com.uy/project/build-remote-generic-client` donde en clave debemos ingresar la contraseña del usuario `automatismos`. El campo `Secret Token` lo dejamos vacío, en `Trigger` marcamos `Push events` y en el campo podríamos indicar el branch (o wildcard pattern) que deseamos. Si lo dejamos vacío se aplica para todo. Vamos a elegir `master` por ejemplo. 
+En el formulario ingresamos en el campo `URL` la url del proyecto de Jenkins previamente creado. Todos los proyectos van a estar dentro del recurso `project` por lo que si por ejemplo el proyecto se llama `build-remote-generic-client`, la url será: `http://automatismos:CLAVE@jenkins-uda.in.iantel.com.uy/project/build-remote-generic-client` donde en clave debemos ingresar la contraseña del usuario `automatismos`. El campo `Secret Token` lo dejamos vacío, en `Trigger` marcamos `Push events` y en el campo podríamos indicar el branch (o wildcard pattern) que deseamos. Si lo dejamos vacío se aplica para todo. Vamos a elegir `master` por ejemplo. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174315870-21e3ebb1-da9c-471d-9037-dc1af6824b5d.png)
 
