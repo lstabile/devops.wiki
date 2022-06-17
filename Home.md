@@ -6,7 +6,8 @@
 3. [Kubernetes](https://github.com/lstabile/devops/wiki/Kubernetes)
 4. [Git](https://github.com/lstabile/devops/wiki/Git)
 5. [Nexus](https://github.com/lstabile/devops/wiki/Nexus)
-6. [Jenkins](https://github.com/lstabile/devops/wiki/Jenkins)
 7. [Sonarqube](https://github.com/lstabile/devops/wiki/Sonarqube)
+6. [Jenkins](https://github.com/lstabile/devops/wiki/Jenkins)
+
 
 
