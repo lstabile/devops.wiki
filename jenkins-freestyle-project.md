@@ -4,6 +4,8 @@ En esta sección veremos como armar un pipeline de estilo libre integrado con gi
 
 A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `Create a job` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `build-remote-generic-client`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
 
+![imagen](https://user-images.githubusercontent.com/1918392/174318689-4567d017-3ced-4ef5-9a7e-02de1faa85b2.png)
+
 En la siguiente pantalla, en la pestaña `Source Code Management` indicamos la url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
 
 En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `main` (o `master`). Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` elegimos por ejemplo `clean install` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`). Hacemos click en `Save`. 
