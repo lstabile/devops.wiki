@@ -28,7 +28,9 @@ Habilitamos `Enable SSL verification` y hacemos click en `Add webhook`. Abajo ta
 
 Nos logueamos en Jenkins e ingresamos dentro del pipeline que venimos trabajando. Lo que nos queda por hacer es integrar el pipeline con SonarQube de modo que SonarQube pueda escanear nuestro repositorio de trabajo para hacer un análisis de todo el código que tenemos aquí. 
 
-Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por lo que vamos a la pestaña `Build`, hacemos click en el menú `Add build step` y elegimos la opción `Execute SonarQube Scanner`. Nos abrirá un formulario que lo completamos de la siguiente manera:
+Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por lo que vamos a la pestaña `Build`, hacemos click en el menú `Add build step` y elegimos la opción `Execute SonarQube Scanner`. Nos abrirá el formulario que vemos a continuación el cual debemos completar como se indica más abajo.
+
+![imagen](https://user-images.githubusercontent.com/1918392/174319433-c6f73c15-214e-4647-a15e-9883bacdec15.png)
 
 * En `Task to run` lo dejamos vacío dado que no esta soportado para versiones posteriores a SonarQube 7.6.
 * En `JDK` lo dejamos por defecto (toma el JDK que esta utilizando Jenkins).
