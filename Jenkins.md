@@ -178,9 +178,11 @@ Ejecutamos ´git config --global http.sslVerify false´
 
 A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `New Item` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `compilar`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
 
-En la siguiente pantalla, en la pestaña `Source Code Management` indicamos la url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
+En la siguiente pantalla, en la pestaña `Source Code Management` indicamos `Git` e ingresamos la url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
 
-En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `main` (o `master`). Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` elegimos por ejemplo `clean install` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`).
+En el campo `Branch Specifier (blank for 'any')` elegimos el branch al que queremos descargarnos, por ejemplo `origin/main` (o `origin/master`). En el campo `Repository browser` ingresamos `gitlab` y en la `URL` indicamos la URL del repositorio (por ejemplo: https://repo.in.iantel.com.uy/repo/uda/clientes_ws/remote-generic-client).
+
+Finalmente en la pestaña `Build` elegimos `Invoke top-level Maven targets`, en `Goals` elegimos por ejemplo `clean install` y en `POM` indicamos al ruta al archivo `pom.xml` (si está en la raíz del repo simplemente ponemos `pom.xml`).
 
 Luego de finalizada la tarea podemos ir al contenedor donde esta corrinedo jenkins, ingresar a la consola con el comando `docker exec -it jenkinsblue /bin/bash` y por medio de `ls` en el directorio `/var/jenkins_home/.m2/repository` veremos que se han descargado las dependencias necesarias para compilar el proyecto. En particular si vamos al `groupId` del artefacto que corrimos veremo también su `jar` en el directorio correspondiente. 
 
