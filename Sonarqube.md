@@ -203,65 +203,7 @@ lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 \
   --network sonarqube_postgres sonarqube
 ```
 
-## Integración con Jenkins
 
-El siguiente paso es crear una red virtual en docker que nos permita conectar jenkins y sonarqube. Para eso ejecutamos `docker network create jenkins_sonarqube` y nos va a devolver el ID de esa red. De hecho lo podemos verificar ejecutando el comando `docker netowrk ls`
-
-
-```console
-lstabile@lulu:~$ docker network create jenkins_sonarqube
-303514c27cdac6278e6d012e9ae785d0a14b71a8d8753a21a81c25a28d46f485
-lstabile@lulu:~$ docker network ls
-NETWORK ID     NAME                DRIVER    SCOPE
-48c9985bf225   bridge              bridge    local
-2b2d29868b21   host                host      local
-303514c27cda   jenkins_sonarqube   bridge    local
-14709b2917f5   none                null      local
-```
-
-A continuación lo que hacemos es conectar los dos contenedores a esa red por medio de `docker network connect jenkins_sonarqube jenkinsblue` y `docker network connect jenkins_sonarqube sonarqube`.
-
-```console
-lstabile@lulu:~$ docker network connect jenkins_sonarqube jenkinsblue
-lstabile@lulu:~$ docker network connect jenkins_sonarqube sonarqube
-```
-
-Ya estarían conectados los contenedores. Igual lo podemos verificar por medio del comando `docker container inspect` seguido del nombre del contenedor. Allí, en el json podremos ver dentro de `"Networks"` que efectivamente esta conectado a la red `jenkins_sonarqube`. Esto quiere decir que estos dos contenedores ya pueden hablar entre sí. 
-
-A continuación vamos a la interfaz gráfica de SonarQube. El usuario por defecto es `admin` con clave `admin`. Una vez logueado nos pide que cambiemos la contraseña. Luego vamos al menú `Administration`, `Security`, `Users` y generamos para un usuario (que puede ser mismo el administrador) un token que utilizaremos para conectarnos desde Jenkins. Lo nombramos jenkins al token para que sea más fácil identificarlo y lo copiamos porque lo vamos a necesitar desde la configuración de Jenkins.
-
-Vamos a Jenkins, en la página principal hacemos click en `Manage Jenkins`, `Manage Plugins` y vamos a la pestaña de los plugins disponibles (`available`). Filtarmos por `sonarqube` e instalamos el plugin `SonarQube Scanner`. Luego de reiniciado Jenkins volvemos a loguearnos y vamos a `Manage Jenkins`, `Configure System` y buscamos la sección que se llama `SonarQube servers`. Allí marcamos el checkbox `Environment variables Enable injection of SonarQube server configuration as build environment variables` y hacemos click en `Add SonarQube`. En ese formulario le indicamos un nombre, por ejemplo `sonarqube`, la url del servidor y el token. En este caso, como creamos una red virtual entre los dos contenedores, como url podemos usar el nombre de ese contenedor que es `sonarqube` más el protocolo y el puerto, es decir `http://sonarqube:9000`. Finalmente vamos a la parte de `Server authentication token` y hacemos click en `Add`. En el formulario de `Add Credentials` elegimos el tipo (`kind`) lo seteamos en `Secret text`, en texto colocamos el token que guardamos desde Sonarqube anteriormente, en `Description` escribimos `sonarqube` para que sea fácil identificarlo. Hacemos click en `Save`.
-
-Desde la página principal, que es donde nos lleva luego de `Save` vamos a `Manage Jenkins`, `Global Tool configuration` y en la sección `SonarQube Scanner` hacemos click en `Add SonarQube Scanner`. En el formulario ingresamos como `Name` `sonarcanner` y seleccionamos el checkbox `Install Automatically` y elegimos la última versión de `SonarQube Scanner` y hacemos click en `Save`. 
-
-Ya tenemos todo lo necesario para agregar SonarQube dentro del pipeline de Jenkins que veníamos trabajando. A continuación veremos como Agregar el escaneo automático a un pipeline.
-
-# Agregar escaneo de código automático a un pipeline
-
-Nos logueamos en Jenkins e ingresamos dentro del pipeline que venimos trabajando. Lo que nos queda por hacer es integrar el pipeline con SonarQube de modo que SonarQube pueda escanear nuestro repositorio de trabajo para hacer un análisis de todo el código que tenemos aquí. 
-
-Dentro del pipeline vamos a `Configure`. La idea es agregar una tarea más por lo que vamos a la pestaña `Build`, hacemos click en el menú `Add build step` y elegimos la opción `Execute SonarQube Scanner`. Nos abrirá un formulario que lo completamos de la siguiente manera:
-
-* En `Task to run` lo dejamos vacío dado que no esta soportado para versiones posteriores a SonarQube 7.6.
-* En `JDK` lo dejamos por defecto (toma el JDK que esta utilizando Jenkins).
-* En `Path to project properties` no vamos a indicar nada. Esto se utiliza cuando uno define para sonarqube un archivo de propiedades. En nuestro caso, al ser tan pocas propiedades, las mismas las vamos a ingresar directamente en el campo `Analysis properties`.
-* En `Analysis properties` ingresamos el siguiente contenido:
-
-```properties
-sonar.projectKey=ejemplo 
-sonar.source=src/main/java
-sonar.java.binaries=target/classes
-```
-
-La primera (`sonar.projectKey`) indica el nombre del proyecto en sonarqube. El segundo (`sonar.source`) es la ruta donde se encuentra el código de las clases que nosotros queremos analizar. El tercero (`sonar.java.binaries`) es el directorio donde se encuentran los binarios. 
-
-* Finalmente en `Additional arguments` le indicamos `-X` para activar debugging. 
-
-Otra cosa que podemos hacer acá es cambiar el orden de las actividades arrastrando los formularios desde los tres puntos que aparecen arriba a la izquierda de cada uno. 
-
-Por ejemplo podríamos preferir que antes de compilar ejecute el análisis de código fuente por lo que en ese caso lo ponemos primero en las tareas del build. Para finalizar hacemos click en `Save`. 
-
-Para verificar que haya quedado bien hacemos click (dentro del pipeline) a la opción `Build Now`.
 
 
 
