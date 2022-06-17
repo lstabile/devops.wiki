@@ -203,7 +203,9 @@ lstabile@lulu:~$ docker run -d --name sonarqube -p 9000:9000 \
   --network sonarqube_postgres sonarqube
 ```
 
+# Ingreso a la aplicación
 
+A continuación vamos a la interfaz gráfica de SonarQube que se encuentra en la ip pública del contenedor y puerto 9000. El usuario por defecto es `admin` con clave `admin`. Una vez logueado nos pide que cambiemos la contraseña. Ya desde allí se pueden agregar proyectos de forma manual. Igual nuestro objetivo es integrarlo con Jenkins por lo que veremos dicha integración en el siguiente módulo.
 
 
 
