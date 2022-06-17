@@ -242,6 +242,8 @@ Para esta parte seguimos los pasos del siguiente link [Integración con GitLab](
 
 ## Configuración de ngrok
 
+Esta sección solo es necesario si el servidor de Jenkins no tiene IP pública. `TODO: `
+
 # Integración con SonarQube
 
 El siguiente paso es crear una red virtual en docker que nos permita conectar jenkins y sonarqube. Para eso ejecutamos `docker network create jenkins_sonarqube` y nos va a devolver el ID de esa red. De hecho lo podemos verificar ejecutando el comando `docker netowrk ls`
