@@ -8,6 +8,7 @@
 5. [Nexus](https://github.com/lstabile/devops/wiki/Nexus)
 6. [Sonarqube](https://github.com/lstabile/devops/wiki/Sonarqube)
 7. [Jenkins](https://github.com/lstabile/devops/wiki/Jenkins)
+> 7.1. [Crear pipelines](https://github.com/lstabile/devops/wiki/jenkins-freestyle-project)
 
 
 
