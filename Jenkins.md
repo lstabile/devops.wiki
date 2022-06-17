@@ -228,7 +228,7 @@ En la sección de GitLab, seleccionamos `Enable authentication for ‘/project�
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174308204-a61989fd-77b9-4f3b-9ff3-ae36ca3b2867.png)
 
-Volvemos al formulario, en `Credentials` marcamos `gitlab`. En ese mismo formulario podemos ir a `Advances Options`, hacer click en `Test` y debería mostrar el mensaje de `Success`. 
+Volvemos al formulario, en `Credentials` marcamos `gitlab`. En ese mismo formulario podemos ir a `Advanced...`, hacer click en `Test` y debería mostrar el mensaje de `Success`. 
 
 ![imagen](https://user-images.githubusercontent.com/1918392/174308589-2cef4cdb-4f30-4c5d-aa18-86e1bb84496c.png)
 
