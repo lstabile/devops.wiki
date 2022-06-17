@@ -176,7 +176,7 @@ Ejecutamos ´git config --global http.sslVerify false´
 
 # Crear un pipeline de estilo libre con maven y gitlab
 
-A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `Create a job` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `compilar`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
+A continuación vamos a crear una tarea que se conecte al repositorio de gitlab, descargue el código y lo compile. Hacemos click en el link `New Item` de la página principal de Jenkins (luego de logueado) y le asignamos un nombre, en nuestro caso `compilar`, vamos a la opción `Freestyle Project` y luego click en `OK`. 
 
 En la siguiente pantalla, en la pestaña `Source Code Management` indicamos la url del repositorio que es básicamente a la que le aplicamos el clone. Seleccionamos las credenciales del mismo del repositorio abajo (en caso de que no exista la creamos en esa misma pantalla). 
 
