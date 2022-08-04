@@ -88,7 +88,7 @@ Levantamos la imagen de postgres con `docker run` y accedemos a la misma por med
 lstabile@vmhlx-docker-uda-prod:~$ docker run -d -p 5432:5432 \
   -v postgres_data:/var/lib/postgresql/data \
   -e POSTGRES_USER=automatismos \
-  -e POSTGRES_PASSWORD=grupeteASF \
+  -e POSTGRES_PASSWORD=clave \
   -e POSTGRES_DB=postgres \
   --name=postgres postgres
 ffc710d5a9e4cad33413dd6850877c57696a4b7a0da2123e989952ddd5c26fee
@@ -96,7 +96,7 @@ lstabile@vmhlx-docker-uda-prod:~$ docker exec -it postgres "psql" "--username=au
 psql (14.3 (Debian 14.3-1.pgdg110+1))
 Type "help" for help.
 
-postgres=# create role sonarqube with login encrypted password 'grupeteASF';
+postgres=# create role sonarqube with login encrypted password 'clave';
 CREATE ROLE
 postgres=# ALTER USER sonarqube SET search_path to sonarqube;
 ALTER ROLE
@@ -180,7 +180,7 @@ bash-5.1# vi conf/sonar.properties
 
 ```properties
 sonar.jdbc.username=sonarqube
-sonar.jdbc.password=grupeteASF
+sonar.jdbc.password=clave
 sonar.jdbc.url=jdbc:postgresql://postgres/sonarqube
 ```
 
